@@ -337,50 +337,47 @@ export default function RoiCalculator() {
                       </ResponsiveContainer>
                     </div>
                   </div>
-                  <div className="bg-white p-6 rounded-xl shadow-md border border-gray-200 relative">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary via-blue-500 to-green-500"></div>
-                    <h4 className="text-xl font-bold text-secondary mb-5 flex items-center">
-                      <span className="inline-flex justify-center items-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 text-base">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
-                      </span>
-                      Retorno do Investimento
-                    </h4>
+                  <div className="bg-white rounded-xl shadow-md border border-gray-200 overflow-hidden">
+                    <div className="h-2 w-full bg-gradient-to-r from-orange-500 via-blue-500 to-green-500"></div>
                     
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-5">
-                      <div className="bg-gray-50 p-4 rounded-lg border border-gray-200 transition-all duration-300 hover:shadow-md hover:bg-gray-100/50">
-                        <p className="text-sm text-gray-600 mb-2 flex items-center font-medium">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 text-blue-500"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                          Faturamento adicional
-                        </p>
-                        <p className="text-3xl font-bold text-primary">
-                          {`R$ ${results.totalAdditionalRevenue.toLocaleString('pt-BR')}`}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">mensal</p>
+                    <div className="p-5">
+                      <div className="flex items-center mb-6">
+                        <div className="w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 mr-3">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
+                        </div>
+                        <h4 className="text-xl font-bold text-secondary">Retorno do Investimento</h4>
                       </div>
                       
-                      <div className="bg-green-50 p-4 rounded-lg border border-green-100 transition-all duration-300 hover:shadow-md hover:bg-green-100/50">
-                        <p className="text-sm text-gray-700 mb-2 flex items-center font-medium">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 text-green-500"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-                          ROI estimado
-                        </p>
-                        <p className="text-3xl font-bold text-green-600">
-                          {results.roiPeriod}
-                        </p>
-                        <p className="text-xs text-gray-500 mt-1">retorno do investimento</p>
-                      </div>
-                    </div>
-                    
-                    <div className="pt-3 border-t border-gray-100">
-                      <div className="flex items-center justify-between mb-4">
-                        <p className="text-sm font-semibold text-gray-700">Gostou do resultado?</p>
-                        <div className="px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-medium">
-                          Aumento de {Math.round((results.totalNewRevenue / results.currentRevenue - 1) * 100)}% no faturamento
+                      <div className="grid grid-cols-2 gap-3 mb-5">
+                        {/* Faturamento Adicional */}
+                        <div className="bg-white border border-gray-200 rounded-md p-3 flex flex-col">
+                          <span className="text-sm text-gray-600 mb-1">Faturamento adicional</span>
+                          <span className="text-3xl font-bold text-orange-500">
+                            R$ {Math.floor(results.totalAdditionalRevenue).toLocaleString('pt-BR')}
+                          </span>
+                          <span className="text-xs text-gray-500 mt-1">mensal</span>
                         </div>
+                        
+                        {/* ROI Estimado */}
+                        <div className="bg-green-50 border border-green-100 rounded-md p-3 flex flex-col">
+                          <span className="text-sm text-gray-600 mb-1">ROI estimado</span>
+                          <span className="text-3xl font-bold text-green-600">
+                            {results.roiPeriod.replace(' meses', '')}
+                          </span>
+                          <span className="text-xs text-gray-500 mt-1">meses</span>
+                        </div>
+                      </div>
+                      
+                      <div className="mb-4 flex justify-between items-center">
+                        <span className="text-sm font-medium text-gray-700">Gostou do resultado?</span>
+                        <span className="bg-orange-100 text-orange-700 text-xs font-medium py-1 px-2 rounded-full">
+                          Aumento de {Math.round((results.totalNewRevenue / results.currentRevenue - 1) * 100)}% no faturamento
+                        </span>
                       </div>
                       
                       {/* Email input para salvar cálculo */}
                       {showEmailInput ? (
-                        <div className="space-y-3 bg-gray-50 p-4 rounded-lg">
+                        <div className="bg-gray-50 p-4 rounded-lg mb-3">
                           <Label htmlFor="email" className="text-sm font-medium text-gray-700">Seu email para receber os resultados</Label>
                           <Input
                             id="email"
@@ -388,7 +385,7 @@ export default function RoiCalculator() {
                             placeholder="seu-email@exemplo.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="border-gray-300"
+                            className="border-gray-300 mt-2"
                           />
                           <div className="grid grid-cols-2 gap-3 mt-3">
                             <Button 
@@ -402,7 +399,7 @@ export default function RoiCalculator() {
                             <Button 
                               onClick={saveCalculation}
                               disabled={saveCalculationMutation.isPending}
-                              className="bg-primary hover:bg-primary/90"
+                              className="bg-orange-500 hover:bg-orange-600 text-white"
                             >
                               {saveCalculationMutation.isPending ? "Enviando..." : "Enviar"}
                             </Button>
@@ -411,16 +408,14 @@ export default function RoiCalculator() {
                       ) : (
                         <div className="space-y-3">
                           <Button 
-                            className="w-full h-12 text-base font-medium bg-primary hover:bg-primary/90 group"
+                            className="w-full h-11 text-base font-medium bg-orange-500 hover:bg-orange-600 text-white"
                             onClick={saveCalculation}
                             disabled={saveCalculationMutation.isPending}
                           >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 group-hover:animate-pulse"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                             {saveCalculationMutation.isPending ? "Salvando..." : "Receber resultados por email"}
                           </Button>
-                          <Button className="w-full h-12 text-base font-medium bg-white border-2 border-primary text-primary hover:bg-primary/5 group" asChild>
+                          <Button className="w-full h-11 text-base font-medium bg-white border border-orange-500 text-orange-500 hover:bg-orange-50" asChild>
                             <a href="#contact">
-                              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 group-hover:animate-pulse"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                               Falar com consultor
                             </a>
                           </Button>

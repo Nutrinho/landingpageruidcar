@@ -48,9 +48,9 @@ export function calculateROI({
   // Determine ROI period text
   let roiPeriod: string;
   if (roiMonths <= 1) {
-    roiPeriod = '1 mês';
+    roiPeriod = '1 meses';
   } else if (roiMonths <= 3) {
-    roiPeriod = '2-3 meses';
+    roiPeriod = '3 meses';
   } else if (roiMonths <= 6) {
     roiPeriod = '4-6 meses';
   } else if (roiMonths <= 9) {
