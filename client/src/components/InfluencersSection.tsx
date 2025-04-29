@@ -30,7 +30,7 @@ export default function InfluencersSection() {
       role: "Especialista em Motores",
       followers: "380K+",
       description: "Referência em preparação de motores e diagnóstico avançado. Utiliza o RuidCar como diferencial competitivo em sua oficina desde o lançamento.",
-      socialLink: "https://www.youtube.com/@HighTorque",
+      socialLink: "https://www.youtube.com/@CanalHighTorque",
       socialLabel: "Canal no YouTube"
     }
   ];
