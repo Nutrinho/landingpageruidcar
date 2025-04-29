@@ -53,7 +53,7 @@ export default function TechnicalSpecs() {
   ];
   
   const advantagesData = [
-    "Diagnóstico ultrarrápido em apenas 5 minutos",
+    "Diagnóstico ultrarrápido em apenas 5 a 15 min",
     "Compatível com todos os modelos de veículos do mercado",
     "Diversas combinações para reproduzir até os barulhos mais difíceis de encontrar"
   ];
