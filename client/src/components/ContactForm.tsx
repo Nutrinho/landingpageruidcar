@@ -18,13 +18,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Mail, Phone, MapPin } from "lucide-react";
+import PhoneInput from 'react-phone-input-2';
+import 'react-phone-input-2/lib/style.css';
 
 // Esquema de validação do formulário
 const contactFormSchema = z.object({
   fullName: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"),
   company: z.string().min(1, "Nome da empresa é obrigatório"),
   email: z.string().email("Email inválido"),
-  phone: z.string().min(8, "Telefone deve ter pelo menos 8 dígitos"),
+  whatsapp: z.string().min(8, "WhatsApp deve ter pelo menos 8 dígitos"),
+  country: z.string().optional(),
   businessType: z.string(),
   message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres")
 });
@@ -68,7 +71,8 @@ export default function ContactForm() {
       fullName: "",
       company: "",
       email: "",
-      phone: "",
+      whatsapp: "",
+      country: "br",
       businessType: "officina",
       message: ""
     }
@@ -137,12 +141,27 @@ export default function ContactForm() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="phone">Telefone</Label>
-                    <Input 
-                      id="phone"
-                      {...register("phone", { required: true })}
-                      className={errors.phone ? "border-red-500" : ""}
-                    />
+                    <Label htmlFor="whatsapp">WhatsApp</Label>
+                    <div className={errors.whatsapp ? "border-red-500 rounded" : ""}>
+                      <PhoneInput
+                        country={'br'}
+                        inputProps={{
+                          id: 'whatsapp',
+                          name: 'whatsapp',
+                          required: true,
+                        }}
+                        onChange={(value, countryData) => {
+                          setValue('whatsapp', value);
+                          setValue('country', typeof countryData === 'object' && countryData ? (countryData as any).countryCode || 'br' : 'br');
+                        }}
+                        countryCodeEditable={false}
+                        enableSearch={true}
+                        onlyCountries={[]}
+                        preferredCountries={['br', 'us', 'es', 'pt', 'ar', 'co', 'mx']}
+                        inputClass="w-full"
+                        containerClass="w-full"
+                      />
+                    </div>
                   </div>
                 </div>
                 
