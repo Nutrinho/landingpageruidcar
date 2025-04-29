@@ -129,7 +129,7 @@ export default function TechnicalSpecs() {
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3 text-center">
                   <p className="text-sm text-secondary">Diagnóstico</p>
-                  <p className="text-lg font-bold text-primary">5 min</p>
+                  <p className="text-lg font-bold text-primary">5 a 10 min</p>
                 </div>
                 <div className="bg-gray-50 rounded-lg p-3 text-center">
                   <p className="text-sm text-secondary">Precisão</p>
