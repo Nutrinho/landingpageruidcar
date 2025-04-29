@@ -1,6 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Play } from "lucide-react";
+import { Play, Award } from "lucide-react";
+import DemoVideo from "@/components/DemoVideo";
+
+// Importar a imagem do RuidCar
+import ruidcarImg from "@assets/ruidcar_sec1.png";
 
 export default function HeroSection() {
   const containerVariants = {
@@ -92,16 +96,20 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <img 
-              src="https://images.unsplash.com/photo-1580757468214-c73f7062a5cb?auto=format&fit=crop&w=800&q=80" 
+              src={ruidcarImg} 
               alt="Equipamento RuidCar em uso" 
               className="w-full h-auto rounded-xl"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end">
-              <div className="p-6">
-                <Button variant="secondary" className="flex items-center gap-2 bg-white/90 hover:bg-white text-secondary">
-                  <Play className="w-5 h-5 text-primary" />
-                  Assista à demonstração
-                </Button>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end">
+              <div className="p-6 flex flex-col space-y-3">
+                {/* Badge para equipamento homologado */}
+                <div className="bg-blue-50 text-blue-700 rounded-full py-1 px-3 text-sm inline-flex items-center self-start shadow-lg">
+                  <Award className="w-4 h-4 mr-1 text-blue-500" />
+                  Homologado pela Volkswagen
+                </div>
+                
+                {/* Botão de demonstração que abre o popup */}
+                <DemoVideo />
               </div>
             </div>
           </motion.div>
