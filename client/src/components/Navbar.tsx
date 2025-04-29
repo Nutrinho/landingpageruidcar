@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -64,7 +70,46 @@ export default function Navbar() {
           className="md:hidden bg-white"
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <NavLinks className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md" />
+            <a href="#calculator" className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+              {t('calculator.title')}
+            </a>
+            
+            {/* Grupo Recursos (Mobile) */}
+            <div className="border-t border-gray-100 pt-2">
+              <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                {t('nav.features')}
+              </div>
+              <a href="#pricing" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+                {t('nav.features')}
+              </a>
+              <a href="#specifications" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+                {t('nav.specs')}
+              </a>
+            </div>
+            
+            {/* Grupo Credibilidade (Mobile) */}
+            <div className="border-t border-gray-100 pt-2">
+              <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                Credibilidade
+              </div>
+              <a href="#testimonials-gallery" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+                {t('nav.testimonials')}
+              </a>
+              <a href="#influencers" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+                {t('recognition.title')}
+              </a>
+            </div>
+            
+            <a href="#success" className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+              {t('roi.title')}
+            </a>
+            
+            <Link href="/map">
+              <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+                {t('nav.about')}
+              </a>
+            </Link>
+            
             <a href="#contact" className="block px-3 py-2 bg-primary text-white rounded-md">
               {t('nav.contact')}
             </a>
@@ -87,21 +132,51 @@ function NavLinks({ className }: NavLinksProps) {
       <a href="#calculator" className={className}>
         {t('calculator.title')}
       </a>
-      <a href="#pricing" className={className}>
-        {t('nav.features')}
-      </a>
-      <a href="#testimonials-gallery" className={className}>
-        {t('nav.testimonials')}
-      </a>
+      
+      {/* Menu Recursos agrupado */}
+      <DropdownMenu>
+        <DropdownMenuTrigger className={`flex items-center gap-1 ${className}`}>
+          {t('nav.features')}
+          <ChevronDown className="h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="navbar-dropdown">
+          <DropdownMenuItem asChild>
+            <a href="#pricing" className="cursor-pointer w-full navbar-dropdown-item">
+              {t('nav.features')}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href="#specifications" className="cursor-pointer w-full navbar-dropdown-item">
+              {t('nav.specs')}
+            </a>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Menu Credibilidade agrupado */}
+      <DropdownMenu>
+        <DropdownMenuTrigger className={`flex items-center gap-1 ${className}`}>
+          Credibilidade
+          <ChevronDown className="h-4 w-4" />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent className="navbar-dropdown">
+          <DropdownMenuItem asChild>
+            <a href="#testimonials-gallery" className="cursor-pointer w-full navbar-dropdown-item">
+              {t('nav.testimonials')}
+            </a>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <a href="#influencers" className="cursor-pointer w-full navbar-dropdown-item">
+              {t('recognition.title')}
+            </a>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
       <a href="#success" className={className}>
         {t('roi.title')}
       </a>
-      <a href="#specifications" className={className}>
-        {t('nav.specs')}
-      </a>
-      <a href="#influencers" className={className}>
-        {t('recognition.title')}
-      </a>
+      
       <Link href="/map">
         <a className={className}>
           {t('nav.about')}

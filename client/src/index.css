@@ -46,6 +46,31 @@
   border-color: hsl(var(--border)) !important;
 }
 
+/* Estilos para o dropdown do menu de navegação */
+.navbar-dropdown {
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  background-color: white;
+  border: 1px solid hsl(var(--border));
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  min-width: 180px;
+}
+
+.navbar-dropdown-item {
+  display: block;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: hsl(var(--secondary));
+  border-radius: 0.25rem;
+  transition: background-color 0.2s;
+}
+
+.navbar-dropdown-item:hover {
+  background-color: hsla(var(--primary), 0.1);
+  color: hsl(var(--primary));
+}
+
 .country-dropdown .search-box {
   margin: 8px 12px !important;
 }
