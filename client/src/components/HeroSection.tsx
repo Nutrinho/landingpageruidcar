@@ -1,7 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
-import { Play, Award } from "lucide-react";
+import { Play, Award, CheckCircle } from "lucide-react";
 import DemoVideo from "@/components/DemoVideo";
+import VideoSalesLetter from "@/components/VideoSalesLetter";
 
 // Importar a imagem do RuidCar
 import ruidcarImg from "@assets/ruidcar_sec1.png";
@@ -43,90 +44,133 @@ export default function HeroSection() {
       </div>
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          <motion.div 
-            className="space-y-6"
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-          >
-            <motion.h1 
-              className="text-4xl md:text-5xl font-bold text-secondary leading-tight"
-              variants={itemVariants}
-            >
-              Transforme sua oficina com o <span className="text-primary">RuidCar</span>
-            </motion.h1>
-            
-            <motion.h2 
-              className="text-xl md:text-2xl text-secondary opacity-80"
-              variants={itemVariants}
-            >
-              A tecnologia que já aumentou o faturamento de oficinas em mais de <span className="font-bold text-primary">200%</span>
-            </motion.h2>
-            
-            <motion.div 
-              className="flex flex-col sm:flex-row gap-4 pt-4"
-              variants={itemVariants}
-            >
-              <Button size="lg" asChild>
-                <a href="#calculator">
-                  Calcule seu potencial de faturamento
-                </a>
-              </Button>
-              
-              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
-                <a href="#contact">
-                  Solicite uma demonstração
-                </a>
-              </Button>
-            </motion.div>
-            
-            <motion.div 
-              className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8"
-              variants={itemVariants}
-            >
-              <div className="card-stats">
-                <p className="text-sm text-secondary">Diagnósticos em</p>
-                <p className="text-2xl font-bold text-primary">5 min</p>
-              </div>
-              
-              <div className="card-stats">
-                <p className="text-sm text-secondary">Aumento de</p>
-                <p className="text-2xl font-bold text-primary">200%</p>
-                <p className="text-xs text-secondary">no faturamento</p>
-              </div>
-              
-              <div className="card-stats">
-                <p className="text-sm text-secondary">Taxa de conversão</p>
-                <p className="text-2xl font-bold text-primary">90%</p>
-              </div>
-            </motion.div>
-          </motion.div>
-          
-          <motion.div 
-            className="relative rounded-xl overflow-hidden shadow-xl"
-            initial={{ opacity: 0, y: 30 }}
+        {/* Cabeçalho principal */}
+        <div className="text-center mb-10">
+          <motion.h1 
+            className="text-4xl md:text-5xl font-bold text-secondary leading-tight mb-4"
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
+            transition={{ duration: 0.6 }}
           >
-            <img 
-              src={ruidcarImg} 
-              alt="Equipamento RuidCar em uso" 
-              className="w-full h-auto rounded-xl"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end">
-              <div className="p-6 flex flex-col space-y-3">
-                {/* Badge para equipamento homologado */}
-                <div className="bg-blue-50 text-blue-700 rounded-full py-1 px-3 text-sm inline-flex items-center self-start shadow-lg">
+            <span className="text-primary">RuidCar:</span> A Tecnologia Patenteada que Dobra o Faturamento da Sua Oficina
+          </motion.h1>
+          
+          <motion.h2 
+            className="text-xl md:text-2xl text-secondary/80 max-w-4xl mx-auto"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+          >
+            Diagnósticos precisos em 5 minutos e um novo serviço altamente lucrativo para sua oficina
+          </motion.h2>
+        </div>
+        
+        {/* VSL e benefícios */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Vídeo Principal (VSL) */}
+          <div className="lg:col-span-8">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <VideoSalesLetter 
+                title="Descubra como o RuidCar revoluciona diagnósticos automotivos"
+              />
+              
+              {/* Badge "Homologado" */}
+              <div className="mt-3 flex items-center justify-start gap-4">
+                <div className="bg-blue-50 text-blue-700 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
                   <Award className="w-4 h-4 mr-1 text-blue-500" />
                   Homologado pela Volkswagen
                 </div>
                 
-                {/* Botão de demonstração que abre o popup */}
-                <DemoVideo />
+                <div className="bg-green-50 text-green-700 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
+                  <CheckCircle className="w-4 h-4 mr-1 text-green-500" />
+                  +200 oficinas atendidas
+                </div>
               </div>
+              
+              {/* CTA Principal */}
+              <motion.div 
+                className="mt-6"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.8 }}
+              >
+                <Button 
+                  size="lg" 
+                  className="w-full py-6 text-lg bg-primary hover:bg-primary/90 group relative overflow-hidden"
+                  asChild
+                >
+                  <a href="#contact">
+                    <span className="relative z-10">Agende sua Demonstração Gratuita Agora!</span>
+                    <span className="absolute bottom-0 left-0 w-full h-1 bg-white/30 group-hover:h-full transition-all duration-300 opacity-30"></span>
+                  </a>
+                </Button>
+              </motion.div>
+            </motion.div>
+          </div>
+          
+          {/* Benefícios e métricas */}
+          <div className="lg:col-span-4">
+            <motion.div 
+              className="space-y-6 bg-white rounded-xl p-6 shadow-sm border border-gray-100"
+              variants={containerVariants}
+              initial="hidden"
+              animate="visible"
+            >
+              <motion.h3 
+                className="text-xl font-bold text-secondary mb-4"
+                variants={itemVariants}
+              >
+                Resultados comprovados:
+              </motion.h3>
+              
+              <motion.div 
+                className="space-y-4"
+                variants={itemVariants}
+              >
+                <div className="border-l-4 border-primary pl-4 py-1">
+                  <p className="text-sm text-secondary">Diagnósticos em apenas</p>
+                  <p className="text-3xl font-bold text-primary">5 minutos</p>
+                  <p className="text-xs text-secondary/70">contra 2+ horas no método tradicional</p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-1">
+                  <p className="text-sm text-secondary">Aumento médio de</p>
+                  <p className="text-3xl font-bold text-primary">200%</p>
+                  <p className="text-xs text-secondary/70">no faturamento mensal das oficinas</p>
+                </div>
+                
+                <div className="border-l-4 border-primary pl-4 py-1">
+                  <p className="text-sm text-secondary">Taxa de conversão</p>
+                  <p className="text-3xl font-bold text-primary">90%</p>
+                  <p className="text-xs text-secondary/70">dos diagnósticos viram serviços</p>
+                </div>
+              </motion.div>
+              
+              <motion.div
+                variants={itemVariants}
+              >
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="w-full mt-2 border-primary text-primary hover:bg-primary/10"
+                  asChild
+                >
+                  <a href="#calculator">
+                    Calcule seu Potencial de Faturamento
+                  </a>
+                </Button>
+              </motion.div>
+            </motion.div>
+            
+            {/* Botão de demonstração técnica */}
+            <div className="mt-4">
+              <DemoVideo buttonVariant="compact" />
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,58 @@
+Alterações Principais (Baseadas na Avaliação)
+1. Integração do VSL e Redesenho da Seção Hero
+Implementar VSL: Incorporar o VSL (roteiro fornecido em roteiro_vsl_ruidcar.md) como elemento principal na seção Hero (topo da página).
+Utilizar um player de vídeo otimizado (ex: Vimeo, Wistia, ou player HTML5 customizado).
+Configurar autoplay (com som mudo por padrão, se possível) ou um botão de play proeminente.
+Garantir responsividade do vídeo.
+Headline e Sub-headline: Atualizar os textos acima ou ao lado do VSL para serem mais impactantes e focados no resultado, conforme sugestões na avaliação (Ex: "RuidCar: A Tecnologia Patenteada que Dobra o Faturamento da Sua Oficina com Diagnósticos de 5 Minutos"). Testar variações.
+CTA Pós-VSL: O CTA principal ("Agende sua Demonstração Gratuita Agora!") deve aparecer de forma sincronizada com o final do VSL ou logo abaixo dele, com grande destaque visual.
+2. Otimização dos CTAs (Chamadas para Ação)
+CTA Principal:
+Ação: "Agende sua Demonstração Gratuita Agora!" (ou similar focado em demonstração/consultoria).
+Design: Tornar este botão o mais proeminente da página (cor laranja RuidCar #FF5F00, tamanho maior, talvez com leve animação ou sombra).
+Posicionamento: Repetir este botão em locais estratégicos: abaixo do VSL, após a calculadora de ROI, após a seção de depoimentos/casos de sucesso, e no final da página.
+CTAs Secundários:
+Botões como "Calcular seu potencial de faturamento" (que leva à calculadora) ou "Assista à Demonstração" (se for um vídeo diferente do VSL) devem ter um design visualmente secundário (ex: contorno, cor mais neutra como o cinza #4A4A4A).
+Renomear o botão "Solicitar demonstração técnica" na seção do equipamento para o CTA principal ("Agende sua Demonstração Gratuita").
+Revisar todos os outros botões ("Falar com consultor", "Solicitar mais informações") e padronizá-los como CTAs principais ou secundários, garantindo clareza na ação desejada.
+3. Reestruturação da Narrativa de Vendas
+Reorganizar a ordem das seções para seguir um fluxo mais persuasivo:
+Hero Section (com VSL e CTA Principal)
+Problema/Dor (Pode ser abordado no VSL, mas reforçar com texto/ícones abaixo)
+Solução: RuidCar (Apresentação inicial)
+Benefícios Principais (Diagnóstico 5 min, Aumento 200%, Novo Serviço Lucrativo)
+Como Funciona / Detalhes Técnicos (Seção do Equipamento)
+Prova Social: Especialistas (Tonimek, High Torque - Atualizar números de seguidores)
+Prova Social: Mídia (Auto Esporte)
+Prova Social: Clientes Reais (Galeria de Depoimentos com resultados)
+Calculadora de ROI (Engajamento e prova financeira personalizada) + CTA Principal
+Presença Global / Reconhecimento (Mapa, Países, Oficinas)
+Elementos de Confiança (Garantia - se houver, Contato Fácil, Sobre Nós - se adicionar)
+CTA Final (Repetir o CTA Principal com urgência/reforço)
+4. Atualização de Dados e Conteúdo
+Seguidores dos Influenciadores:
+Atualizar Guilherme da Tonimek para: +650 mil inscritos (YouTube) / +350 mil seguidores (Instagram).
+Atualizar ADG da High Torque para: +1,3 milhão de inscritos (YouTube) / +170 mil seguidores (Instagram).
+Remover Redundância: Na seção "Reconhecimento & Presença Global" > "Aparições na Mídia", remover a linha "Recomendado por especialistas" que repete a informação dos influenciadores já apresentada anteriormente.
+Revisão Textual: Revisar todos os textos para garantir clareza, concisão e foco nos benefícios para o cliente.
+5. Reforço de Elementos de Confiança
+Garantia: Se houver alguma garantia, criar uma pequena seção ou selo para destacá-la.
+Contato: Adicionar um número de telefone ou WhatsApp de forma mais visível no cabeçalho ou rodapé.
+(Opcional): Criar uma pequena seção "Sobre a RuidCar" ou "Nossa Missão" para humanizar a marca.
+6. Melhorias de Design e UX
+Consistência Visual: Garantir que todos os botões, fontes, cores e espaçamentos sigam um padrão consistente em toda a página.
+Legibilidade: Quebrar parágrafos longos, usar listas e ícones para facilitar a leitura.
+Contraste: Verificar o contraste de cores, especialmente texto sobre fundos laranja ou cinza.
+Responsividade: Testar e ajustar todos os elementos (especialmente VSL, calculadora, tabelas, mapa) para perfeita visualização e funcionalidade em dispositivos móveis e tablets.
+Performance: Otimizar imagens e scripts para garantir um carregamento rápido da página.
+Entregáveis Esperados
+Landing page atualizada no Replit com todas as alterações implementadas.
+VSL integrado e funcional na seção Hero.
+Hierarquia de CTAs clara e consistente.
+Estrutura de seções reorganizada.
+Dados de influenciadores atualizados.
+Design responsivo e otimizado para performance.
+Observações Finais
+O foco principal é aumentar a taxa de conversão (solicitações de demonstração).
+Manter o estilo visual profissional e tecnológico, usando a paleta de cores RuidCar.
+Priorizar a clareza da mensagem e a facilidade para o usuário realizar a ação principal.
