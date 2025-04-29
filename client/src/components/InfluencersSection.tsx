@@ -95,7 +95,7 @@ export default function InfluencersSection() {
                 <img 
                   src={influencer.image} 
                   alt={influencer.name} 
-                  className="h-64 object-contain drop-shadow-lg" 
+                  className="h-80 object-contain drop-shadow-lg" 
                 />
               </div>
               <div className="md:w-3/5 p-6">
