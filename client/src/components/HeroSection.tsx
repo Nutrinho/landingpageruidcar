@@ -28,6 +28,20 @@ export default function HeroSection() {
 
   return (
     <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-neutral-light to-white relative overflow-hidden">
+      {/* Frase bíblica no topo */}
+      <div className="w-full bg-gradient-to-r from-secondary/5 via-secondary/10 to-secondary/5 mb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
+            <p className="text-secondary/80 italic text-sm font-serif">
+              "Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes."
+            </p>
+            <p className="text-primary font-medium text-xs">
+              Jeremias 33:3
+            </p>
+          </div>
+        </div>
+      </div>
+      
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <motion.div 

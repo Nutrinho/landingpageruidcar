@@ -58,17 +58,9 @@ export default function Footer() {
                   PATENTEADO
                 </Badge>
               </div>
-              <p className="text-gray-300 mb-4 text-lg max-w-md">
+              <p className="text-gray-300 mb-6 text-lg max-w-md">
                 Tecnologia inovadora para diagnóstico preciso de ruídos automotivos, transformando o seu negócio.
               </p>
-              <div className="border-l-2 border-primary/40 pl-3 py-1 mb-5">
-                <p className="text-gray-300 italic text-sm">
-                  "Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes."
-                </p>
-                <p className="text-primary/80 text-xs mt-1 font-medium">
-                  Jeremias 33:3
-                </p>
-              </div>
             </div>
             
             <div className="space-y-4">
