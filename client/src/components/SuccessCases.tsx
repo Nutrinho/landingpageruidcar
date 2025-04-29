@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { TrendingUp, User, Video, Play, Pause, Loader2 } from "lucide-react";
+import { TrendingUp, User, Video, Play, Pause, Loader2, ArrowRight } from "lucide-react";
 import { Testimonial } from "@shared/schema";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -125,9 +125,9 @@ export default function SuccessCases() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Depoimentos Reais</h2>
+          <h2 className="section-title">Casos de Sucesso</h2>
           <p className="section-subtitle">
-            Conheça histórias reais de profissionais que transformaram seu negócio com o RuidCar.
+            Resultados reais de clientes que utilizam o RuidCar.
           </p>
         </motion.div>
         
@@ -146,9 +146,10 @@ export default function SuccessCases() {
               </div>
             </div>
             <div className="mt-6 text-center">
-              <h3 className="text-2xl font-bold text-secondary">Faturamento transformado</h3>
-              <p className="text-xl text-primary font-bold mt-2">
-                Clientes no Brasil faturam mais de R$ 40.000,00 mensais apenas com diagnósticos
+              <h3 className="text-2xl font-bold text-secondary">Retorno sobre Investimento</h3>
+              <p className="mt-2 max-w-2xl mx-auto text-gray-600">
+                Nossos clientes recuperam o valor investido em média entre <span className="font-bold text-primary">3 a 6 meses</span>, com 
+                aumento significativo no faturamento mensal através de diagnósticos especializados.
               </p>
             </div>
           </motion.div>
@@ -270,11 +271,25 @@ export default function SuccessCases() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.8 }}
           >
-            <Button size="lg" asChild>
-              <a href="#contact">
-                Seja o próximo caso de sucesso
-              </a>
-            </Button>
+            <div className="bg-gray-50 rounded-xl py-6 px-8 shadow-sm border border-gray-100">
+              <h3 className="text-xl font-semibold text-secondary mb-2">Reconhecimento & Homologações</h3>
+              <p className="text-gray-600 mb-4">
+                O RuidCar é reconhecido e homologado por grandes montadoras e especialistas no setor automotivo.
+              </p>
+              <div className="flex justify-center gap-4">
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  className="gap-2"
+                  asChild
+                >
+                  <a href="#contact">
+                    <span>Fale com nossa equipe</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </Button>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
