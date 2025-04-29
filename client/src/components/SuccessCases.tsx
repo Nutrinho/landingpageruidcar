@@ -161,16 +161,6 @@ export default function SuccessCases() {
             </div>
           )}
 
-          {/* Estado de erro */}
-          {error && (
-            <div className="text-center py-8">
-              <p className="text-red-500 mb-2">Erro ao carregar depoimentos</p>
-              <Button onClick={() => window.location.reload()} variant="outline">
-                Tentar novamente
-              </Button>
-            </div>
-          )}
-
           {/* Testimonials */}
           {!isLoading && !error && (
             <motion.div 
