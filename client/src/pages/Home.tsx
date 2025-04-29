@@ -10,6 +10,7 @@ import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import InfluencersSection from "@/components/InfluencersSection";
 import PatentedProduct from "@/components/PatentedProduct";
+import TestimonialsGallery from "@/components/TestimonialsGallery";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <MarketPricing />
         <TechnicalSpecs />
         <InfluencersSection />
+        <TestimonialsGallery />
         <SuccessCases />
         <MediaSection />
         <ContactForm />

@@ -81,6 +81,9 @@ function NavLinks({ className }: NavLinksProps) {
       <a href="#pricing" className={className}>
         Preços de Mercado
       </a>
+      <a href="#testimonials-gallery" className={className}>
+        Depoimentos
+      </a>
       <a href="#success" className={className}>
         Casos de Sucesso
       </a>
