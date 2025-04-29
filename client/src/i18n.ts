@@ -46,6 +46,14 @@ const resources = {
         },
         watch_demo: 'Demonstração técnica do RuidCar',
       },
+      
+      // Demonstração de vídeo
+      demo: {
+        watch: 'Assista à Demonstração',
+        approved_by: 'Homologado pela',
+        title: 'RuidCar - Tecnologia Homologada',
+        description: 'Assista à demonstração do RuidCar, o único equipamento de diagnóstico de ruídos automotivos com tecnologia patenteada e homologado pela Volkswagen.',
+      },
 
       // VSL (Video Sales Letter)
       vsl: {
@@ -258,6 +266,14 @@ const resources = {
         },
         watch_demo: 'RuidCar Technical Demonstration',
       },
+      
+      // Video demonstration
+      demo: {
+        watch: 'Watch the Demo',
+        approved_by: 'Approved by',
+        title: 'RuidCar - Approved Technology',
+        description: 'Watch the RuidCar demonstration, the only automotive noise diagnostic equipment with patented technology approved by Volkswagen.',
+      },
 
       // VSL (Video Sales Letter)
       vsl: {
@@ -469,6 +485,14 @@ const resources = {
           },
         },
         watch_demo: 'Demostración Técnica de RuidCar',
+      },
+      
+      // Demostración de video
+      demo: {
+        watch: 'Ver la Demostración',
+        approved_by: 'Aprobado por',
+        title: 'RuidCar - Tecnología Aprobada',
+        description: 'Vea la demostración de RuidCar, el único equipo de diagnóstico de ruidos automotrices con tecnología patentada y aprobado por Volkswagen.',
       },
 
       // VSL (Video Sales Letter)
