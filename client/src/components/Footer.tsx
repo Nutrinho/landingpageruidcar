@@ -105,25 +105,19 @@ export default function Footer() {
           
           <div>
             <h3 className="text-sm font-semibold text-primary uppercase tracking-wider mb-5">
-              {langSelection === 'pt' ? 'Produtos' : 'Products'}
+              {langSelection === 'pt' ? 'Produto' : 'Product'}
             </h3>
             <ul className="space-y-3">
               <li>
                 <a href="#patented" className="text-gray-300 hover:text-white transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
-                  RuidCar Standard
-                </a>
-              </li>
-              <li>
-                <a href="#patented" className="text-gray-300 hover:text-white transition-colors flex items-center">
-                  <ArrowRight className="h-3 w-3 mr-2 text-primary" />
-                  RuidCar Premium
+                  RuidCar
                 </a>
               </li>
               <li>
                 <a href="#specifications" className="text-gray-300 hover:text-white transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
-                  {langSelection === 'pt' ? 'Acessórios' : 'Accessories'}
+                  {langSelection === 'pt' ? 'Especificações' : 'Specifications'}
                 </a>
               </li>
               <li>
