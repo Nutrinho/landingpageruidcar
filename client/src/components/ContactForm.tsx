@@ -1,0 +1,216 @@
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { useForm } from "react-hook-form";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { 
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Mail, Phone, MapPin } from "lucide-react";
+
+interface ContactFormData {
+  fullName: string;
+  company: string;
+  email: string;
+  phone: string;
+  businessType: string;
+  message: string;
+}
+
+export default function ContactForm() {
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const { toast } = useToast();
+  
+  const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
+    defaultValues: {
+      fullName: "",
+      company: "",
+      email: "",
+      phone: "",
+      businessType: "officina",
+      message: ""
+    }
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    try {
+      await apiRequest("POST", "/api/contact", data);
+      toast({
+        title: "Mensagem enviada",
+        description: "Entraremos em contato em breve!",
+      });
+      reset();
+    } catch (error) {
+      toast({
+        title: "Erro ao enviar mensagem",
+        description: "Por favor, tente novamente mais tarde.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+    <section id="contact" className="py-16 bg-gradient-to-br from-primary/5 to-neutral-light" ref={sectionRef}>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div 
+          className="text-center mb-12"
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.6 }}
+        >
+          <h2 className="section-title">Transforme Sua Oficina Hoje</h2>
+          <p className="section-subtitle">
+            Entre em contato para saber mais sobre o RuidCar e como ele pode revolucionar seu negócio.
+          </p>
+        </motion.div>
+        
+        <motion.div 
+          className="bg-white rounded-xl shadow-lg overflow-hidden"
+          initial={{ opacity: 0, y: 30 }}
+          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-2">
+            <div className="p-6 lg:p-8">
+              <h3 className="text-xl font-semibold text-secondary mb-6">Solicite mais informações</h3>
+              
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="full-name">Nome completo</Label>
+                    <Input 
+                      id="full-name"
+                      {...register("fullName", { required: true })}
+                      className={errors.fullName ? "border-red-500" : ""}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="company">Empresa</Label>
+                    <Input 
+                      id="company"
+                      {...register("company", { required: true })}
+                      className={errors.company ? "border-red-500" : ""}
+                    />
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="email">Email</Label>
+                    <Input 
+                      id="email"
+                      type="email"
+                      {...register("email", { 
+                        required: true,
+                        pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i 
+                      })}
+                      className={errors.email ? "border-red-500" : ""}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="phone">Telefone</Label>
+                    <Input 
+                      id="phone"
+                      {...register("phone", { required: true })}
+                      className={errors.phone ? "border-red-500" : ""}
+                    />
+                  </div>
+                </div>
+                
+                <div>
+                  <Label htmlFor="business-type">Tipo de estabelecimento</Label>
+                  <Select
+                    defaultValue="officina"
+                    onValueChange={(value) => register("businessType").onChange({ target: { value } })}
+                  >
+                    <SelectTrigger id="business-type">
+                      <SelectValue placeholder="Tipo de estabelecimento" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="officina">Oficina Mecânica</SelectItem>
+                      <SelectItem value="blindadora">Blindadora</SelectItem>
+                      <SelectItem value="auto-center">Auto Center</SelectItem>
+                      <SelectItem value="other">Outro</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label htmlFor="message">Mensagem</Label>
+                  <Textarea 
+                    id="message"
+                    rows={4}
+                    {...register("message", { required: true })}
+                    className={errors.message ? "border-red-500" : ""}
+                  />
+                </div>
+                
+                <Button type="submit" className="w-full">
+                  Enviar mensagem
+                </Button>
+              </form>
+            </div>
+            
+            <div className="bg-gradient-to-br from-primary/10 to-neutral-light p-6 lg:p-8">
+              <h3 className="text-xl font-semibold text-secondary mb-6">Entre em contato</h3>
+              
+              <div className="space-y-6">
+                <div className="flex items-start">
+                  <div className="flex-shrink-0">
+                    <Mail className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="ml-3">
+                    <p className="text-sm font-medium text-secondary">Email</p>
+                    <p className="text-sm text-secondary/80">contato@ruidcar.com.br</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="flex-shrink-0">
+                    <Phone className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="ml-3">
+                    <p className="text-sm font-medium text-secondary">Telefone</p>
+                    <p className="text-sm text-secondary/80">(11) 3456-7890</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="flex-shrink-0">
+                    <MapPin className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="ml-3">
+                    <p className="text-sm font-medium text-secondary">Endereço</p>
+                    <p className="text-sm text-secondary/80">Av. Paulista, 1000 - São Paulo, SP</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div className="mt-8">
+                <h4 className="text-lg font-medium text-secondary mb-4">Agende uma demonstração</h4>
+                <p className="text-secondary/80 mb-4">
+                  Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.
+                </p>
+                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
+                  <a href="tel:+551134567890" className="inline-flex items-center">
+                    <Phone className="h-5 w-5 mr-2" />
+                    Ligar Agora
+                  </a>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}

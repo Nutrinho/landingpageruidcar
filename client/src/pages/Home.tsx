@@ -1,0 +1,27 @@
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import FeaturesSection from "@/components/FeaturesSection";
+import RoiCalculator from "@/components/RoiCalculator";
+import MarketPricing from "@/components/MarketPricing";
+import SuccessCases from "@/components/SuccessCases";
+import TechnicalSpecs from "@/components/TechnicalSpecs";
+import ContactForm from "@/components/ContactForm";
+import Footer from "@/components/Footer";
+
+export default function Home() {
+  return (
+    <div className="flex flex-col min-h-screen bg-white">
+      <Navbar />
+      <main className="flex-grow pt-16">
+        <HeroSection />
+        <FeaturesSection />
+        <RoiCalculator />
+        <MarketPricing />
+        <SuccessCases />
+        <TechnicalSpecs />
+        <ContactForm />
+      </main>
+      <Footer />
+    </div>
+  );
+}

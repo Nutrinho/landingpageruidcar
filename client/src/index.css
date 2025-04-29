@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 20 14.3% 4.1%;
+  --muted: 60 4.8% 95.9%;
+  --muted-foreground: 25 5.3% 44.7%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14.3% 4.1%;
+  --card: 0 0% 100%;
+  --card-foreground: 20 14.3% 4.1%;
+  --border: 20 5.9% 90%;
+  --input: 20 5.9% 90%;
+  --primary: 24 100% 50%; /* FF5F00 - Orange */
+  --primary-foreground: 0 0% 100%; /* White text on orange */
+  --secondary: 210 4% 29%; /* 4A4A4A - Gray */
+  --secondary-foreground: 0 0% 100%; /* White text on gray */
+  --accent: 60 4.8% 95.9%;
+  --accent-foreground: 24 9.8% 10%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 60 9.1% 97.8%;
+  --ring: 24 100% 50%; /* Orange ring */
+  --radius: 0.5rem;
+  
+  /* Chart colors */
+  --chart-1: 24 100% 50%; /* FF5F00 - Orange */
+  --chart-2: 210 4% 29%; /* 4A4A4A - Gray */
+  --chart-3: 0 0% 0%; /* Black */
+  --chart-4: 0 0% 100%; /* White */
+  --chart-5: 142 71% 45%; /* Success green */
+}
+
+.dark {
+  --background: 240 10% 3.9%;
+  --foreground: 0 0% 98%;
+  --muted: 240 3.7% 15.9%;
+  --muted-foreground: 240 5% 64.9%;
+  --popover: 240 10% 3.9%;
+  --popover-foreground: 0 0% 98%;
+  --card: 240 10% 3.9%;
+  --card-foreground: 0 0% 98%;
+  --border: 240 3.7% 15.9%;
+  --input: 240 3.7% 15.9%;
+  --primary: 24 100% 50%; /* FF5F00 - Orange */
+  --primary-foreground: 0 0% 100%; /* White text on orange */
+  --secondary: 210 4% 29%; /* 4A4A4A - Gray */ 
+  --secondary-foreground: 0 0% 100%; /* White text on gray */
+  --accent: 240 3.7% 15.9%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --ring: 24 100% 50%; /* Orange ring */
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16 md:py-20;
+  }
+  
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-secondary mb-4;
+  }
+  
+  .section-subtitle {
+    @apply text-lg text-secondary/80 max-w-3xl mx-auto mb-10;
+  }
+  
+  .feature-card {
+    @apply bg-white rounded-xl p-6 hover:shadow-lg transition-shadow;
+  }
+  
+  .card-stats {
+    @apply bg-white p-4 rounded-lg shadow-sm text-center;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fadeUp {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* Custom slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: #e2e8f0;
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: hsl(var(--primary));
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 0 6px hsl(var(--primary) / 0.1);
+}

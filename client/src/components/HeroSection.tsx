@@ -1,0 +1,112 @@
+import { Button } from "@/components/ui/button";
+import { motion } from "framer-motion";
+import { Play } from "lucide-react";
+
+export default function HeroSection() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.3
+      }
+    }
+  };
+  
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    }
+  };
+
+  return (
+    <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-neutral-light to-white relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <motion.div 
+            className="space-y-6"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.h1 
+              className="text-4xl md:text-5xl font-bold text-secondary leading-tight"
+              variants={itemVariants}
+            >
+              Transforme sua oficina com o <span className="text-primary">RuidCar</span>
+            </motion.h1>
+            
+            <motion.h2 
+              className="text-xl md:text-2xl text-secondary opacity-80"
+              variants={itemVariants}
+            >
+              A tecnologia que já aumentou o faturamento de oficinas em mais de <span className="font-bold text-primary">200%</span>
+            </motion.h2>
+            
+            <motion.div 
+              className="flex flex-col sm:flex-row gap-4 pt-4"
+              variants={itemVariants}
+            >
+              <Button size="lg" asChild>
+                <a href="#calculator">
+                  Calcule seu potencial de faturamento
+                </a>
+              </Button>
+              
+              <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
+                <a href="#contact">
+                  Solicite uma demonstração
+                </a>
+              </Button>
+            </motion.div>
+            
+            <motion.div 
+              className="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-8"
+              variants={itemVariants}
+            >
+              <div className="card-stats">
+                <p className="text-sm text-secondary">Diagnósticos em</p>
+                <p className="text-2xl font-bold text-primary">5 min</p>
+              </div>
+              
+              <div className="card-stats">
+                <p className="text-sm text-secondary">Aumento de</p>
+                <p className="text-2xl font-bold text-primary">200%</p>
+                <p className="text-xs text-secondary">no faturamento</p>
+              </div>
+              
+              <div className="card-stats">
+                <p className="text-sm text-secondary">Taxa de conversão</p>
+                <p className="text-2xl font-bold text-primary">90%</p>
+              </div>
+            </motion.div>
+          </motion.div>
+          
+          <motion.div 
+            className="relative rounded-xl overflow-hidden shadow-xl"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          >
+            <img 
+              src="https://images.unsplash.com/photo-1580757468214-c73f7062a5cb?auto=format&fit=crop&w=800&q=80" 
+              alt="Equipamento RuidCar em uso" 
+              className="w-full h-auto rounded-xl"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end">
+              <div className="p-6">
+                <Button variant="secondary" className="flex items-center gap-2 bg-white/90 hover:bg-white text-secondary">
+                  <Play className="w-5 h-5 text-primary" />
+                  Assista à demonstração
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
