@@ -17,7 +17,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 
@@ -215,11 +215,11 @@ export default function ContactForm() {
                 
                 <div className="flex items-start">
                   <div className="flex-shrink-0">
-                    <Phone className="h-6 w-6 text-primary" />
+                    <MessageSquare className="h-6 w-6 text-primary" />
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-secondary">Telefone</p>
-                    <p className="text-sm text-secondary/80">(11) 3456-7890</p>
+                    <p className="text-sm font-medium text-secondary">WhatsApp</p>
+                    <p className="text-sm text-secondary/80">+55 11 93456-7890</p>
                   </div>
                 </div>
                 
@@ -240,9 +240,9 @@ export default function ContactForm() {
                   Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.
                 </p>
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
-                  <a href="tel:+551134567890" className="inline-flex items-center">
-                    <Phone className="h-5 w-5 mr-2" />
-                    Ligar Agora
+                  <a href="https://wa.me/5511934567890" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
+                    <MessageSquare className="h-5 w-5 mr-2" />
+                    Falar no WhatsApp
                   </a>
                 </Button>
               </div>
