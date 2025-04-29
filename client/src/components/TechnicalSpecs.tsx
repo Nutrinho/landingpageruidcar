@@ -55,8 +55,7 @@ export default function TechnicalSpecs() {
   const advantagesData = [
     "Diagnóstico ultrarrápido em apenas 5 minutos",
     "Compatível com todos os modelos de veículos do mercado",
-    "Sistema exclusivo que identifica a origem exata do ruído",
-    "Treinamento e suporte técnico incluídos"
+    "Sistema exclusivo que identifica a origem exata do ruído"
   ];
 
   const nextImage = () => {
