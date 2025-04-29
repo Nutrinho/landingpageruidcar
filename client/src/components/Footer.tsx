@@ -23,7 +23,7 @@ export default function Footer() {
       whatsapp: "(49) 9 9999-2055",
       whatsappLink: "https://wa.me/554999992055",
       email: "comercial@ruidcar.com.br",
-      address: "Chapecó, SC - Brasil"
+      address: "Lebón Régis, SC - Brasil"
     },
     international: {
       whatsapp: "+55 49 8886-2954",
