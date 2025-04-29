@@ -138,36 +138,46 @@ export default function RoiCalculator() {
   ];
 
   return (
-    <section id="calculator" className="py-16 bg-neutral-light" ref={sectionRef}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="calculator" className="py-20 bg-gradient-to-b from-white to-neutral-light" ref={sectionRef}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        {/* Background decorative elements */}
+        <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/5 rounded-full filter blur-3xl opacity-70"></div>
+        <div className="absolute top-1/2 -right-10 w-32 h-32 bg-primary/10 rounded-full filter blur-2xl opacity-50"></div>
+        
         <motion.div 
-          className="text-center mb-12"
+          className="text-center mb-16 relative"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Calculadora de ROI</h2>
-          <p className="section-subtitle">
-            Descubra o potencial de faturamento que o RuidCar pode trazer para o seu negócio.
+          <div className="inline-block mb-2 bg-primary/10 text-primary font-medium rounded-full px-4 py-1 text-sm">
+            ROI Estimado
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold text-secondary mb-4">Calculadora de Retorno</h2>
+          <p className="text-xl text-secondary/80 max-w-2xl mx-auto">
+            Descubra o potencial de faturamento adicional que o RuidCar pode trazer para o seu negócio.
           </p>
         </motion.div>
         
-        <Card className="bg-white rounded-xl shadow-lg overflow-hidden">
+        <Card className="bg-white rounded-2xl shadow-xl overflow-hidden border-0">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 lg:grid-cols-5">
               {/* Calculator inputs - 2 columns */}
-              <div className="p-6 lg:p-8 lg:col-span-2 border-b lg:border-b-0 lg:border-r border-gray-100">
-                <h3 className="text-xl font-semibold text-secondary mb-6">Insira seus dados</h3>
+              <div className="p-8 lg:col-span-2 border-b lg:border-b-0 lg:border-r border-gray-100 bg-gradient-to-br from-white to-neutral-50">
+                <h3 className="text-2xl font-semibold text-primary mb-8 flex items-center">
+                  <span className="inline-flex justify-center items-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 text-lg">1</span>
+                  Dados do seu negócio
+                </h3>
                 
-                <form className="space-y-6">
-                  <div className="space-y-4">
-                    <div>
-                      <Label htmlFor="business-type">Tipo de estabelecimento</Label>
+                <form className="space-y-8">
+                  <div className="space-y-6">
+                    <div className="transition-all duration-200 hover:translate-y-[-2px]">
+                      <Label htmlFor="business-type" className="text-base font-medium">Tipo de estabelecimento</Label>
                       <Select
                         value={businessType}
                         onValueChange={setBusinessType}
                       >
-                        <SelectTrigger id="business-type" className="mt-1">
+                        <SelectTrigger id="business-type" className="mt-2 border-gray-300 shadow-sm h-12">
                           <SelectValue placeholder="Tipo de estabelecimento" />
                         </SelectTrigger>
                         <SelectContent>
@@ -178,34 +188,34 @@ export default function RoiCalculator() {
                       </Select>
                     </div>
                     
-                    <div>
-                      <Label htmlFor="monthly-services">Atendimentos mensais</Label>
+                    <div className="transition-all duration-200 hover:translate-y-[-2px]">
+                      <Label htmlFor="monthly-services" className="text-base font-medium">Atendimentos mensais</Label>
                       <Input
                         id="monthly-services"
                         type="number"
                         min={1}
                         value={monthlyServices}
                         onChange={(e) => setMonthlyServices(parseInt(e.target.value) || 1)}
-                        className="mt-1"
+                        className="mt-2 border-gray-300 shadow-sm h-12"
                       />
                     </div>
                     
-                    <div>
-                      <Label htmlFor="average-ticket">Ticket médio atual (R$)</Label>
+                    <div className="transition-all duration-200 hover:translate-y-[-2px]">
+                      <Label htmlFor="average-ticket" className="text-base font-medium">Ticket médio atual (R$)</Label>
                       <Input
                         id="average-ticket"
                         type="number"
                         min={1}
                         value={averageTicket}
                         onChange={(e) => setAverageTicket(parseInt(e.target.value) || 1)}
-                        className="mt-1"
+                        className="mt-2 border-gray-300 shadow-sm h-12"
                       />
                     </div>
                     
-                    <div>
-                      <div className="flex justify-between">
-                        <Label htmlFor="noise-percent">% de clientes com problemas de ruído</Label>
-                        <span className="text-primary font-medium">{noisePercent}%</span>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 transition-all duration-200 hover:shadow-md">
+                      <div className="flex justify-between mb-2">
+                        <Label htmlFor="noise-percent" className="text-base font-medium">% de clientes com problemas de ruído</Label>
+                        <span className="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-md">{noisePercent}%</span>
                       </div>
                       <input
                         id="noise-percent"
@@ -214,14 +224,19 @@ export default function RoiCalculator() {
                         max={50}
                         value={noisePercent}
                         onChange={(e) => setNoisePercent(parseInt(e.target.value))}
-                        className="mt-2 block w-full"
+                        className="mt-2 block w-full accent-primary h-2 rounded-lg appearance-none cursor-pointer"
                       />
+                      <div className="flex justify-between mt-1 text-xs text-gray-500">
+                        <span>10%</span>
+                        <span>30%</span>
+                        <span>50%</span>
+                      </div>
                     </div>
                     
-                    <div>
-                      <div className="flex justify-between">
-                        <Label htmlFor="diagnosis-value">Valor médio do diagnóstico (R$)</Label>
-                        <span className="text-primary font-medium">{diagnosisValue}</span>
+                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100 transition-all duration-200 hover:shadow-md">
+                      <div className="flex justify-between mb-2">
+                        <Label htmlFor="diagnosis-value" className="text-base font-medium">Valor médio do diagnóstico (R$)</Label>
+                        <span className="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-md">R$ {diagnosisValue}</span>
                       </div>
                       <input
                         id="diagnosis-value"
@@ -231,119 +246,167 @@ export default function RoiCalculator() {
                         step={50}
                         value={diagnosisValue}
                         onChange={(e) => setDiagnosisValue(parseInt(e.target.value))}
-                        className="mt-2 block w-full"
+                        className="mt-2 block w-full accent-primary h-2 rounded-lg appearance-none cursor-pointer"
                       />
+                      <div className="flex justify-between mt-1 text-xs text-gray-500">
+                        <span>R$ 200</span>
+                        <span>R$ 450</span>
+                        <span>R$ 700</span>
+                      </div>
                     </div>
                   </div>
                 </form>
               </div>
               
               {/* Calculator results - 3 columns */}
-              <div className="p-6 lg:p-8 lg:col-span-3 bg-white">
-                <h3 className="text-xl font-semibold text-secondary mb-6">Resultados</h3>
+              <div className="p-8 lg:col-span-3 bg-white">
+                <h3 className="text-2xl font-semibold text-primary mb-8 flex items-center">
+                  <span className="inline-flex justify-center items-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 text-lg">2</span>
+                  Seu potencial de receita
+                </h3>
                 
                 {/* Results cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                  <div className="bg-neutral-light p-4 rounded-lg">
-                    <p className="text-sm text-secondary mb-1">Diagnósticos mensais</p>
-                    <p className="text-2xl font-bold text-primary">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
+                  <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 p-5 rounded-xl shadow-sm border border-blue-100 flex flex-col">
+                    <p className="text-sm text-blue-800/80 mb-2 flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 opacity-70"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                      Diagnósticos mensais
+                    </p>
+                    <p className="text-3xl font-bold text-blue-700 mt-auto">
                       {results.diagnosticsCount}
                     </p>
                   </div>
-                  <div className="bg-neutral-light p-4 rounded-lg">
-                    <p className="text-sm text-secondary mb-1">Receita com diagnósticos</p>
-                    <p className="text-2xl font-bold text-primary">
+                  <div className="bg-gradient-to-br from-green-50 to-green-100/50 p-5 rounded-xl shadow-sm border border-green-100 flex flex-col">
+                    <p className="text-sm text-green-800/80 mb-2 flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 opacity-70"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                      Receita diagnósticos
+                    </p>
+                    <p className="text-3xl font-bold text-green-600 mt-auto">
                       {`R$ ${results.diagnosisRevenue.toLocaleString('pt-BR')}`}
                     </p>
                   </div>
-                  <div className="bg-neutral-light p-4 rounded-lg">
-                    <p className="text-sm text-secondary mb-1">Serviços adicionais</p>
-                    <p className="text-2xl font-bold text-primary">
+                  <div className="bg-gradient-to-br from-purple-50 to-purple-100/50 p-5 rounded-xl shadow-sm border border-purple-100 flex flex-col">
+                    <p className="text-sm text-purple-800/80 mb-2 flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 opacity-70"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                      Serviços adicionais
+                    </p>
+                    <p className="text-3xl font-bold text-purple-600 mt-auto">
                       {`R$ ${results.additionalServicesRevenue.toLocaleString('pt-BR')}`}
                     </p>
                   </div>
                 </div>
                 
                 {/* Chart and ROI period */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                  <div className="lg:col-span-2">
-                    <div className="h-64">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                  <div className="lg:col-span-2 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
+                    <h4 className="text-lg font-semibold text-gray-700 mb-3 flex items-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 text-primary"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+                      Comparativo de faturamento
+                    </h4>
+                    <div className="h-72">
                       <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={chartData}>
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis dataKey="name" />
+                        <BarChart data={chartData} margin={{ top: 20, right: 30, left: 20, bottom: 10 }}>
+                          <CartesianGrid strokeDasharray="3 3" vertical={false} opacity={0.3} />
+                          <XAxis 
+                            dataKey="name" 
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#555', fontSize: 12 }}
+                          />
                           <YAxis 
                             tickFormatter={(value) => 
                               `R$ ${(value / 1000).toFixed(0)}k`
                             }
+                            axisLine={false}
+                            tickLine={false}
+                            tick={{ fill: '#777', fontSize: 12 }}
                           />
                           <Tooltip 
+                            contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
                             formatter={(value: number) => 
                               [`R$ ${value.toLocaleString('pt-BR')}`, 'Valor']
                             } 
+                            cursor={{ fill: 'rgba(0,0,0,0.05)' }}
                           />
-                          <Bar dataKey="value" fill="#8884d8" />
+                          <Bar 
+                            dataKey="value" 
+                            radius={[4, 4, 0, 0]}
+                            maxBarSize={80}
+                          />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>
                   </div>
-                  <div className="bg-gradient-to-br from-primary/10 to-primary/5 p-5 rounded-lg">
-                    <h4 className="text-lg font-semibold text-secondary mb-2">
+                  <div className="bg-gradient-to-br from-primary/5 via-primary/10 to-primary/5 p-6 rounded-xl shadow-md border border-primary/20 relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full filter blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
+                    <h4 className="text-lg font-bold text-primary mb-4 flex items-center relative z-10">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2"><circle cx="12" cy="12" r="10"></circle><path d="m9 12 2 2 4-4"></path></svg>
                       Retorno do investimento
                     </h4>
-                    <div className="space-y-4">
-                      <div>
-                        <p className="text-sm text-secondary mb-1">Faturamento adicional mensal</p>
-                        <p className="text-2xl font-bold text-primary">
+                    <div className="space-y-5 relative z-10">
+                      <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm">
+                        <p className="text-sm text-gray-600 flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1"><line x1="12" y1="4" x2="12" y2="20"></line><polyline points="18 14 12 20 6 14"></polyline></svg>
+                          Faturamento adicional mensal
+                        </p>
+                        <p className="text-3xl font-bold bg-gradient-to-r from-primary to-blue-600 text-transparent bg-clip-text mt-1">
                           {`R$ ${results.totalAdditionalRevenue.toLocaleString('pt-BR')}`}
                         </p>
                       </div>
-                      <div>
-                        <p className="text-sm text-secondary mb-1">ROI estimado</p>
-                        <p className="text-2xl font-bold text-green-500">
+                      <div className="bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm">
+                        <p className="text-sm text-gray-600 flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-1"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+                          ROI estimado
+                        </p>
+                        <p className="text-3xl font-bold text-green-600 mt-1">
                           {results.roiPeriod}
                         </p>
                       </div>
                       
                       {/* Email input para salvar cálculo */}
                       {showEmailInput ? (
-                        <div className="space-y-2">
-                          <Label htmlFor="email">Seu email para receber os resultados</Label>
+                        <div className="space-y-3 bg-white/70 backdrop-blur-sm p-4 rounded-lg shadow-sm">
+                          <Label htmlFor="email" className="text-sm font-medium text-gray-700">Seu email para receber os resultados</Label>
                           <Input
                             id="email"
                             type="email"
                             placeholder="seu-email@exemplo.com"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
-                            className="mt-1"
+                            className="border-gray-300"
                           />
-                          <div className="grid grid-cols-2 gap-2 mt-2">
+                          <div className="grid grid-cols-2 gap-3 mt-3">
                             <Button 
                               variant="outline" 
                               onClick={() => setShowEmailInput(false)}
                               disabled={saveCalculationMutation.isPending}
+                              className="bg-white hover:bg-gray-50"
                             >
                               Cancelar
                             </Button>
                             <Button 
                               onClick={saveCalculation}
                               disabled={saveCalculationMutation.isPending}
+                              className="bg-primary hover:bg-primary/90"
                             >
                               {saveCalculationMutation.isPending ? "Enviando..." : "Enviar"}
                             </Button>
                           </div>
                         </div>
                       ) : (
-                        <div className="grid grid-cols-1 gap-2">
+                        <div className="space-y-3">
                           <Button 
-                            className="w-full"
+                            className="w-full h-12 text-base font-medium shadow-md bg-primary hover:bg-primary/90 relative overflow-hidden group"
                             onClick={saveCalculation}
                             disabled={saveCalculationMutation.isPending}
                           >
+                            <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-primary/0 via-white/20 to-primary/0 transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
                             {saveCalculationMutation.isPending ? "Salvando..." : "Salvar resultados"}
                           </Button>
-                          <Button className="w-full" variant="secondary" asChild>
+                          <Button className="w-full h-12 text-base font-medium bg-white border-2 border-primary text-primary hover:bg-primary/5" asChild>
                             <a href="#contact">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                               Solicitar orçamento
                             </a>
                           </Button>
