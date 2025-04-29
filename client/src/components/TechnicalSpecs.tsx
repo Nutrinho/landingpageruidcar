@@ -47,7 +47,7 @@ export default function TechnicalSpecs() {
     },
     {
       label: "Painel Elétrico",
-      description: "Controle digital trifásico com interface intuitiva para ajustes de frequência precisos",
+      description: "Equipado com inversor de frequência integrado, ideal para ajuste fácil de velocidades",
       icon: <Award className="h-5 w-5 text-primary" />
     }
   ];
