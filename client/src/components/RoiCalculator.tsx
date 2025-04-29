@@ -21,6 +21,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Button } from "@/components/ui/button";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 export interface ROICalculationResult {
   diagnosticsCount: number;
@@ -38,6 +41,8 @@ export default function RoiCalculator() {
   const [averageTicket, setAverageTicket] = useState(500);
   const [noisePercent, setNoisePercent] = useState(30);
   const [diagnosisValue, setDiagnosisValue] = useState(350);
+  const [email, setEmail] = useState("");
+  const [showEmailInput, setShowEmailInput] = useState(false);
   
   const [results, setResults] = useState<ROICalculationResult>({
     diagnosticsCount: 0,
@@ -51,6 +56,63 @@ export default function RoiCalculator() {
 
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.3 });
+  const { toast } = useToast();
+
+  // Mutation para salvar o cálculo no banco de dados
+  const saveCalculationMutation = useMutation({
+    mutationFn: async (data: {
+      services: number;
+      ticket: number;
+      noisePercent: number;
+      diagnosisValue: number;
+      result: ROICalculationResult;
+      email?: string;
+    }) => {
+      return apiRequest('/api/roi-calculator', {
+        method: 'POST',
+        body: JSON.stringify(data)
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Cálculo salvo com sucesso!",
+        description: "Enviamos os resultados para o seu email.",
+        variant: "default",
+      });
+      setShowEmailInput(false);
+      setEmail("");
+    },
+    onError: (error) => {
+      toast({
+        title: "Erro ao salvar cálculo",
+        description: "Ocorreu um erro ao salvar seu cálculo. Tente novamente.",
+        variant: "destructive",
+      });
+      console.error("Error saving calculation:", error);
+    },
+  });
+
+  // Função para salvar o cálculo
+  const saveCalculation = () => {
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      saveCalculationMutation.mutate({
+        services: monthlyServices,
+        ticket: averageTicket,
+        noisePercent,
+        diagnosisValue,
+        result: results,
+        email
+      });
+    } else if (showEmailInput) {
+      toast({
+        title: "Email inválido",
+        description: "Por favor, insira um email válido para receber os resultados.",
+        variant: "destructive",
+      });
+    } else {
+      setShowEmailInput(true);
+    }
+  };
 
   useEffect(() => {
     const result = calculateROI({
@@ -242,11 +304,51 @@ export default function RoiCalculator() {
                           {results.roiPeriod}
                         </p>
                       </div>
-                      <Button className="w-full" asChild>
-                        <a href="#contact">
-                          Solicitar orçamento
-                        </a>
-                      </Button>
+                      
+                      {/* Email input para salvar cálculo */}
+                      {showEmailInput ? (
+                        <div className="space-y-2">
+                          <Label htmlFor="email">Seu email para receber os resultados</Label>
+                          <Input
+                            id="email"
+                            type="email"
+                            placeholder="seu-email@exemplo.com"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                            className="mt-1"
+                          />
+                          <div className="grid grid-cols-2 gap-2 mt-2">
+                            <Button 
+                              variant="outline" 
+                              onClick={() => setShowEmailInput(false)}
+                              disabled={saveCalculationMutation.isPending}
+                            >
+                              Cancelar
+                            </Button>
+                            <Button 
+                              onClick={saveCalculation}
+                              disabled={saveCalculationMutation.isPending}
+                            >
+                              {saveCalculationMutation.isPending ? "Enviando..." : "Enviar"}
+                            </Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="grid grid-cols-1 gap-2">
+                          <Button 
+                            className="w-full"
+                            onClick={saveCalculation}
+                            disabled={saveCalculationMutation.isPending}
+                          >
+                            {saveCalculationMutation.isPending ? "Salvando..." : "Salvar resultados"}
+                          </Button>
+                          <Button className="w-full" variant="secondary" asChild>
+                            <a href="#contact">
+                              Solicitar orçamento
+                            </a>
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

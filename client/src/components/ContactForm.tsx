@@ -1,12 +1,15 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
 import { 
   Select,
   SelectContent,
@@ -16,21 +19,52 @@ import {
 } from "@/components/ui/select";
 import { Mail, Phone, MapPin } from "lucide-react";
 
-interface ContactFormData {
-  fullName: string;
-  company: string;
-  email: string;
-  phone: string;
-  businessType: string;
-  message: string;
-}
+// Esquema de validação do formulário
+const contactFormSchema = z.object({
+  fullName: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"),
+  company: z.string().min(1, "Nome da empresa é obrigatório"),
+  email: z.string().email("Email inválido"),
+  phone: z.string().min(8, "Telefone deve ter pelo menos 8 dígitos"),
+  businessType: z.string(),
+  message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres")
+});
+
+type ContactFormData = z.infer<typeof contactFormSchema>;
 
 export default function ContactForm() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const { toast } = useToast();
+
+  // Mutation para salvar mensagem de contato
+  const contactMutation = useMutation({
+    mutationFn: async (data: ContactFormData) => {
+      return apiRequest('/api/contact', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Mensagem enviada com sucesso!",
+        description: "Entraremos em contato em breve.",
+        variant: "default",
+      });
+      reset();
+    },
+    onError: (error) => {
+      toast({
+        title: "Erro ao enviar mensagem",
+        description: "Por favor, tente novamente mais tarde.",
+        variant: "destructive",
+      });
+      console.error("Error submitting contact form:", error);
+    },
+  });
   
-  const { register, handleSubmit, formState: { errors }, reset } = useForm<ContactFormData>({
+  // Formulário com validação zod
+  const { register, handleSubmit, formState: { errors }, reset, setValue } = useForm<ContactFormData>({
+    resolver: zodResolver(contactFormSchema),
     defaultValues: {
       fullName: "",
       company: "",
@@ -41,21 +75,8 @@ export default function ContactForm() {
     }
   });
 
-  const onSubmit = async (data: ContactFormData) => {
-    try {
-      await apiRequest("POST", "/api/contact", data);
-      toast({
-        title: "Mensagem enviada",
-        description: "Entraremos em contato em breve!",
-      });
-      reset();
-    } catch (error) {
-      toast({
-        title: "Erro ao enviar mensagem",
-        description: "Por favor, tente novamente mais tarde.",
-        variant: "destructive",
-      });
-    }
+  const onSubmit = (data: ContactFormData) => {
+    contactMutation.mutate(data);
   };
 
   return (
