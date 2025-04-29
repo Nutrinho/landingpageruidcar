@@ -42,7 +42,7 @@ export default function TechnicalSpecs() {
     },
     {
       label: "Cavaletes de Apoio",
-      description: "Suporte para veículos de até 3.000 kg com ajuste de altura e estabilidade reforçada",
+      description: "Suporte para veículos de até 3.000 kg com estabilidade reforçada",
       icon: <ShieldCheck className="h-5 w-5 text-primary" />
     },
     {
