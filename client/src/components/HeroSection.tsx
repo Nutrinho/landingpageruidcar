@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Play, Award, CheckCircle } from "lucide-react";
 import DemoVideo from "@/components/DemoVideo";
 import VideoSalesLetter from "@/components/VideoSalesLetter";
+import { useTranslation } from "react-i18next";
 
 // Importar a imagem do RuidCar
 import ruidcarImg from "@assets/ruidcar_sec1.png";

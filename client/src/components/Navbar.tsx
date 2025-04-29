@@ -3,8 +3,11 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/LanguageSwitcher";
 
 export default function Navbar() {
+  const { t } = useTranslation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const toggleMenu = () => {
@@ -23,14 +26,18 @@ export default function Navbar() {
             </Link>
           </div>
           
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             <NavLinks className="text-secondary hover:text-primary font-medium transition-colors" />
             <Button asChild>
-              <a href="#contact">Contato</a>
+              <a href="#contact">{t('nav.contact')}</a>
             </Button>
+            <div className="ml-2">
+              <LanguageSwitcher />
+            </div>
           </div>
           
-          <div className="flex md:hidden items-center">
+          <div className="flex md:hidden items-center space-x-2">
+            <LanguageSwitcher />
             <button
               type="button"
               className="text-secondary hover:text-primary"
@@ -59,7 +66,7 @@ export default function Navbar() {
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             <NavLinks className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md" />
             <a href="#contact" className="block px-3 py-2 bg-primary text-white rounded-md">
-              Contato
+              {t('nav.contact')}
             </a>
           </div>
         </motion.div>
@@ -73,29 +80,31 @@ interface NavLinksProps {
 }
 
 function NavLinks({ className }: NavLinksProps) {
+  const { t } = useTranslation();
+  
   return (
     <>
       <a href="#calculator" className={className}>
-        Calculadora ROI
+        {t('calculator.title')}
       </a>
       <a href="#pricing" className={className}>
-        Preços de Mercado
+        {t('nav.features')}
       </a>
       <a href="#testimonials-gallery" className={className}>
-        Depoimentos
+        {t('nav.testimonials')}
       </a>
       <a href="#success" className={className}>
-        Casos de Sucesso
+        {t('roi.title')}
       </a>
       <a href="#specifications" className={className}>
-        Especificações
+        {t('nav.specs')}
       </a>
       <a href="#influencers" className={className}>
-        Influenciadores
+        {t('recognition.title')}
       </a>
       <Link href="/map">
         <a className={className}>
-          Mapa Interativo
+          {t('nav.about')}
         </a>
       </Link>
     </>
