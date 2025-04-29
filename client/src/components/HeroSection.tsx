@@ -9,6 +9,8 @@ import { useTranslation } from "react-i18next";
 import ruidcarImg from "@assets/ruidcar_sec1.png";
 
 export default function HeroSection() {
+  const { t } = useTranslation();
+  
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -53,7 +55,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-primary">RuidCar:</span> A Tecnologia Patenteada que Dobra o Faturamento da Sua Oficina
+            <span className="text-primary">RuidCar:</span> {t('hero.title')}
           </motion.h1>
           
           <motion.h2 
@@ -62,7 +64,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            Diagnósticos precisos em 5 minutos e um novo serviço altamente lucrativo para sua oficina
+            {t('hero.subtitle')}
           </motion.h2>
         </div>
         
@@ -76,19 +78,19 @@ export default function HeroSection() {
               transition={{ duration: 0.8 }}
             >
               <VideoSalesLetter 
-                title="Descubra como o RuidCar revoluciona diagnósticos automotivos"
+                title={t('vsl.title')}
               />
               
               {/* Badge "Homologado" */}
               <div className="mt-3 flex items-center justify-start gap-4">
                 <div className="bg-blue-50 text-blue-700 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
                   <Award className="w-4 h-4 mr-1 text-blue-500" />
-                  Homologado pela Volkswagen
+                  {t('vsl.badges.volkswagen')}
                 </div>
                 
                 <div className="bg-green-50 text-green-700 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
                   <CheckCircle className="w-4 h-4 mr-1 text-green-500" />
-                  +200 oficinas atendidas
+                  {t('vsl.badges.workshops')}
                 </div>
               </div>
               
@@ -105,7 +107,7 @@ export default function HeroSection() {
                   asChild
                 >
                   <a href="#contact">
-                    <span className="relative z-10">Agende sua Demonstração Gratuita Agora!</span>
+                    <span className="relative z-10">{t('hero.cta.demo')}</span>
                     <span className="absolute bottom-0 left-0 w-full h-1 bg-white/30 group-hover:h-full transition-all duration-300 opacity-30"></span>
                   </a>
                 </Button>
@@ -125,7 +127,7 @@ export default function HeroSection() {
                 className="text-xl font-bold text-secondary mb-4"
                 variants={itemVariants}
               >
-                Resultados comprovados:
+                {t('hero.results.title')}
               </motion.h3>
               
               <motion.div 
@@ -133,21 +135,21 @@ export default function HeroSection() {
                 variants={itemVariants}
               >
                 <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-secondary">Diagnósticos em apenas</p>
-                  <p className="text-3xl font-bold text-primary">5 minutos</p>
-                  <p className="text-xs text-secondary/70">contra 2+ horas no método tradicional</p>
+                  <p className="text-sm text-secondary">{t('hero.results.diagnose.label')}</p>
+                  <p className="text-3xl font-bold text-primary">{t('hero.results.diagnose.value')}</p>
+                  <p className="text-xs text-secondary/70">{t('hero.results.diagnose.comparison')}</p>
                 </div>
                 
                 <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-secondary">Aumento médio de</p>
-                  <p className="text-3xl font-bold text-primary">200%</p>
-                  <p className="text-xs text-secondary/70">no faturamento mensal das oficinas</p>
+                  <p className="text-sm text-secondary">{t('hero.results.revenue.label')}</p>
+                  <p className="text-3xl font-bold text-primary">{t('hero.results.revenue.value')}</p>
+                  <p className="text-xs text-secondary/70">{t('hero.results.revenue.description')}</p>
                 </div>
                 
                 <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-secondary">Taxa de conversão</p>
-                  <p className="text-3xl font-bold text-primary">90%</p>
-                  <p className="text-xs text-secondary/70">dos diagnósticos viram serviços</p>
+                  <p className="text-sm text-secondary">{t('hero.results.conversion.label')}</p>
+                  <p className="text-3xl font-bold text-primary">{t('hero.results.conversion.value')}</p>
+                  <p className="text-xs text-secondary/70">{t('hero.results.conversion.description')}</p>
                 </div>
               </motion.div>
               
@@ -161,7 +163,7 @@ export default function HeroSection() {
                   asChild
                 >
                   <a href="#calculator">
-                    Calcule seu Potencial de Faturamento
+                    {t('hero.cta.calculator')}
                   </a>
                 </Button>
               </motion.div>

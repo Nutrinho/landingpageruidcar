@@ -1,6 +1,7 @@
 import { useState, useRef } from 'react';
 import { Play, Volume2, VolumeX } from 'lucide-react';
 import { motion } from "framer-motion";
+import { useTranslation } from 'react-i18next';
 
 interface VideoSalesLetterProps {
   videoUrl?: string;
@@ -13,6 +14,7 @@ export default function VideoSalesLetter({
   thumbnailUrl = "/assets/ruidcar_sec1.png", // Substitua por thumbnail real
   title = "Descubra como o RuidCar pode transformar sua oficina"
 }: VideoSalesLetterProps) {
+  const { t } = useTranslation();
   const [isPlaying, setIsPlaying] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -51,7 +53,7 @@ export default function VideoSalesLetter({
             >
               <Play className="h-8 w-8 md:h-10 md:w-10 text-white ml-1" />
             </motion.button>
-            <p className="text-white text-sm mt-4">Assista ao vídeo de apresentação</p>
+            <p className="text-white text-sm mt-4">{t('vsl.watch')}</p>
           </div>
         )}
         
