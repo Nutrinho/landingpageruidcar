@@ -8,6 +8,8 @@ import TechnicalSpecs from "@/components/TechnicalSpecs";
 import MediaSection from "@/components/MediaSection";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
+import InfluencersSection from "@/components/InfluencersSection";
+import PatentedProduct from "@/components/PatentedProduct";
 
 export default function Home() {
   return (

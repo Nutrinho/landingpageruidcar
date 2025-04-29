@@ -177,7 +177,7 @@ export default function SuccessCases() {
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
             >
-              {testimonials.map((testimonial) => (
+              {testimonials && testimonials.map((testimonial) => (
                 <motion.div 
                   key={testimonial.id}
                   className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-gray-100"
@@ -256,7 +256,7 @@ export default function SuccessCases() {
                     "{testimonial.testimonial}"
                   </p>
                   
-                  {renderTestimonialStats(testimonial.statsJson)}
+                  {renderTestimonialStats(testimonial.statsJson || null)}
                 </motion.div>
               ))}
             </motion.div>
