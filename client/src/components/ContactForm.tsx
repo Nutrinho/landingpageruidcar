@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { apiRequest } from "@/lib/queryClient";
+import type { CountryData } from 'react-phone-input-2';
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { 
@@ -142,24 +143,28 @@ export default function ContactForm() {
                   </div>
                   <div>
                     <Label htmlFor="whatsapp">WhatsApp</Label>
-                    <div className={errors.whatsapp ? "border-red-500 rounded" : ""}>
+                    <div className={errors.whatsapp ? "border-red-500 rounded phone-input-container" : "phone-input-container"}>
                       <PhoneInput
                         country={'br'}
                         inputProps={{
                           id: 'whatsapp',
                           name: 'whatsapp',
                           required: true,
+                          placeholder: 'Insira seu WhatsApp com DDD'
                         }}
                         onChange={(value, countryData) => {
                           setValue('whatsapp', value);
-                          setValue('country', typeof countryData === 'object' && countryData ? (countryData as any).countryCode || 'br' : 'br');
+                          setValue('country', (countryData as CountryData)?.countryCode || 'br');
                         }}
                         countryCodeEditable={false}
                         enableSearch={true}
-                        onlyCountries={[]}
+                        disableSearchIcon={false}
+                        searchPlaceholder="Buscar país..."
+                        searchNotFound="País não encontrado"
                         preferredCountries={['br', 'us', 'es', 'pt', 'ar', 'co', 'mx']}
                         inputClass="w-full"
                         containerClass="w-full"
+                        dropdownClass="country-dropdown"
                       />
                     </div>
                   </div>
