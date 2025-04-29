@@ -1,56 +1,75 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { TrendingUp, User, Video, Play, Pause } from "lucide-react";
+import { TrendingUp, User, Video, Play, Pause, Loader2 } from "lucide-react";
+import { Testimonial } from "@shared/schema";
+import { Skeleton } from "@/components/ui/skeleton";
+
+interface TestimonialStat {
+  label: string;
+  value: string;
+}
 
 export default function SuccessCases() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
-  const [activeVideo, setActiveVideo] = useState<string | null>(null);
+  const [activeMedia, setActiveMedia] = useState<string | null>(null);
   
-  const successCases = [
+  // Buscar depoimentos do banco de dados
+  const { data: testimonialsData, isLoading, error } = useQuery<{ testimonials: Testimonial[] }>({
+    queryKey: ['/api/testimonials/featured'],
+    retry: 1,
+  });
+  
+  // Caso não tenha dados ainda, usar dados padrão
+  const fallbackCases = [
     {
+      id: 1,
       name: "Maquinho JMX",
       location: "Rio de Janeiro, RJ",
-      type: "video",
-      videoId: "maquinho",
-      thumbnailUrl: "/assets/maquinho-thumbnail.jpg",
+      mediaType: "video",
+      mediaUrl: "/assets/deposimento-maquinho.mp4",
       testimonial: "O equipamento RuidCar é revolucionário para nossa oficina. Conseguimos diagnosticar problemas complexos em minutos, o que antes levava horas de trabalho.",
-      stats: [
+      statsJson: JSON.stringify([
         { label: "Aumento de faturamento", value: "195%" },
         { label: "ROI alcançado em", value: "3 meses" }
-      ]
+      ])
     },
     {
+      id: 2,
       name: "Juninho Concept",
       location: "São Paulo, SP",
-      type: "video",
-      videoId: "juninho",
-      thumbnailUrl: "/assets/juninho-thumbnail.jpg",
+      mediaType: "video",
+      mediaUrl: "/assets/deposimento-juninho.mp4",
       testimonial: "O RuidCar se tornou indispensável no nosso dia a dia. Nos permitiu criar um serviço exclusivo de diagnóstico que os clientes valorizam muito.",
-      stats: [
+      statsJson: JSON.stringify([
         { label: "Valor por diagnóstico", value: "R$ 800,00" },
         { label: "ROI alcançado em", value: "1 mês" }
-      ]
+      ])
     },
     {
+      id: 3,
       name: "Erasmo - Especialista em Suspensão",
       location: "Belo Horizonte, MG",
-      type: "audio",
-      audioId: "erasmo",
+      mediaType: "audio",
+      mediaUrl: "/assets/depoismento-erasmo.mp3",
       testimonial: "O RuidCar mudou completamente nossa forma de trabalhar. Diagnósticos mais rápidos, precisos e com menos retrabalho. Nossa oficina virou referência na região.",
-      stats: [
+      statsJson: JSON.stringify([
         { label: "Diagnósticos mensais", value: "30+" },
         { label: "Faturamento adicional", value: "R$ 9.000,00/mês" }
-      ]
+      ])
     }
   ];
 
-  const playVideo = (videoId: string) => {
-    if (activeVideo === videoId) {
-      setActiveVideo(null);
+  // Determinar os depoimentos a serem exibidos
+  const testimonials = testimonialsData?.testimonials || fallbackCases;
+
+  const toggleMedia = (mediaUrl: string) => {
+    if (activeMedia === mediaUrl) {
+      setActiveMedia(null);
     } else {
-      setActiveVideo(videoId);
+      setActiveMedia(mediaUrl);
     }
   };
 
@@ -70,6 +89,28 @@ export default function SuccessCases() {
       opacity: 1,
       y: 0,
       transition: { duration: 0.6, ease: "easeOut" }
+    }
+  };
+
+  const renderTestimonialStats = (statsJson: string | null) => {
+    if (!statsJson) return null;
+    
+    try {
+      const stats = JSON.parse(statsJson) as TestimonialStat[];
+      return (
+        <div className="mt-4 space-y-2">
+          {stats.map((stat, statIndex) => (
+            <div key={statIndex} className="flex items-center">
+              <p className="text-sm font-medium text-secondary mr-2">{stat.label}:</p>
+              <p className={`text-sm font-bold ${statIndex === 1 ? 'text-green-500' : 'text-primary'}`}>
+                {stat.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      );
+    } catch (e) {
+      return null;
     }
   };
 
@@ -110,89 +151,116 @@ export default function SuccessCases() {
             </div>
           </motion.div>
           
+          {/* Estado de carregamento */}
+          {isLoading && (
+            <div className="flex flex-col items-center justify-center py-8">
+              <Loader2 className="h-8 w-8 text-primary animate-spin mb-4" />
+              <p className="text-secondary">Carregando depoimentos...</p>
+            </div>
+          )}
+
+          {/* Estado de erro */}
+          {error && (
+            <div className="text-center py-8">
+              <p className="text-red-500 mb-2">Erro ao carregar depoimentos</p>
+              <Button onClick={() => window.location.reload()} variant="outline">
+                Tentar novamente
+              </Button>
+            </div>
+          )}
+          
           {/* Testimonials */}
-          <motion.div 
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8"
-            variants={containerVariants}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-          >
-            {successCases.map((testimonial, index) => (
-              <motion.div 
-                key={index}
-                className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-gray-100"
-                variants={itemVariants}
-              >
-                <div className="flex items-center mb-4">
-                  <div className="bg-primary/10 rounded-full h-12 w-12 flex items-center justify-center mr-4">
-                    {testimonial.type === 'video' ? (
-                      <Video className="h-6 w-6 text-primary" />
-                    ) : (
-                      <User className="h-6 w-6 text-primary" />
-                    )}
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-secondary">{testimonial.name}</h4>
-                    <p className="text-sm text-secondary/70">{testimonial.location}</p>
-                  </div>
-                </div>
-                
-                {testimonial.type === 'video' && (
-                  <div className="mb-4 relative rounded-lg overflow-hidden bg-gray-100 aspect-video cursor-pointer" 
-                       onClick={() => testimonial.videoId && playVideo(testimonial.videoId)}>
-                    {activeVideo === testimonial.videoId ? (
-                      <div className="absolute inset-0 bg-black flex items-center justify-center">
-                        <Pause className="h-12 w-12 text-white opacity-70 hover:opacity-100 transition-opacity" />
-                      </div>
-                    ) : (
-                      <>
-                        <div className="absolute inset-0 flex items-center justify-center">
-                          <div className="h-12 w-12 rounded-full bg-primary/90 flex items-center justify-center">
-                            <Play className="h-6 w-6 text-white" />
-                          </div>
-                        </div>
-                        <div className="w-full h-full bg-gray-800">
-                          <p className="text-white text-center p-4">Clique para ver o depoimento</p>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                )}
-                
-                {testimonial.type === 'audio' && (
-                  <div className="mb-4 p-3 bg-gray-50 rounded-lg flex items-center space-x-2">
-                    <Button 
-                      size="sm" 
-                      variant="outline" 
-                      className="h-8 w-8 p-0 rounded-full"
-                      onClick={() => testimonial.audioId && playVideo(testimonial.audioId)}
-                    >
-                      {activeVideo === testimonial.audioId ? (
-                        <Pause className="h-4 w-4" />
+          {!isLoading && !error && (
+            <motion.div 
+              className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-8"
+              variants={containerVariants}
+              initial="hidden"
+              animate={isInView ? "visible" : "hidden"}
+            >
+              {testimonials.map((testimonial) => (
+                <motion.div 
+                  key={testimonial.id}
+                  className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-gray-100"
+                  variants={itemVariants}
+                >
+                  <div className="flex items-center mb-4">
+                    <div className="bg-primary/10 rounded-full h-12 w-12 flex items-center justify-center mr-4">
+                      {testimonial.mediaType === 'video' ? (
+                        <Video className="h-6 w-6 text-primary" />
+                      ) : testimonial.mediaType === 'audio' ? (
+                        <Play className="h-6 w-6 text-primary" />
                       ) : (
-                        <Play className="h-4 w-4" />
+                        <User className="h-6 w-6 text-primary" />
                       )}
-                    </Button>
-                    <span className="text-sm text-secondary/70">Depoimento em áudio</span>
-                  </div>
-                )}
-                
-                <p className="text-secondary/80 italic">
-                  "{testimonial.testimonial}"
-                </p>
-                <div className="mt-4 space-y-2">
-                  {testimonial.stats.map((stat, statIndex) => (
-                    <div key={statIndex} className="flex items-center">
-                      <p className="text-sm font-medium text-secondary mr-2">{stat.label}:</p>
-                      <p className={`text-sm font-bold ${statIndex === 1 ? 'text-green-500' : 'text-primary'}`}>
-                        {stat.value}
-                      </p>
                     </div>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+                    <div>
+                      <h4 className="font-semibold text-secondary">{testimonial.name}</h4>
+                      <p className="text-sm text-secondary/70">{testimonial.location}</p>
+                    </div>
+                  </div>
+                  
+                  {testimonial.mediaType === 'video' && testimonial.mediaUrl && (
+                    <div className="mb-4 relative rounded-lg overflow-hidden bg-gray-100 aspect-video cursor-pointer" 
+                         onClick={() => toggleMedia(testimonial.mediaUrl || '')}>
+                      {activeMedia === testimonial.mediaUrl ? (
+                        <video 
+                          src={testimonial.mediaUrl} 
+                          className="w-full h-full object-cover" 
+                          controls 
+                          autoPlay 
+                        />
+                      ) : (
+                        <>
+                          <div className="absolute inset-0 flex items-center justify-center z-10">
+                            <div className="h-12 w-12 rounded-full bg-primary/90 flex items-center justify-center">
+                              <Play className="h-6 w-6 text-white" />
+                            </div>
+                          </div>
+                          <div className="w-full h-full bg-gray-800 flex items-center justify-center">
+                            <p className="text-white text-center p-4">Clique para ver o depoimento</p>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  )}
+                  
+                  {testimonial.mediaType === 'audio' && testimonial.mediaUrl && (
+                    <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+                      {activeMedia === testimonial.mediaUrl ? (
+                        <audio 
+                          src={testimonial.mediaUrl} 
+                          className="w-full" 
+                          controls 
+                          autoPlay
+                        />
+                      ) : (
+                        <div className="flex items-center space-x-2">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="h-8 w-8 p-0 rounded-full"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleMedia(testimonial.mediaUrl || '');
+                            }}
+                          >
+                            <Play className="h-4 w-4" />
+                          </Button>
+                          <span className="text-sm text-secondary/70">Ouvir depoimento em áudio</span>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  
+                  <p className="text-secondary/80 italic">
+                    "{testimonial.testimonial}"
+                  </p>
+                  
+                  {renderTestimonialStats(testimonial.statsJson)}
+                </motion.div>
+              ))}
+            </motion.div>
+          )}
           
           <motion.div 
             className="mt-12 text-center"

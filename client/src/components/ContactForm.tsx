@@ -48,7 +48,6 @@ export default function ContactForm() {
       toast({
         title: "Mensagem enviada com sucesso!",
         description: "Entraremos em contato em breve.",
-        variant: "default",
       });
       reset();
     },
@@ -175,8 +174,8 @@ export default function ContactForm() {
                   />
                 </div>
                 
-                <Button type="submit" className="w-full">
-                  Enviar mensagem
+                <Button type="submit" className="w-full" disabled={contactMutation.isPending}>
+                  {contactMutation.isPending ? "Enviando..." : "Enviar mensagem"}
                 </Button>
               </form>
             </div>
