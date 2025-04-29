@@ -27,9 +27,9 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-neutral-light to-white relative overflow-hidden">
+    <section className="pt-6 pb-16 md:pt-6 md:pb-24 bg-gradient-to-br from-neutral-light to-white relative overflow-hidden">
       {/* Frase bíblica no topo */}
-      <div className="w-full bg-gradient-to-r from-secondary/5 via-secondary/10 to-secondary/5 mb-10">
+      <div className="w-full bg-gradient-to-r from-secondary/5 via-secondary/10 to-secondary/5 mb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
             <p className="text-secondary/80 italic text-sm font-serif">
