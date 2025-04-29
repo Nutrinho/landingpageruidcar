@@ -125,9 +125,8 @@ export default function SuccessCases() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Casos de Sucesso</h2>
+          <h2 className="section-title"></h2>
           <p className="section-subtitle">
-            Resultados reais de clientes que utilizam o RuidCar.
           </p>
         </motion.div>
         
