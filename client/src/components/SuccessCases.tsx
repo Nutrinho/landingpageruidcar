@@ -15,13 +15,13 @@ export default function SuccessCases() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const [activeMedia, setActiveMedia] = useState<string | null>(null);
-  
+
   // Buscar depoimentos do banco de dados
   const { data: testimonialsData, isLoading, error } = useQuery<{ testimonials: Testimonial[] }>({
     queryKey: ['/api/testimonials/featured'],
     retry: 1,
   });
-  
+
   // Caso não tenha dados ainda, usar dados padrão
   const fallbackCases = [
     {
@@ -82,7 +82,7 @@ export default function SuccessCases() {
       }
     }
   };
-  
+
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
@@ -94,11 +94,11 @@ export default function SuccessCases() {
 
   const renderTestimonialStats = (statsJson: string | null) => {
     if (!statsJson) return null;
-    
+
     try {
       const stats = JSON.parse(statsJson) as TestimonialStat[];
       if (!Array.isArray(stats)) return null;
-      
+
       return (
         <div className="mt-4 space-y-2">
           {stats.map((stat, statIndex) => (
@@ -129,10 +129,10 @@ export default function SuccessCases() {
           <p className="section-subtitle">
           </p>
         </motion.div>
-        
+
         <div className="relative pb-12">
           <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20"></div>
-          
+
           <motion.div 
             className="relative mb-12"
             initial={{ opacity: 0, y: 20 }}
@@ -152,7 +152,7 @@ export default function SuccessCases() {
               </p>
             </div>
           </motion.div>
-          
+
           {/* Estado de carregamento */}
           {isLoading && (
             <div className="flex flex-col items-center justify-center py-8">
@@ -170,7 +170,7 @@ export default function SuccessCases() {
               </Button>
             </div>
           )}
-          
+
           {/* Testimonials */}
           {!isLoading && !error && (
             <motion.div 
@@ -200,7 +200,7 @@ export default function SuccessCases() {
                       <p className="text-sm text-secondary/70">{testimonial.location}</p>
                     </div>
                   </div>
-                  
+
                   {testimonial.mediaType === 'video' && testimonial.mediaUrl && (
                     <div className="mb-4 relative rounded-lg overflow-hidden bg-gray-100 aspect-video cursor-pointer" 
                          onClick={() => toggleMedia(testimonial.mediaUrl || '')}>
@@ -225,7 +225,7 @@ export default function SuccessCases() {
                       )}
                     </div>
                   )}
-                  
+
                   {testimonial.mediaType === 'audio' && testimonial.mediaUrl && (
                     <div className="mb-4 p-3 bg-gray-50 rounded-lg">
                       {activeMedia === testimonial.mediaUrl ? (
@@ -253,17 +253,17 @@ export default function SuccessCases() {
                       )}
                     </div>
                   )}
-                  
+
                   <p className="text-secondary/80 italic">
                     "{testimonial.testimonial}"
                   </p>
-                  
+
                   {renderTestimonialStats(typeof testimonial.statsJson === 'string' ? testimonial.statsJson : null)}
                 </motion.div>
               ))}
             </motion.div>
           )}
-          
+
           <motion.div 
             className="mt-12 text-center"
             initial={{ opacity: 0, y: 20 }}
