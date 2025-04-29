@@ -1,41 +1,58 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { TrendingUp, User } from "lucide-react";
+import { TrendingUp, User, Video, Play, Pause } from "lucide-react";
 
 export default function SuccessCases() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const [activeVideo, setActiveVideo] = useState<string | null>(null);
   
   const successCases = [
     {
-      name: "Auto Center São Paulo",
-      location: "São Paulo, SP",
-      testimonial: "Antes do RuidCar, perdíamos horas tentando identificar ruídos. Agora diagnosticamos em minutos e aumentamos nosso faturamento em mais de 180% nos primeiros 3 meses.",
+      name: "Maquinho JMX",
+      location: "Rio de Janeiro, RJ",
+      type: "video",
+      videoId: "maquinho",
+      thumbnailUrl: "/assets/maquinho-thumbnail.jpg",
+      testimonial: "O equipamento RuidCar é revolucionário para nossa oficina. Conseguimos diagnosticar problemas complexos em minutos, o que antes levava horas de trabalho.",
       stats: [
-        { label: "Aumento de faturamento", value: "180%" },
-        { label: "ROI alcançado em", value: "4 meses" }
+        { label: "Aumento de faturamento", value: "195%" },
+        { label: "ROI alcançado em", value: "3 meses" }
       ]
     },
     {
-      name: "Blindadora Premium",
-      location: "Rio de Janeiro, RJ",
-      testimonial: "Criamos um serviço especializado para diagnóstico de ruídos pós-blindagem. Cobramos R$700 por diagnóstico e temos uma agenda cheia. O RuidCar se pagou no primeiro mês.",
+      name: "Juninho Concept",
+      location: "São Paulo, SP",
+      type: "video",
+      videoId: "juninho",
+      thumbnailUrl: "/assets/juninho-thumbnail.jpg",
+      testimonial: "O RuidCar se tornou indispensável no nosso dia a dia. Nos permitiu criar um serviço exclusivo de diagnóstico que os clientes valorizam muito.",
       stats: [
-        { label: "Valor por diagnóstico", value: "R$ 700,00" },
+        { label: "Valor por diagnóstico", value: "R$ 800,00" },
         { label: "ROI alcançado em", value: "1 mês" }
       ]
     },
     {
-      name: "Mecânica Especializada",
+      name: "Erasmo - Especialista em Suspensão",
       location: "Belo Horizonte, MG",
-      testimonial: "Nossa oficina agora é referência em diagnóstico de ruídos. Fazemos em média 25 diagnósticos por mês a R$300 cada. O RuidCar nos colocou em outro patamar no mercado.",
+      type: "audio",
+      audioId: "erasmo",
+      testimonial: "O RuidCar mudou completamente nossa forma de trabalhar. Diagnósticos mais rápidos, precisos e com menos retrabalho. Nossa oficina virou referência na região.",
       stats: [
-        { label: "Diagnósticos mensais", value: "25" },
-        { label: "Faturamento adicional", value: "R$ 7.500,00/mês" }
+        { label: "Diagnósticos mensais", value: "30+" },
+        { label: "Faturamento adicional", value: "R$ 9.000,00/mês" }
       ]
     }
   ];
+
+  const playVideo = (videoId: string) => {
+    if (activeVideo === videoId) {
+      setActiveVideo(null);
+    } else {
+      setActiveVideo(videoId);
+    }
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -57,7 +74,7 @@ export default function SuccessCases() {
   };
 
   return (
-    <section id="success" className="py-16 bg-gradient-to-br from-neutral-light to-white" ref={sectionRef}>
+    <section id="success" className="py-16 bg-gradient-to-br from-gray-50 to-white" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -65,9 +82,9 @@ export default function SuccessCases() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Casos de Sucesso</h2>
+          <h2 className="section-title">Depoimentos Reais</h2>
           <p className="section-subtitle">
-            Conheça histórias reais de oficinas e centros automotivos que transformaram seu negócio com o RuidCar.
+            Conheça histórias reais de profissionais que transformaram seu negócio com o RuidCar.
           </p>
         </motion.div>
         
@@ -108,13 +125,58 @@ export default function SuccessCases() {
               >
                 <div className="flex items-center mb-4">
                   <div className="bg-primary/10 rounded-full h-12 w-12 flex items-center justify-center mr-4">
-                    <User className="h-6 w-6 text-primary" />
+                    {testimonial.type === 'video' ? (
+                      <Video className="h-6 w-6 text-primary" />
+                    ) : (
+                      <User className="h-6 w-6 text-primary" />
+                    )}
                   </div>
                   <div>
                     <h4 className="font-semibold text-secondary">{testimonial.name}</h4>
                     <p className="text-sm text-secondary/70">{testimonial.location}</p>
                   </div>
                 </div>
+                
+                {testimonial.type === 'video' && (
+                  <div className="mb-4 relative rounded-lg overflow-hidden bg-gray-100 aspect-video cursor-pointer" 
+                       onClick={() => playVideo(testimonial.videoId)}>
+                    {activeVideo === testimonial.videoId ? (
+                      <div className="absolute inset-0 bg-black flex items-center justify-center">
+                        <Pause className="h-12 w-12 text-white opacity-70 hover:opacity-100 transition-opacity" />
+                      </div>
+                    ) : (
+                      <>
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <div className="h-12 w-12 rounded-full bg-primary/90 flex items-center justify-center">
+                            <Play className="h-6 w-6 text-white" />
+                          </div>
+                        </div>
+                        <div className="w-full h-full bg-gray-800">
+                          <p className="text-white text-center p-4">Clique para ver o depoimento</p>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+                
+                {testimonial.type === 'audio' && (
+                  <div className="mb-4 p-3 bg-gray-50 rounded-lg flex items-center space-x-2">
+                    <Button 
+                      size="sm" 
+                      variant="outline" 
+                      className="h-8 w-8 p-0 rounded-full"
+                      onClick={() => playVideo(testimonial.audioId)}
+                    >
+                      {activeVideo === testimonial.audioId ? (
+                        <Pause className="h-4 w-4" />
+                      ) : (
+                        <Play className="h-4 w-4" />
+                      )}
+                    </Button>
+                    <span className="text-sm text-secondary/70">Depoimento em áudio</span>
+                  </div>
+                )}
+                
                 <p className="text-secondary/80 italic">
                   "{testimonial.testimonial}"
                 </p>

@@ -1,23 +1,54 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { CheckCircle } from "lucide-react";
+import { 
+  CheckCircle, 
+  ChevronLeft, 
+  ChevronRight, 
+  Zap, 
+  ShieldCheck, 
+  Clock, 
+  Award 
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export default function TechnicalSpecs() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const [activeImage, setActiveImage] = useState(0);
+  
+  const equipmentImages = [
+    {
+      src: "/assets/painel-eletrico.jpg",
+      alt: "Painel elétrico do RuidCar",
+      title: "Painel Elétrico"
+    },
+    {
+      src: "/assets/osciladoras.jpg",
+      alt: "Osciladoras do equipamento RuidCar",
+      title: "Osciladoras"
+    },
+    {
+      src: "/assets/cavaletes-de-apoio.jpg",
+      alt: "Cavaletes de apoio do RuidCar",
+      title: "Cavaletes de Apoio"
+    }
+  ];
   
   const componentsData = [
     {
       label: "Osciladoras",
-      description: "Sistema patenteado para reprodução de vibrações veiculares"
+      description: "Sistema patenteado para reprodução de vibrações veiculares com controle preciso de frequência",
+      icon: <Zap className="h-5 w-5 text-primary" />
     },
     {
       label: "Cavaletes de Apoio",
-      description: "Suporte para veículos de até 3.000 kg com ajuste de altura"
+      description: "Suporte para veículos de até 3.000 kg com ajuste de altura e estabilidade reforçada",
+      icon: <ShieldCheck className="h-5 w-5 text-primary" />
     },
     {
       label: "Painel Elétrico",
-      description: "Controle digital com interface intuitiva para ajustes precisos"
+      description: "Controle digital trifásico com interface intuitiva para ajustes de frequência precisos",
+      icon: <Award className="h-5 w-5 text-primary" />
     }
   ];
   
@@ -28,6 +59,14 @@ export default function TechnicalSpecs() {
     "Treinamento e suporte técnico incluídos"
   ];
 
+  const nextImage = () => {
+    setActiveImage((prev) => (prev + 1) % equipmentImages.length);
+  };
+
+  const prevImage = () => {
+    setActiveImage((prev) => (prev - 1 + equipmentImages.length) % equipmentImages.length);
+  };
+
   return (
     <section id="specifications" className="py-16 bg-white" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -37,38 +76,63 @@ export default function TechnicalSpecs() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Especificações Técnicas</h2>
+          <h2 className="section-title">Equipamento RuidCar</h2>
           <p className="section-subtitle">
-            Conheça os detalhes técnicos do equipamento RuidCar que o torna único no mercado.
+            Conheça os detalhes técnicos do equipamento que está revolucionando o diagnóstico automotivo.
           </p>
         </motion.div>
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <motion.div 
-            className="bg-neutral-light rounded-xl overflow-hidden"
+            className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100"
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.8 }}
           >
             <div className="relative pb-[75%]">
               <img 
-                src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" 
-                alt="Equipamento RuidCar" 
-                className="absolute inset-0 w-full h-full object-cover"
+                src={equipmentImages[activeImage].src}
+                alt={equipmentImages[activeImage].alt}
+                className="absolute inset-0 w-full h-full object-contain p-2"
               />
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                <p className="text-white font-semibold text-lg">{equipmentImages[activeImage].title}</p>
+              </div>
+              
+              <div className="absolute left-2 top-1/2 transform -translate-y-1/2">
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 rounded-full bg-white/80 hover:bg-white"
+                  onClick={prevImage}
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </Button>
+              </div>
+              
+              <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+                <Button 
+                  variant="outline" 
+                  size="icon" 
+                  className="h-8 w-8 rounded-full bg-white/80 hover:bg-white"
+                  onClick={nextImage}
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </Button>
+              </div>
             </div>
             
             <div className="p-6">
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-white rounded-lg p-3 text-center">
+                <div className="bg-gray-50 rounded-lg p-3 text-center">
                   <p className="text-sm text-secondary">Capacidade</p>
                   <p className="text-lg font-bold text-primary">3.000 kg</p>
                 </div>
-                <div className="bg-white rounded-lg p-3 text-center">
+                <div className="bg-gray-50 rounded-lg p-3 text-center">
                   <p className="text-sm text-secondary">Diagnóstico</p>
                   <p className="text-lg font-bold text-primary">5 min</p>
                 </div>
-                <div className="bg-white rounded-lg p-3 text-center">
+                <div className="bg-gray-50 rounded-lg p-3 text-center">
                   <p className="text-sm text-secondary">Precisão</p>
                   <p className="text-lg font-bold text-primary">99%</p>
                 </div>
@@ -84,13 +148,16 @@ export default function TechnicalSpecs() {
           >
             <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
               <h3 className="text-xl font-semibold text-secondary mb-4">Componentes Principais</h3>
-              <ul className="space-y-3">
+              <ul className="space-y-4">
                 {componentsData.map((component, index) => (
                   <li key={index} className="flex items-start">
-                    <CheckCircle className="h-5 w-5 text-primary mr-2 mt-0.5" />
-                    <span className="text-secondary/80">
-                      <span className="font-medium text-secondary">{component.label}:</span> {component.description}
-                    </span>
+                    <div className="mr-3 mt-0.5 bg-primary/10 p-1.5 rounded-full">
+                      {component.icon}
+                    </div>
+                    <div>
+                      <p className="font-medium text-secondary">{component.label}</p>
+                      <p className="text-secondary/80 text-sm">{component.description}</p>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -108,6 +175,14 @@ export default function TechnicalSpecs() {
                   </li>
                 ))}
               </ul>
+            </div>
+            
+            <div className="text-center">
+              <Button asChild>
+                <a href="#contact">
+                  Solicitar demonstração técnica
+                </a>
+              </Button>
             </div>
           </motion.div>
         </div>

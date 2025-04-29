@@ -5,6 +5,7 @@ import RoiCalculator from "@/components/RoiCalculator";
 import MarketPricing from "@/components/MarketPricing";
 import SuccessCases from "@/components/SuccessCases";
 import TechnicalSpecs from "@/components/TechnicalSpecs";
+import MediaSection from "@/components/MediaSection";
 import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 
@@ -17,8 +18,9 @@ export default function Home() {
         <FeaturesSection />
         <RoiCalculator />
         <MarketPricing />
-        <SuccessCases />
         <TechnicalSpecs />
+        <SuccessCases />
+        <MediaSection />
         <ContactForm />
       </main>
       <Footer />
