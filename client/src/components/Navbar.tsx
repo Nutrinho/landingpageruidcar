@@ -87,6 +87,14 @@ function NavLinks({ className }: NavLinksProps) {
       <a href="#specifications" className={className}>
         Especificações
       </a>
+      <a href="#influencers" className={className}>
+        Influenciadores
+      </a>
+      <Link href="/map">
+        <a className={className}>
+          Mapa Interativo
+        </a>
+      </Link>
     </>
   );
 }

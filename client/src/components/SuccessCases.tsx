@@ -97,6 +97,8 @@ export default function SuccessCases() {
     
     try {
       const stats = JSON.parse(statsJson) as TestimonialStat[];
+      if (!Array.isArray(stats)) return null;
+      
       return (
         <div className="mt-4 space-y-2">
           {stats.map((stat, statIndex) => (
@@ -256,7 +258,7 @@ export default function SuccessCases() {
                     "{testimonial.testimonial}"
                   </p>
                   
-                  {renderTestimonialStats(testimonial.statsJson || null)}
+                  {renderTestimonialStats(typeof testimonial.statsJson === 'string' ? testimonial.statsJson : null)}
                 </motion.div>
               ))}
             </motion.div>

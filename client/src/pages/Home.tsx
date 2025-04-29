@@ -18,9 +18,11 @@ export default function Home() {
       <main className="flex-grow pt-16">
         <HeroSection />
         <FeaturesSection />
+        <PatentedProduct />
         <RoiCalculator />
         <MarketPricing />
         <TechnicalSpecs />
+        <InfluencersSection />
         <SuccessCases />
         <MediaSection />
         <ContactForm />
