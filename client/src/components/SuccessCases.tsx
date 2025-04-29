@@ -139,7 +139,7 @@ export default function SuccessCases() {
                 
                 {testimonial.type === 'video' && (
                   <div className="mb-4 relative rounded-lg overflow-hidden bg-gray-100 aspect-video cursor-pointer" 
-                       onClick={() => playVideo(testimonial.videoId)}>
+                       onClick={() => testimonial.videoId && playVideo(testimonial.videoId)}>
                     {activeVideo === testimonial.videoId ? (
                       <div className="absolute inset-0 bg-black flex items-center justify-center">
                         <Pause className="h-12 w-12 text-white opacity-70 hover:opacity-100 transition-opacity" />
@@ -165,7 +165,7 @@ export default function SuccessCases() {
                       size="sm" 
                       variant="outline" 
                       className="h-8 w-8 p-0 rounded-full"
-                      onClick={() => playVideo(testimonial.audioId)}
+                      onClick={() => testimonial.audioId && playVideo(testimonial.audioId)}
                     >
                       {activeVideo === testimonial.audioId ? (
                         <Pause className="h-4 w-4" />
