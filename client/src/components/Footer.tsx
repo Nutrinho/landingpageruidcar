@@ -100,23 +100,7 @@ export default function Footer() {
               </div>
             </div>
             
-            <div className="pt-4">
-              <div className="flex items-center mb-3">
-                <Globe className="h-5 w-5 text-gray-400 mr-2" />
-                <span className="text-sm text-gray-400">
-                  {langSelection === 'pt' ? 'Região atual:' : 'Current region:'} {isBrazil ? 'Brasil 🇧🇷' : 'Internacional 🌎'}
-                </span>
-              </div>
-              <Button 
-                variant="outline" 
-                size="sm" 
-                className="text-xs border-gray-700 text-gray-300 hover:bg-gray-800"
-                onClick={toggleLocation}
-              >
-                {langSelection === 'pt' ? 'Alternar para Internacional' : 'Switch to Brazil'}
-                <ArrowRight className="h-3 w-3 ml-2" />
-              </Button>
-            </div>
+            
           </div>
           
           <div>
