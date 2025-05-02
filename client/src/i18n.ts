@@ -189,29 +189,36 @@ const resources = {
       
       // Formulário de contato
       contact: {
-        title: 'Entre em Contato',
-        subtitle: 'Estamos prontos para atender sua oficina',
+        title: 'Transforme Sua Oficina Hoje',
+        subtitle: 'Entre em contato para saber mais sobre o RuidCar e como ele pode revolucionar seu negócio.',
+        requestInfo: 'Solicite mais informações',
         form: {
-          name: 'Nome completo',
-          email: 'E-mail',
-          phone: 'Telefone',
-          company: 'Nome da empresa',
-          city: 'Cidade',
-          state: 'Estado',
-          message: 'Mensagem',
-          interest: {
-            label: 'Tenho interesse em:',
-            options: {
-              info: 'Receber mais informações',
-              demo: 'Agendar uma demonstração',
-              purchase: 'Adquirir o RuidCar',
-              other: 'Outro',
-            },
+          fullName: 'Nome completo',
+          email: 'Email',
+          whatsapp: 'WhatsApp',
+          whatsappPlaceholder: 'Insira seu WhatsApp com DDD',
+          searchCountry: 'Buscar país...',
+          countryNotFound: 'País não encontrado',
+          company: 'Empresa',
+          businessType: 'Tipo de estabelecimento',
+          businessTypePlaceholder: 'Tipo de estabelecimento',
+          businessTypes: {
+            workshop: 'Oficina Mecânica',
+            armoringShop: 'Blindadora',
+            autoCenter: 'Auto Center',
+            other: 'Outro'
           },
+          message: 'Mensagem',
+          sending: 'Enviando...',
           submit: 'Enviar mensagem',
           success: 'Mensagem enviada com sucesso!',
           error: 'Erro ao enviar mensagem. Tente novamente.',
+          address: 'Endereço',
         },
+        contactInfo: 'Entre em contato',
+        callToAction: 'Falar com a equipe',
+        demoText: 'Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.',
+        whatsappCTA: 'Falar no WhatsApp',
       },
       
       // Footer
@@ -409,29 +416,36 @@ const resources = {
       
       // Contact form
       contact: {
-        title: 'Contact Us',
-        subtitle: 'We are ready to serve your workshop',
+        title: 'Transform Your Workshop Today',
+        subtitle: 'Contact us to learn more about RuidCar and how it can revolutionize your business.',
+        requestInfo: 'Request more information',
         form: {
-          name: 'Full name',
+          fullName: 'Full name',
           email: 'Email',
-          phone: 'Phone',
-          company: 'Company name',
-          city: 'City',
-          state: 'State',
-          message: 'Message',
-          interest: {
-            label: 'I am interested in:',
-            options: {
-              info: 'Receiving more information',
-              demo: 'Scheduling a demonstration',
-              purchase: 'Purchasing RuidCar',
-              other: 'Other',
-            },
+          whatsapp: 'WhatsApp',
+          whatsappPlaceholder: 'Enter your WhatsApp number',
+          searchCountry: 'Search country...',
+          countryNotFound: 'Country not found',
+          company: 'Company',
+          businessType: 'Business type',
+          businessTypePlaceholder: 'Select business type',
+          businessTypes: {
+            workshop: 'Auto Repair Shop',
+            armoringShop: 'Armoring Shop',
+            autoCenter: 'Auto Center',
+            other: 'Other'
           },
+          message: 'Message',
+          sending: 'Sending...',
           submit: 'Send message',
           success: 'Message sent successfully!',
           error: 'Error sending message. Please try again.',
+          address: 'Address',
         },
+        contactInfo: 'Contact information',
+        callToAction: 'Talk to our team',
+        demoText: 'See RuidCar in action at your workshop. Schedule a technical visit with no commitment.',
+        whatsappCTA: 'Chat on WhatsApp',
       },
       
       // Footer
@@ -505,7 +519,79 @@ const resources = {
         },
       },
       
-      // Otras secciones - el resto de las traducciones en español seguirían aquí
+      // Sección de características
+      features: {
+        title: 'Características Exclusivas',
+        subtitle: 'Tecnología patentada para diagnóstico de ruidos automotrices',
+        items: {
+          precision: {
+            title: 'Precisión Incomparable',
+            description: 'Identifica con exactitud el origen de los ruidos, eliminando suposiciones',
+          },
+          speed: {
+            title: 'Diagnósticos Rápidos',
+            description: 'Finalice diagnósticos en 5 minutos que normalmente tomarían horas',
+          },
+          easy: {
+            title: 'Fácil de Usar',
+            description: 'Interfaz intuitiva que no requiere conocimientos técnicos avanzados',
+          },
+          reliable: {
+            title: 'Resultados Confiables',
+            description: '99% de precisión en los diagnósticos realizados',
+          },
+          warranty: {
+            title: '1 Año de Garantía',
+            description: 'Soporte técnico y garantía total en el equipo',
+          },
+          training: {
+            title: 'Capacitación Incluida',
+            description: 'Formación completa para que su equipo utilice el equipo',
+          },
+        },
+      },
+      
+      // Formulario de contacto
+      contact: {
+        title: 'Transforme Su Taller Hoy',
+        subtitle: 'Contáctenos para saber más sobre RuidCar y cómo puede revolucionar su negocio.',
+        requestInfo: 'Solicite más información',
+        form: {
+          fullName: 'Nombre completo',
+          email: 'Correo electrónico',
+          whatsapp: 'WhatsApp',
+          whatsappPlaceholder: 'Introduzca su número de WhatsApp',
+          searchCountry: 'Buscar país...',
+          countryNotFound: 'País no encontrado',
+          company: 'Empresa',
+          businessType: 'Tipo de establecimiento',
+          businessTypePlaceholder: 'Seleccione tipo de establecimiento',
+          businessTypes: {
+            workshop: 'Taller Mecánico',
+            armoringShop: 'Empresa de Blindaje',
+            autoCenter: 'Auto Center',
+            other: 'Otro'
+          },
+          message: 'Mensaje',
+          sending: 'Enviando...',
+          submit: 'Enviar mensaje',
+          success: '¡Mensaje enviado con éxito!',
+          error: 'Error al enviar el mensaje. Inténtelo de nuevo.',
+          address: 'Dirección',
+        },
+        contactInfo: 'Información de contacto',
+        callToAction: 'Hablar con nuestro equipo',
+        demoText: 'Vea RuidCar en acción en su taller. Programe una visita técnica sin compromiso.',
+        whatsappCTA: 'Chatear por WhatsApp',
+      },
+      
+      // Footer
+      footer: {
+        rights: 'Todos los derechos reservados.',
+        product: 'RuidCar es un producto patentado.',
+        privacy: 'Política de Privacidad',
+        terms: 'Términos de Uso',
+      }
     },
   },
 };

@@ -237,7 +237,7 @@ export default function ContactForm() {
             </div>
             
             <div className="bg-gradient-to-br from-primary/10 to-neutral-light p-6 lg:p-8">
-              <h3 className="text-xl font-semibold text-secondary mb-6">Entre em contato</h3>
+              <h3 className="text-xl font-semibold text-secondary mb-6">{t('contact.contactInfo')}</h3>
               
               <div className="space-y-6">
                 <div className="flex items-start">
@@ -265,21 +265,21 @@ export default function ContactForm() {
                     <MapPin className="h-6 w-6 text-primary" />
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-secondary">Endereço</p>
+                    <p className="text-sm font-medium text-secondary">{t('contact.form.address', 'Endereço')}</p>
                     <p className="text-sm text-secondary/80">{info.address}</p>
                   </div>
                 </div>
               </div>
               
               <div className="mt-8">
-                <h4 className="text-lg font-medium text-secondary mb-4">Falar com a equipe</h4>
+                <h4 className="text-lg font-medium text-secondary mb-4">{t('contact.callToAction')}</h4>
                 <p className="text-secondary/80 mb-4">
-                  Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.
+                  {t('contact.demoText')}
                 </p>
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
                   <a href={info.whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
                     <MessageSquare className="h-5 w-5 mr-2" />
-                    Falar no WhatsApp
+                    {t('contact.whatsappCTA')}
                   </a>
                 </Button>
               </div>
