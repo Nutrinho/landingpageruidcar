@@ -21,15 +21,62 @@ interface Language {
 const determineLanguageFromNavigator = (): string => {
   // Verifica se está rodando em um ambiente com navigator disponível
   if (typeof window !== 'undefined' && window.navigator) {
-    const userLang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+    let detectedLanguages: string[] = [];
     
-    if (userLang.startsWith('pt') || userLang.includes('BR')) {
-      return 'pt-BR';
-    } else if (userLang.startsWith('es')) {
-      return 'es';
-    } else {
-      return 'en-US';
+    // Coleta todas as possíveis referências de idioma
+    if (navigator.languages && navigator.languages.length) {
+      detectedLanguages = [...navigator.languages];
     }
+    
+    if (navigator.language) {
+      detectedLanguages.push(navigator.language);
+    }
+    
+    if ((navigator as any).userLanguage) {
+      detectedLanguages.push((navigator as any).userLanguage);
+    }
+    
+    if ((navigator as any).browserLanguage) {
+      detectedLanguages.push((navigator as any).browserLanguage);
+    }
+    
+    // Loga os idiomas detectados para debug
+    console.log('Idiomas detectados pelo navegador:', detectedLanguages);
+    
+    // Converte todos para lowercase para facilitar a comparação
+    const lowerCaseLanguages = detectedLanguages.map(lang => lang.toLowerCase());
+    
+    // Tenta detectar idioma português
+    if (lowerCaseLanguages.some(lang => lang.startsWith('pt') || lang.includes('br'))) {
+      console.log('Idioma português detectado!');
+      return 'pt-BR';
+    }
+    
+    // Tenta detectar idioma espanhol
+    if (lowerCaseLanguages.some(lang => lang.startsWith('es'))) {
+      console.log('Idioma espanhol detectado!');
+      return 'es';
+    }
+    
+    // Tenta usar user agent para inferir a origem (para VPN)
+    if (navigator.userAgent) {
+      const ua = navigator.userAgent.toLowerCase();
+      if (ua.includes('brazil') || ua.includes('brasil')) {
+        console.log('Brasil detectado via user agent!');
+        return 'pt-BR';
+      }
+      
+      if (ua.includes('spain') || ua.includes('españa') || ua.includes('espana') || 
+          ua.includes('mexico') || ua.includes('méxico') || ua.includes('argentina') || 
+          ua.includes('colombia') || ua.includes('chile')) {
+        console.log('País hispanohablante detectado via user agent!');
+        return 'es';
+      }
+    }
+    
+    // Para qualquer outro idioma, use inglês como padrão
+    console.log('Nenhum idioma específico detectado, usando inglês como padrão');
+    return 'en-US';
   }
   
   // Default para inglês se não for possível detectar
@@ -43,17 +90,43 @@ export default function LanguageSwitcher() {
 
   // Efeito para definir o idioma inicialmente baseado na localização
   useEffect(() => {
-    // Se não tiver idioma ainda, determina baseado no navegador
-    if (!i18n.language) {
+    // Verifica se o idioma está no localStorage (definido pelo usuário)
+    const storedLang = localStorage.getItem('i18nextLng');
+    
+    if (storedLang) {
+      console.log('Usando idioma do localStorage:', storedLang);
+      i18n.changeLanguage(storedLang);
+    } else if (!i18n.language) {
+      // Se não tiver idioma ainda, determina baseado no navegador
       const detectedLanguage = determineLanguageFromNavigator();
+      console.log('Definindo idioma baseado no navegador:', detectedLanguage);
       i18n.changeLanguage(detectedLanguage);
     }
-    setCurrentLanguage(i18n.language || determineLanguageFromNavigator());
+    
+    // Força o idioma a ser um dos suportados
+    const currentLang = i18n.language || '';
+    if (currentLang.startsWith('pt')) {
+      setCurrentLanguage('pt-BR');
+    } else if (currentLang.startsWith('es')) {
+      setCurrentLanguage('es');
+    } else {
+      setCurrentLanguage('en-US');
+    }
   }, [i18n]);
   
   // Atualiza o estado local quando o idioma do i18n mudar
   useEffect(() => {
-    setCurrentLanguage(i18n.language);
+    console.log('Idioma i18n alterado para:', i18n.language);
+    
+    const lang = i18n.language || '';
+    // Normaliza o idioma para um dos três suportados
+    if (lang.startsWith('pt')) {
+      setCurrentLanguage('pt-BR');
+    } else if (lang.startsWith('es')) {
+      setCurrentLanguage('es');
+    } else {
+      setCurrentLanguage('en-US');
+    }
   }, [i18n.language]);
   
   // Lista de idiomas suportados
@@ -80,7 +153,24 @@ export default function LanguageSwitcher() {
   
   // Altera o idioma da aplicação
   const changeLanguage = (code: string) => {
+    console.log('Alterando idioma para:', code);
+    
+    // Guarda o idioma no localStorage para persistir
+    localStorage.setItem('i18nextLng', code);
+    
+    // Altera o idioma no i18n
     i18n.changeLanguage(code);
+    
+    // Força uma atualização da página se necessário
+    setTimeout(() => {
+      // Se o idioma atual não corresponder ao solicitado depois de 100ms,
+      // podemos recarregar a página para garantir a alteração
+      if (i18n.language !== code) {
+        console.log('Recarregando a página para garantir a mudança de idioma');
+        window.location.reload();
+      }
+    }, 100);
+    
     setOpen(false);
   };
   

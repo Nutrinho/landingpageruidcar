@@ -47,8 +47,13 @@ export default function ContactForm() {
   useEffect(() => {
     if (typeof window !== 'undefined' && window.navigator) {
       // Usar idioma atual do i18n como base e cair para o idioma do navegador
-      const currentLang = i18n.language || navigator.language || navigator.languages?.[0] || '';
-      const fromBrazil = currentLang.startsWith('pt') || currentLang.includes('BR');
+      const currentLang = (i18n.language || '').toLowerCase();
+      console.log('Idioma atual (ContactForm):', currentLang);
+      
+      // Se o idioma é português, considera como Brasil
+      const fromBrazil = currentLang.startsWith('pt') || currentLang.includes('br');
+      console.log('É do Brasil?', fromBrazil);
+      
       setIsBrazil(fromBrazil);
     }
   }, [i18n.language]);

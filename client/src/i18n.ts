@@ -600,10 +600,27 @@ const resources = {
 const determineLanguage = () => {
   // Verifica se está rodando em um ambiente com navigator disponível
   if (typeof window !== 'undefined' && window.navigator) {
-    const userLang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+    // Tenta obter o idioma das linguagens preferidas do navegador
+    let userLang = '';
     
-    // Se o idioma começa com 'pt' ou contém 'BR', use português
-    if (userLang.startsWith('pt') || userLang.includes('BR')) {
+    // Verifica diferentes fontes de idioma do navegador
+    if (navigator.languages && navigator.languages.length) {
+      userLang = navigator.languages[0];
+    } else if (navigator.language) {
+      userLang = navigator.language;
+    } else if ((navigator as any).userLanguage) {
+      userLang = (navigator as any).userLanguage;
+    } else if ((navigator as any).browserLanguage) {
+      userLang = (navigator as any).browserLanguage;
+    }
+    
+    userLang = userLang.toLowerCase();
+    
+    // Loga o idioma detectado para debug
+    console.log('Idioma detectado pelo navegador:', userLang);
+    
+    // Se o idioma começa com 'pt' ou contém 'br', use português
+    if (userLang.startsWith('pt') || userLang.includes('br')) {
       return 'pt-BR';
     }
     
