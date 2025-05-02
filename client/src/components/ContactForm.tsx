@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion, useInView } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -39,6 +39,34 @@ export default function ContactForm() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const { toast } = useToast();
+  const [isBrazil, setIsBrazil] = useState(true);
+  
+  // Detecção de país com base no idioma do navegador
+  useEffect(() => {
+    // Verificar se o idioma do navegador é português
+    const userLang = navigator.language || navigator.languages?.[0] || '';
+    const fromBrazil = userLang.startsWith('pt') || userLang.includes('BR');
+    setIsBrazil(fromBrazil);
+  }, []);
+  
+  // Dados de contato com base na localização
+  const contactInfo = {
+    brazil: {
+      whatsapp: "(49) 9 9999-2055",
+      whatsappLink: "https://wa.me/554999992055",
+      email: "comercial@ruidcar.com.br",
+      address: "Lebón Régis, SC - Brasil"
+    },
+    international: {
+      whatsapp: "+55 49 8886-2954",
+      whatsappLink: "https://wa.me/5549988862954",
+      email: "vendas@ruidcar.com.br",
+      address: "Lebón Régis, SC - Brasil"
+    }
+  };
+  
+  // Configurar informações com base na localização
+  const info = isBrazil ? contactInfo.brazil : contactInfo.international;
 
   // Mutation para salvar mensagem de contato
   const contactMutation = useMutation({
@@ -214,7 +242,7 @@ export default function ContactForm() {
                   </div>
                   <div className="ml-3">
                     <p className="text-sm font-medium text-secondary">Email</p>
-                    <p className="text-sm text-secondary/80">contato@ruidcar.com.br</p>
+                    <p className="text-sm text-secondary/80">{info.email}</p>
                   </div>
                 </div>
                 
@@ -224,7 +252,7 @@ export default function ContactForm() {
                   </div>
                   <div className="ml-3">
                     <p className="text-sm font-medium text-secondary">WhatsApp</p>
-                    <p className="text-sm text-secondary/80">+55 11 93456-7890</p>
+                    <p className="text-sm text-secondary/80">{info.whatsapp}</p>
                   </div>
                 </div>
                 
@@ -234,7 +262,7 @@ export default function ContactForm() {
                   </div>
                   <div className="ml-3">
                     <p className="text-sm font-medium text-secondary">Endereço</p>
-                    <p className="text-sm text-secondary/80">Av. Paulista, 1000 - São Paulo, SP</p>
+                    <p className="text-sm text-secondary/80">{info.address}</p>
                   </div>
                 </div>
               </div>
@@ -245,7 +273,7 @@ export default function ContactForm() {
                   Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.
                 </p>
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
-                  <a href="https://wa.me/5511934567890" target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
+                  <a href={info.whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
                     <MessageSquare className="h-5 w-5 mr-2" />
                     Falar no WhatsApp
                   </a>
