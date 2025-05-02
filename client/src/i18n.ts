@@ -1,6 +1,7 @@
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import { detectUserLocation } from './lib/locationDetector';
 
 // Recursos de tradução
 const resources = {
@@ -596,41 +597,32 @@ const resources = {
   },
 };
 
-// Função auxiliar para determinar o idioma baseado na língua do navegador
+// Função auxiliar para determinar o idioma baseado na localização
 const determineLanguage = () => {
   // Verifica se está rodando em um ambiente com navigator disponível
   if (typeof window !== 'undefined' && window.navigator) {
-    // Tenta obter o idioma das linguagens preferidas do navegador
-    let userLang = '';
-    
-    // Verifica diferentes fontes de idioma do navegador
-    if (navigator.languages && navigator.languages.length) {
-      userLang = navigator.languages[0];
-    } else if (navigator.language) {
-      userLang = navigator.language;
-    } else if ((navigator as any).userLanguage) {
-      userLang = (navigator as any).userLanguage;
-    } else if ((navigator as any).browserLanguage) {
-      userLang = (navigator as any).browserLanguage;
+    // Primeiro verifica se já tem idioma no localStorage
+    const storedLang = localStorage.getItem('i18nextLng');
+    if (storedLang) {
+      console.log('Usando idioma salvo do localStorage:', storedLang);
+      return storedLang;
     }
-    
-    userLang = userLang.toLowerCase();
-    
-    // Loga o idioma detectado para debug
-    console.log('Idioma detectado pelo navegador:', userLang);
-    
-    // Se o idioma começa com 'pt' ou contém 'br', use português
-    if (userLang.startsWith('pt') || userLang.includes('br')) {
+
+    // Usa nossa biblioteca avançada de detecção de localização
+    const locationInfo = detectUserLocation();
+    console.log('Detecção avançada de localização:', locationInfo);
+
+    // Determina o idioma com base nas informações detectadas
+    if (locationInfo.fromBrazil) {
+      console.log('Usuário detectado como brasileiro - definindo idioma pt-BR');
       return 'pt-BR';
-    }
-    
-    // Se o idioma começa com 'es', use espanhol
-    if (userLang.startsWith('es')) {
+    } else if (locationInfo.fromSpanishSpeaking) {
+      console.log('Usuário detectado como falante de espanhol - definindo idioma es');
       return 'es';
+    } else {
+      console.log('Nenhuma localização específica detectada - usando inglês como padrão');
+      return 'en-US';
     }
-    
-    // Para qualquer outro idioma, use inglês
-    return 'en-US';
   }
   
   // Default para inglês se não for possível detectar
@@ -645,7 +637,7 @@ i18n
   // Inicialize i18next
   .init({
     resources,
-    lng: determineLanguage(), // Define o idioma inicial baseado na função
+    lng: determineLanguage(), // Define o idioma inicial baseado na nossa função avançada
     fallbackLng: 'en-US', // Fallback para inglês se o idioma não for suportado
     debug: process.env.NODE_ENV === 'development',
     
@@ -655,11 +647,18 @@ i18n
     
     detection: {
       // Ordem de detecção de idioma (prioridade)
-      order: ['navigator', 'querystring', 'localStorage', 'htmlTag'],
+      order: ['localStorage', 'querystring', 'navigator', 'htmlTag'],
       // Persistir idioma selecionado
       caches: ['localStorage'],
       // Lookup query parameter
       lookupQuerystring: 'lng',
+      // Configuração para detecção via Navigator
+      lookupFromNavigatorLanguage: true,
+      lookupFromPathIndex: 0,
+      // Configurações especiais para melhorar a detecção
+      checkWhitelist: false,
+      // Tempo para guardar o valor no localStorage (30 dias)
+      cookieExpirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
     },
   });
 

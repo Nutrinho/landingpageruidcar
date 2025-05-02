@@ -22,6 +22,7 @@ import {
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
+import { detectUserLocation, getContactInfoForLocation } from '@/lib/locationDetector';
 
 // Esquema de validação do formulário
 const contactFormSchema = z.object({
@@ -43,39 +44,38 @@ export default function ContactForm() {
   const { i18n, t } = useTranslation();
   const [isBrazil, setIsBrazil] = useState(true);
   
-  // Detecção de país com base no idioma selecionado
+  // Detecta a localização do usuário usando nossa biblioteca especializada
   useEffect(() => {
     if (typeof window !== 'undefined' && window.navigator) {
-      // Usar idioma atual do i18n como base e cair para o idioma do navegador
+      // Primeiro tenta usar o idioma do i18n
       const currentLang = (i18n.language || '').toLowerCase();
-      console.log('Idioma atual (ContactForm):', currentLang);
+      console.log('Idioma atual i18n (ContactForm):', currentLang);
       
-      // Se o idioma é português, considera como Brasil
-      const fromBrazil = currentLang.startsWith('pt') || currentLang.includes('br');
-      console.log('É do Brasil?', fromBrazil);
+      // Se o idioma é português ou contém 'br', considera como Brasil
+      if (currentLang && (currentLang.startsWith('pt') || currentLang.includes('br'))) {
+        console.log('Brasileiro detectado via i18n:', true);
+        setIsBrazil(true);
+        return;
+      }
       
-      setIsBrazil(fromBrazil);
+      // Se o idioma é espanhol, considera como internacional
+      if (currentLang && currentLang.startsWith('es')) {
+        console.log('Idioma espanhol detectado via i18n - internacional:', true);
+        setIsBrazil(false);
+        return;
+      }
+      
+      // Caso não tenha detectado pelo i18n, usa nossa biblioteca de detecção avançada
+      const locationInfo = detectUserLocation();
+      console.log('Informações de localização detectadas:', locationInfo);
+      
+      // Define se é do Brasil com base na detecção
+      setIsBrazil(locationInfo.fromBrazil);
     }
   }, [i18n.language]);
   
-  // Dados de contato com base na localização
-  const contactInfo = {
-    brazil: {
-      whatsapp: "(49) 9 9999-2055",
-      whatsappLink: "https://wa.me/554999992055",
-      email: "comercial@ruidcar.com.br",
-      address: "Lebón Régis, SC - Brasil"
-    },
-    international: {
-      whatsapp: "+55 49 8886-2954",
-      whatsappLink: "https://wa.me/5549988862954",
-      email: "vendas@ruidcar.com.br",
-      address: "Lebón Régis, SC - Brasil"
-    }
-  };
-  
-  // Configurar informações com base na localização
-  const info = isBrazil ? contactInfo.brazil : contactInfo.international;
+  // Obter informações de contato baseadas na localização usando nossa biblioteca
+  const info = getContactInfoForLocation(isBrazil);
 
   // Mutation para salvar mensagem de contato
   const contactMutation = useMutation({

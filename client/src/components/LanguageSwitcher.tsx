@@ -8,6 +8,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Globe } from 'lucide-react';
+import { detectUserLocation } from '@/lib/locationDetector';
 
 // Interface dos idiomas suportados
 interface Language {
@@ -19,68 +20,18 @@ interface Language {
 
 // Função auxiliar para determinar o idioma baseado na localização
 const determineLanguageFromNavigator = (): string => {
-  // Verifica se está rodando em um ambiente com navigator disponível
-  if (typeof window !== 'undefined' && window.navigator) {
-    let detectedLanguages: string[] = [];
-    
-    // Coleta todas as possíveis referências de idioma
-    if (navigator.languages && navigator.languages.length) {
-      detectedLanguages = [...navigator.languages];
-    }
-    
-    if (navigator.language) {
-      detectedLanguages.push(navigator.language);
-    }
-    
-    if ((navigator as any).userLanguage) {
-      detectedLanguages.push((navigator as any).userLanguage);
-    }
-    
-    if ((navigator as any).browserLanguage) {
-      detectedLanguages.push((navigator as any).browserLanguage);
-    }
-    
-    // Loga os idiomas detectados para debug
-    console.log('Idiomas detectados pelo navegador:', detectedLanguages);
-    
-    // Converte todos para lowercase para facilitar a comparação
-    const lowerCaseLanguages = detectedLanguages.map(lang => lang.toLowerCase());
-    
-    // Tenta detectar idioma português
-    if (lowerCaseLanguages.some(lang => lang.startsWith('pt') || lang.includes('br'))) {
-      console.log('Idioma português detectado!');
-      return 'pt-BR';
-    }
-    
-    // Tenta detectar idioma espanhol
-    if (lowerCaseLanguages.some(lang => lang.startsWith('es'))) {
-      console.log('Idioma espanhol detectado!');
-      return 'es';
-    }
-    
-    // Tenta usar user agent para inferir a origem (para VPN)
-    if (navigator.userAgent) {
-      const ua = navigator.userAgent.toLowerCase();
-      if (ua.includes('brazil') || ua.includes('brasil')) {
-        console.log('Brasil detectado via user agent!');
-        return 'pt-BR';
-      }
-      
-      if (ua.includes('spain') || ua.includes('españa') || ua.includes('espana') || 
-          ua.includes('mexico') || ua.includes('méxico') || ua.includes('argentina') || 
-          ua.includes('colombia') || ua.includes('chile')) {
-        console.log('País hispanohablante detectado via user agent!');
-        return 'es';
-      }
-    }
-    
-    // Para qualquer outro idioma, use inglês como padrão
-    console.log('Nenhum idioma específico detectado, usando inglês como padrão');
+  // Usa nossa biblioteca especializada de detecção de localização
+  const locationInfo = detectUserLocation();
+  console.log('Detecção avançada de localização:', locationInfo);
+  
+  // Determina o idioma com base nas informações detectadas
+  if (locationInfo.fromBrazil) {
+    return 'pt-BR';
+  } else if (locationInfo.fromSpanishSpeaking) {
+    return 'es';
+  } else {
     return 'en-US';
   }
-  
-  // Default para inglês se não for possível detectar
-  return 'en-US';
 };
 
 export default function LanguageSwitcher() {
