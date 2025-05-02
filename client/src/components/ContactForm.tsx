@@ -240,7 +240,7 @@ export default function ContactForm() {
               </div>
               
               <div className="mt-8">
-                <h4 className="text-lg font-medium text-secondary mb-4">Agende uma demonstração</h4>
+                <h4 className="text-lg font-medium text-secondary mb-4">Falar com a equipe</h4>
                 <p className="text-secondary/80 mb-4">
                   Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.
                 </p>
