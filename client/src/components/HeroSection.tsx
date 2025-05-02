@@ -55,7 +55,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-primary">RuidCar:</span> {t('hero.title')}
+            {t('hero.title')}
           </motion.h1>
           
           <motion.h2 
