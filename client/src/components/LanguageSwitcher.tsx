@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,9 +17,28 @@ interface Language {
   active: boolean;
 }
 
+// Função auxiliar para determinar o idioma baseado na localização
+const determineLanguageFromNavigator = (): string => {
+  const userLang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+  
+  if (userLang.startsWith('pt') || userLang.includes('BR')) {
+    return 'pt-BR';
+  } else if (userLang.startsWith('es')) {
+    return 'es';
+  } else {
+    return 'en-US';
+  }
+};
+
 export default function LanguageSwitcher() {
   const { i18n } = useTranslation();
   const [open, setOpen] = useState(false);
+  const [currentLanguage, setCurrentLanguage] = useState(i18n.language || determineLanguageFromNavigator());
+  
+  // Atualiza o estado local quando o idioma do i18n mudar
+  useEffect(() => {
+    setCurrentLanguage(i18n.language);
+  }, [i18n.language]);
   
   // Lista de idiomas suportados
   const languages: Language[] = [
@@ -27,19 +46,19 @@ export default function LanguageSwitcher() {
       code: 'pt-BR',
       name: 'Português',
       flag: '🇧🇷',
-      active: i18n.language === 'pt-BR',
+      active: currentLanguage === 'pt-BR',
     },
     {
       code: 'en-US',
       name: 'English',
       flag: '🇺🇸',
-      active: i18n.language === 'en-US',
+      active: currentLanguage === 'en-US',
     },
     {
       code: 'es',
       name: 'Español',
       flag: '🇪🇸',
-      active: i18n.language === 'es',
+      active: currentLanguage === 'es',
     },
   ];
   

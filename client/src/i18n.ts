@@ -510,6 +510,24 @@ const resources = {
   },
 };
 
+// Função auxiliar para determinar o idioma baseado na língua do navegador
+const determineLanguage = () => {
+  const userLang = navigator.language || (navigator.languages && navigator.languages[0]);
+  
+  // Se o idioma começa com 'pt' ou contém 'BR', use português
+  if (userLang && (userLang.startsWith('pt') || userLang.includes('BR'))) {
+    return 'pt-BR';
+  }
+  
+  // Se o idioma começa com 'es', use espanhol
+  if (userLang && userLang.startsWith('es')) {
+    return 'es';
+  }
+  
+  // Para qualquer outro idioma, use inglês
+  return 'en-US';
+};
+
 i18n
   // Passe a instância do i18n para react-i18next
   .use(initReactI18next)
@@ -518,7 +536,8 @@ i18n
   // Inicialize i18next
   .init({
     resources,
-    fallbackLng: 'pt-BR',
+    lng: determineLanguage(), // Define o idioma inicial baseado na função
+    fallbackLng: 'en-US', // Fallback para inglês se o idioma não for suportado
     debug: process.env.NODE_ENV === 'development',
     
     interpolation: {
@@ -526,10 +545,16 @@ i18n
     },
     
     detection: {
-      // Ordem de detecção de idioma
-      order: ['navigator', 'htmlTag', 'path', 'localStorage'],
+      // Ordem de detecção de idioma (prioridade)
+      order: ['navigator', 'querystring', 'cookie', 'localStorage', 'htmlTag'],
       // Persistir idioma selecionado
-      caches: ['localStorage'],
+      caches: ['localStorage', 'cookie'],
+      // Lookup query parameter
+      lookupQuerystring: 'lng',
+      // Lookup cookie
+      lookupCookie: 'i18next',
+      // Cache expiration
+      cookieExpirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 dias
     },
   });
 
