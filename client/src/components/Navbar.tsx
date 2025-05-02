@@ -27,7 +27,7 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link href="/">
               <a className="flex-shrink-0 flex items-center">
-                <span className="text-2xl font-bold text-primary">Ruid<span className="text-secondary">Car</span></span>
+                <span className="text-2xl font-bold"><span className="text-orange-500">RUID</span><span className="text-gray-700">CAR</span><span className="text-gray-700 text-sm align-super">®</span></span>
               </a>
             </Link>
           </div>
