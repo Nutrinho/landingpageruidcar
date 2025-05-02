@@ -11,6 +11,7 @@ import { apiRequest } from "@/lib/queryClient";
 import type { CountryData } from 'react-phone-input-2';
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { 
   Select,
   SelectContent,
@@ -39,15 +40,18 @@ export default function ContactForm() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const { toast } = useToast();
+  const { i18n, t } = useTranslation();
   const [isBrazil, setIsBrazil] = useState(true);
   
-  // Detecção de país com base no idioma do navegador
+  // Detecção de país com base no idioma selecionado
   useEffect(() => {
-    // Verificar se o idioma do navegador é português
-    const userLang = navigator.language || navigator.languages?.[0] || '';
-    const fromBrazil = userLang.startsWith('pt') || userLang.includes('BR');
-    setIsBrazil(fromBrazil);
-  }, []);
+    if (typeof window !== 'undefined' && window.navigator) {
+      // Usar idioma atual do i18n como base e cair para o idioma do navegador
+      const currentLang = i18n.language || navigator.language || navigator.languages?.[0] || '';
+      const fromBrazil = currentLang.startsWith('pt') || currentLang.includes('BR');
+      setIsBrazil(fromBrazil);
+    }
+  }, [i18n.language]);
   
   // Dados de contato com base na localização
   const contactInfo = {
@@ -120,9 +124,9 @@ export default function ContactForm() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Transforme Sua Oficina Hoje</h2>
+          <h2 className="section-title">{t('contact.title')}</h2>
           <p className="section-subtitle">
-            Entre em contato para saber mais sobre o RuidCar e como ele pode revolucionar seu negócio.
+            {t('contact.subtitle')}
           </p>
         </motion.div>
         
@@ -134,12 +138,12 @@ export default function ContactForm() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-2">
             <div className="p-6 lg:p-8">
-              <h3 className="text-xl font-semibold text-secondary mb-6">Solicite mais informações</h3>
+              <h3 className="text-xl font-semibold text-secondary mb-6">{t('contact.requestInfo')}</h3>
               
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="full-name">Nome completo</Label>
+                    <Label htmlFor="full-name">{t('contact.form.fullName')}</Label>
                     <Input 
                       id="full-name"
                       {...register("fullName", { required: true })}
@@ -147,7 +151,7 @@ export default function ContactForm() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="company">Empresa</Label>
+                    <Label htmlFor="company">{t('contact.form.company')}</Label>
                     <Input 
                       id="company"
                       {...register("company", { required: true })}
@@ -158,7 +162,7 @@ export default function ContactForm() {
                 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <Label htmlFor="email">Email</Label>
+                    <Label htmlFor="email">{t('contact.form.email')}</Label>
                     <Input 
                       id="email"
                       type="email"
@@ -170,7 +174,7 @@ export default function ContactForm() {
                     />
                   </div>
                   <div>
-                    <Label htmlFor="whatsapp">WhatsApp</Label>
+                    <Label htmlFor="whatsapp">{t('contact.form.whatsapp')}</Label>
                     <div className={errors.whatsapp ? "border-red-500 rounded phone-input-container" : "phone-input-container"}>
                       <PhoneInput
                         country={'br'}
@@ -178,7 +182,7 @@ export default function ContactForm() {
                           id: 'whatsapp',
                           name: 'whatsapp',
                           required: true,
-                          placeholder: 'Insira seu WhatsApp com DDD'
+                          placeholder: t('contact.form.whatsappPlaceholder')
                         }}
                         onChange={(value, countryData) => {
                           setValue('whatsapp', value);
@@ -187,8 +191,8 @@ export default function ContactForm() {
                         countryCodeEditable={false}
                         enableSearch={true}
                         disableSearchIcon={false}
-                        searchPlaceholder="Buscar país..."
-                        searchNotFound="País não encontrado"
+                        searchPlaceholder={t('contact.form.searchCountry')}
+                        searchNotFound={t('contact.form.countryNotFound')}
                         preferredCountries={['br', 'us', 'es', 'pt', 'ar', 'co', 'mx']}
                         inputClass="w-full"
                         containerClass="w-full"
@@ -199,25 +203,25 @@ export default function ContactForm() {
                 </div>
                 
                 <div>
-                  <Label htmlFor="business-type">Tipo de estabelecimento</Label>
+                  <Label htmlFor="business-type">{t('contact.form.businessType')}</Label>
                   <Select
                     defaultValue="officina"
                     onValueChange={(value) => register("businessType").onChange({ target: { value } })}
                   >
                     <SelectTrigger id="business-type">
-                      <SelectValue placeholder="Tipo de estabelecimento" />
+                      <SelectValue placeholder={t('contact.form.businessTypePlaceholder')} />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="officina">Oficina Mecânica</SelectItem>
-                      <SelectItem value="blindadora">Blindadora</SelectItem>
-                      <SelectItem value="auto-center">Auto Center</SelectItem>
-                      <SelectItem value="other">Outro</SelectItem>
+                      <SelectItem value="officina">{t('contact.form.businessTypes.workshop')}</SelectItem>
+                      <SelectItem value="blindadora">{t('contact.form.businessTypes.armoringShop')}</SelectItem>
+                      <SelectItem value="auto-center">{t('contact.form.businessTypes.autoCenter')}</SelectItem>
+                      <SelectItem value="other">{t('contact.form.businessTypes.other')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
                 
                 <div>
-                  <Label htmlFor="message">Mensagem</Label>
+                  <Label htmlFor="message">{t('contact.form.message')}</Label>
                   <Textarea 
                     id="message"
                     rows={4}
@@ -227,7 +231,7 @@ export default function ContactForm() {
                 </div>
                 
                 <Button type="submit" className="w-full" disabled={contactMutation.isPending}>
-                  {contactMutation.isPending ? "Enviando..." : "Enviar mensagem"}
+                  {contactMutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}
                 </Button>
               </form>
             </div>

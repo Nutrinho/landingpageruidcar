@@ -19,21 +19,37 @@ interface Language {
 
 // Função auxiliar para determinar o idioma baseado na localização
 const determineLanguageFromNavigator = (): string => {
-  const userLang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
-  
-  if (userLang.startsWith('pt') || userLang.includes('BR')) {
-    return 'pt-BR';
-  } else if (userLang.startsWith('es')) {
-    return 'es';
-  } else {
-    return 'en-US';
+  // Verifica se está rodando em um ambiente com navigator disponível
+  if (typeof window !== 'undefined' && window.navigator) {
+    const userLang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+    
+    if (userLang.startsWith('pt') || userLang.includes('BR')) {
+      return 'pt-BR';
+    } else if (userLang.startsWith('es')) {
+      return 'es';
+    } else {
+      return 'en-US';
+    }
   }
+  
+  // Default para inglês se não for possível detectar
+  return 'en-US';
 };
 
 export default function LanguageSwitcher() {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [currentLanguage, setCurrentLanguage] = useState(i18n.language || determineLanguageFromNavigator());
+
+  // Efeito para definir o idioma inicialmente baseado na localização
+  useEffect(() => {
+    // Se não tiver idioma ainda, determina baseado no navegador
+    if (!i18n.language) {
+      const detectedLanguage = determineLanguageFromNavigator();
+      i18n.changeLanguage(detectedLanguage);
+    }
+    setCurrentLanguage(i18n.language || determineLanguageFromNavigator());
+  }, [i18n]);
   
   // Atualiza o estado local quando o idioma do i18n mudar
   useEffect(() => {

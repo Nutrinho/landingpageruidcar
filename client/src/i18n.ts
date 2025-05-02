@@ -512,19 +512,25 @@ const resources = {
 
 // Função auxiliar para determinar o idioma baseado na língua do navegador
 const determineLanguage = () => {
-  const userLang = navigator.language || (navigator.languages && navigator.languages[0]);
-  
-  // Se o idioma começa com 'pt' ou contém 'BR', use português
-  if (userLang && (userLang.startsWith('pt') || userLang.includes('BR'))) {
-    return 'pt-BR';
+  // Verifica se está rodando em um ambiente com navigator disponível
+  if (typeof window !== 'undefined' && window.navigator) {
+    const userLang = navigator.language || (navigator.languages && navigator.languages[0]) || '';
+    
+    // Se o idioma começa com 'pt' ou contém 'BR', use português
+    if (userLang.startsWith('pt') || userLang.includes('BR')) {
+      return 'pt-BR';
+    }
+    
+    // Se o idioma começa com 'es', use espanhol
+    if (userLang.startsWith('es')) {
+      return 'es';
+    }
+    
+    // Para qualquer outro idioma, use inglês
+    return 'en-US';
   }
   
-  // Se o idioma começa com 'es', use espanhol
-  if (userLang && userLang.startsWith('es')) {
-    return 'es';
-  }
-  
-  // Para qualquer outro idioma, use inglês
+  // Default para inglês se não for possível detectar
   return 'en-US';
 };
 
@@ -546,15 +552,11 @@ i18n
     
     detection: {
       // Ordem de detecção de idioma (prioridade)
-      order: ['navigator', 'querystring', 'cookie', 'localStorage', 'htmlTag'],
+      order: ['navigator', 'querystring', 'localStorage', 'htmlTag'],
       // Persistir idioma selecionado
-      caches: ['localStorage', 'cookie'],
+      caches: ['localStorage'],
       // Lookup query parameter
       lookupQuerystring: 'lng',
-      // Lookup cookie
-      lookupCookie: 'i18next',
-      // Cache expiration
-      cookieExpirationDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 dias
     },
   });
 
