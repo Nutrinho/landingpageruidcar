@@ -10,6 +10,7 @@ import {
 import { ROICalculationResult } from "@/components/RoiCalculator";
 import { z } from "zod";
 import fetch from "node-fetch";
+import { sendContactToTrello } from "./email";
 
 // Função para processar dados do formulário de contato
 async function sendToCoda(formData: any) {
@@ -278,10 +279,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId: req.body.userId // opcional
       });
       
-      // Processar os dados (Coda, email, ou armazenamento local)
+      // Processar os dados (enviar para Trello e tentar Coda como fallback)
       try {
-        const integration = await sendToCoda(result.data);
-        console.log("Dados processados com sucesso:", integration);
+        // Enviar para o Trello via email
+        const trelloResult = await sendContactToTrello(result.data);
+        console.log("Envio para Trello:", trelloResult ? "Sucesso" : "Falha");
+        
+        if (!trelloResult) {
+          // Se falhou o envio para o Trello, tentamos o Coda como fallback
+          const codaResult = await sendToCoda(result.data);
+          console.log("Fallback para Coda após falha no Trello:", codaResult);
+        }
       } catch (processingError) {
         console.error("Erro ao processar dados externos:", processingError);
         // Não falha a requisição principal se o processamento externo falhar
@@ -407,13 +415,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      // Processar os dados (Coda, email, ou armazenamento local)
-      const result = await sendToCoda(formData);
-      
-      return res.status(200).json({
-        message: "Seus dados foram recebidos com sucesso e nossa equipe entrará em contato em breve!",
-        result
-      });
+      // Tentar enviar para o Trello primeiro e depois para o Coda como fallback
+      try {
+        // Enviar para o Trello via email
+        const trelloResult = await sendContactToTrello(formData);
+        console.log("Envio direto para Trello:", trelloResult ? "Sucesso" : "Falha");
+        
+        if (trelloResult) {
+          return res.status(200).json({
+            message: "Seus dados foram recebidos com sucesso e nossa equipe entrará em contato em breve!",
+            result: {
+              success: true,
+              method: "trello_email",
+              message: "Dados enviados com sucesso para o Trello"
+            }
+          });
+        }
+        
+        // Se falhou o envio para o Trello, tentamos o Coda como fallback
+        const result = await sendToCoda(formData);
+        
+        return res.status(200).json({
+          message: "Seus dados foram recebidos com sucesso e nossa equipe entrará em contato em breve!",
+          result
+        });
+      } catch (error) {
+        console.error("Erro ao tentar enviar para o Trello:", error);
+        
+        // Tentativa final com o Coda
+        const result = await sendToCoda(formData);
+        
+        return res.status(200).json({
+          message: "Seus dados foram recebidos com sucesso e nossa equipe entrará em contato em breve!",
+          result
+        });
+      }
     } catch (error) {
       console.error("Erro ao processar dados do formulário:", error);
       
