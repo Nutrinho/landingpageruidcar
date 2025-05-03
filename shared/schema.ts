@@ -26,6 +26,7 @@ export const insertUserSchema = createInsertSchema(users).pick({
 export const usersRelations = relations(users, ({ many }) => ({
   calculations: many(roiCalculations),
   contacts: many(contactMessages),
+  blogPosts: many(blogPosts),
 }));
 
 // Mensagens de contato
@@ -114,6 +115,45 @@ export const insertTestimonialSchema = createInsertSchema(testimonials).pick({
   featured: true,
 });
 
+// Artigos do Blog
+export const blogPosts = pgTable("blog_posts", {
+  id: serial("id").primaryKey(),
+  slug: text("slug").notNull().unique(),
+  title: text("title").notNull(),
+  metaDescription: text("meta_description").notNull(),
+  content: text("content").notNull(),
+  excerpt: text("excerpt").notNull(),
+  featuredImage: text("featured_image"),
+  authorId: integer("author_id").references(() => users.id),
+  published: boolean("published").default(false),
+  publishedAt: timestamp("published_at"),
+  featured: boolean("featured").default(false),
+  tags: text("tags").array(),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertBlogPostSchema = createInsertSchema(blogPosts).pick({
+  slug: true,
+  title: true,
+  metaDescription: true,
+  content: true,
+  excerpt: true,
+  featuredImage: true,
+  authorId: true,
+  published: true,
+  publishedAt: true,
+  featured: true,
+  tags: true,
+});
+
+export const blogRelations = relations(blogPosts, ({ one }) => ({
+  author: one(users, {
+    fields: [blogPosts.authorId],
+    references: [users.id],
+  }),
+}));
+
 // Exportar tipos
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -123,3 +163,5 @@ export type InsertCalculation = z.infer<typeof insertCalculationSchema>;
 export type RoiCalculation = typeof roiCalculations.$inferSelect;
 export type InsertTestimonial = z.infer<typeof insertTestimonialSchema>;
 export type Testimonial = typeof testimonials.$inferSelect;
+export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
+export type BlogPost = typeof blogPosts.$inferSelect;

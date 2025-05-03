@@ -3,6 +3,7 @@ import {
   contactMessages, 
   roiCalculations, 
   testimonials,
+  blogPosts,
   type User, 
   type InsertUser,
   type ContactMessage,
@@ -10,7 +11,9 @@ import {
   type RoiCalculation,
   type InsertCalculation,
   type Testimonial,
-  type InsertTestimonial
+  type InsertTestimonial,
+  type BlogPost,
+  type InsertBlogPost
 } from "@shared/schema";
 import { db } from "./db";
 import { eq } from "drizzle-orm";
@@ -38,6 +41,16 @@ export interface IStorage {
   getTestimonials(): Promise<Testimonial[]>;
   getFeaturedTestimonials(): Promise<Testimonial[]>;
   getTestimonialById(id: number): Promise<Testimonial | undefined>;
+  
+  // Blog
+  createBlogPost(post: InsertBlogPost): Promise<BlogPost>;
+  getBlogPosts(): Promise<BlogPost[]>;
+  getPublishedBlogPosts(): Promise<BlogPost[]>;
+  getFeaturedBlogPosts(): Promise<BlogPost[]>;
+  getBlogPostById(id: number): Promise<BlogPost | undefined>;
+  getBlogPostBySlug(slug: string): Promise<BlogPost | undefined>;
+  updateBlogPost(id: number, post: Partial<InsertBlogPost>): Promise<BlogPost>;
+  deleteBlogPost(id: number): Promise<void>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -141,6 +154,67 @@ export class DatabaseStorage implements IStorage {
       .from(testimonials)
       .where(eq(testimonials.id, id));
     return testimonial;
+  }
+  
+  // Blog
+  async createBlogPost(post: InsertBlogPost): Promise<BlogPost> {
+    const [newPost] = await db
+      .insert(blogPosts)
+      .values(post)
+      .returning();
+    return newPost;
+  }
+  
+  async getBlogPosts(): Promise<BlogPost[]> {
+    return db.select()
+      .from(blogPosts)
+      .orderBy(blogPosts.createdAt);
+  }
+  
+  async getPublishedBlogPosts(): Promise<BlogPost[]> {
+    return db.select()
+      .from(blogPosts)
+      .where(eq(blogPosts.published, true))
+      .orderBy(blogPosts.publishedAt);
+  }
+  
+  async getFeaturedBlogPosts(): Promise<BlogPost[]> {
+    return db.select()
+      .from(blogPosts)
+      .where(eq(blogPosts.published, true))
+      .where(eq(blogPosts.featured, true))
+      .orderBy(blogPosts.publishedAt);
+  }
+  
+  async getBlogPostById(id: number): Promise<BlogPost | undefined> {
+    const [post] = await db
+      .select()
+      .from(blogPosts)
+      .where(eq(blogPosts.id, id));
+    return post;
+  }
+  
+  async getBlogPostBySlug(slug: string): Promise<BlogPost | undefined> {
+    const [post] = await db
+      .select()
+      .from(blogPosts)
+      .where(eq(blogPosts.slug, slug));
+    return post;
+  }
+  
+  async updateBlogPost(id: number, post: Partial<InsertBlogPost>): Promise<BlogPost> {
+    const [updatedPost] = await db
+      .update(blogPosts)
+      .set({ ...post, updatedAt: new Date() })
+      .where(eq(blogPosts.id, id))
+      .returning();
+    return updatedPost;
+  }
+  
+  async deleteBlogPost(id: number): Promise<void> {
+    await db
+      .delete(blogPosts)
+      .where(eq(blogPosts.id, id));
   }
 }
 
