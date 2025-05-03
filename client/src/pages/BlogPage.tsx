@@ -122,15 +122,13 @@ export default function BlogPage() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3 }}
                   >
-                    {post.featuredImage && (
                       <div className="h-52 overflow-hidden">
                         <img 
-                          src={post.featuredImage} 
+                          src={post.id === 2 ? "/img/ruidcar-blue.jpg" : "/img/ruidcar-dual-system.jpg"} 
                           alt={post.title} 
                           className="w-full h-full object-cover"
                         />
                       </div>
-                    )}
                     <div className="p-6 flex-grow">
                       <div className="flex items-center mb-2">
                         <span className="text-xs text-gray-500">
@@ -208,15 +206,19 @@ export default function BlogPage() {
                     variants={fadeUpVariants}
                     whileHover={{ y: -5 }}
                   >
-                    {post.featuredImage && (
                       <div className="h-40 overflow-hidden">
                         <img 
-                          src={post.featuredImage} 
+                          src={
+                            post.id === 2 
+                              ? "/img/ruidcar-featured.jpg" 
+                              : post.id === 3 
+                                ? "/img/ruidcar-main.jpg" 
+                                : "/img/ruidcar-orange.jpg"
+                          } 
                           alt={post.title} 
                           className="w-full h-full object-cover"
                         />
                       </div>
-                    )}
                     <div className="p-6 flex-grow">
                       <div className="flex items-center mb-2">
                         <span className="text-xs text-gray-500">
