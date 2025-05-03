@@ -388,7 +388,7 @@ export default function SuccessCases() {
                       <Button 
                         variant="outline" 
                         size="lg" 
-                        className="border-white text-white hover:bg-white hover:text-blue-600 group"
+                        className="border-white border-2 bg-white/20 text-white font-medium hover:bg-white hover:text-blue-600 group"
                         asChild
                       >
                         <a href="#contact">
