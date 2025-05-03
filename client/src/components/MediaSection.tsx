@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { 
   Award, 
@@ -6,13 +6,15 @@ import {
   MapPin, 
   Play, 
   Users, 
-  Youtube 
+  Youtube,
+  X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function MediaSection() {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   
   const countries = [
     "Brasil", 
@@ -30,8 +32,8 @@ export default function MediaSection() {
   
   const videoRef = useRef<HTMLDivElement>(null);
   
-  const openVideo = () => {
-    window.open("https://youtu.be/XZgA3w3DVBQ?si=zmc3Po16td2VQsU3", "_blank");
+  const toggleVideo = () => {
+    setIsVideoPlaying(!isVideoPlaying);
   };
 
   return (
@@ -69,19 +71,45 @@ export default function MediaSection() {
                 </p>
                 <div 
                   ref={videoRef}
-                  className="relative rounded-lg overflow-hidden aspect-video bg-gray-100 cursor-pointer"
-                  onClick={openVideo}
+                  className="relative rounded-lg overflow-hidden aspect-video bg-gray-100"
                 >
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="h-16 w-16 rounded-full bg-primary/90 flex items-center justify-center">
-                      <Play className="h-8 w-8 text-white" fill="white" />
+                  {isVideoPlaying ? (
+                    <div className="relative w-full h-full">
+                      <div className="absolute top-3 right-3 z-10">
+                        <button 
+                          onClick={toggleVideo}
+                          className="bg-gray-900/70 hover:bg-gray-900 text-white rounded-full p-1.5 transition-colors"
+                          aria-label="Fechar vídeo"
+                        >
+                          <X className="h-4 w-4" />
+                        </button>
+                      </div>
+                      <iframe 
+                        src="https://www.youtube.com/embed/XZgA3w3DVBQ?autoplay=1&rel=0" 
+                        title="RuidCar no Auto Esporte" 
+                        className="w-full h-full"
+                        frameBorder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowFullScreen
+                      ></iframe>
                     </div>
-                  </div>
-                  <img 
-                    src="https://i.ytimg.com/vi/XZgA3w3DVBQ/maxresdefault.jpg" 
-                    alt="RuidCar no Auto Esporte" 
-                    className="w-full h-full object-cover"
-                  />
+                  ) : (
+                    <div 
+                      className="w-full h-full cursor-pointer"
+                      onClick={toggleVideo}
+                    >
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="h-16 w-16 rounded-full bg-primary/90 flex items-center justify-center">
+                          <Play className="h-8 w-8 text-white" fill="white" />
+                        </div>
+                      </div>
+                      <img 
+                        src="https://i.ytimg.com/vi/XZgA3w3DVBQ/maxresdefault.jpg" 
+                        alt="RuidCar no Auto Esporte" 
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                  )}
                 </div>
               </div>
               
