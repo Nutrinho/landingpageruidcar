@@ -7,6 +7,8 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import MapPage from "@/pages/MapPage";
 import LandingPage from "@/pages/LandingPage";
+import BlogPage from "@/pages/BlogPage";
+import BlogPostPage from "@/pages/BlogPostPage";
 
 function Router() {
   return (
@@ -14,6 +16,8 @@ function Router() {
       <Route path="/" component={LandingPage}/>
       <Route path="/home" component={Home}/>
       <Route path="/map" component={MapPage}/>
+      <Route path="/blog" component={BlogPage}/>
+      <Route path="/blog/:slug" component={BlogPostPage}/>
       <Route component={NotFound} />
     </Switch>
   );

@@ -104,6 +104,12 @@ export default function Navbar() {
               {t('roi.title')}
             </a>
             
+            <Link href="/blog">
+              <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+                Blog
+              </a>
+            </Link>
+            
             <Link href="/map">
               <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
                 {t('nav.about')}
@@ -176,6 +182,12 @@ function NavLinks({ className }: NavLinksProps) {
       <a href="#success" className={className}>
         {t('roi.title')}
       </a>
+      
+      <Link href="/blog">
+        <a className={className}>
+          Blog
+        </a>
+      </Link>
       
       <Link href="/map">
         <a className={className}>
