@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { BlogPost } from '@shared/schema';
 import { fadeUpVariants } from '@/lib/animations';
+import { BlogImage, processBlogImageUrls } from '@/components/BlogImageManager';
 
 export default function BlogPostPage() {
   const { t } = useTranslation();
@@ -183,7 +184,13 @@ export default function BlogPostPage() {
             transition={{ delay: 0.2 }}
             className="prose prose-lg max-w-none"
           >
-            <ReactMarkdown>
+            <ReactMarkdown
+              components={{
+                img: ({node, ...props}) => (
+                  <BlogImage src={props.src || ''} alt={props.alt || ''} />
+                )
+              }}
+            >
               {post.content}
             </ReactMarkdown>
           </motion.div>
