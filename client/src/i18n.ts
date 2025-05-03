@@ -230,6 +230,23 @@ const resources = {
         terms: 'Termos de Uso',
       },
       
+      // Blog
+      blog: {
+        title: 'Blog RuidCar',
+        subtitle: 'Dicas, novidades e informações sobre ruídos automotivos',
+        readMore: 'Leia mais',
+        featured: 'Destaque',
+        recentPosts: 'Posts recentes',
+        searchPlaceholder: 'Buscar artigos...',
+        noResults: 'Nenhum resultado encontrado',
+        share: 'Compartilhar',
+        tags: 'Tags',
+        relatedPosts: 'Posts relacionados',
+        minutesToRead: 'min de leitura',
+        backToList: 'Voltar para lista',
+        notFound: 'Post não encontrado',
+      },
+      
       // Página inicial
       landing: {
         title: 'Como podemos te ajudar hoje?',
@@ -466,6 +483,23 @@ const resources = {
         terms: 'Terms of Use',
       },
       
+      // Blog
+      blog: {
+        title: 'RuidCar Blog',
+        subtitle: 'Tips, news and information about automotive noises',
+        readMore: 'Read more',
+        featured: 'Featured',
+        recentPosts: 'Recent posts',
+        searchPlaceholder: 'Search articles...',
+        noResults: 'No results found',
+        share: 'Share',
+        tags: 'Tags',
+        relatedPosts: 'Related posts',
+        minutesToRead: 'min read',
+        backToList: 'Back to list',
+        notFound: 'Post not found',
+      },
+      
       // Landing page
       landing: {
         title: 'How can we help you today?',
@@ -610,6 +644,23 @@ const resources = {
         product: 'RuidCar es un producto patentado.',
         privacy: 'Política de Privacidad',
         terms: 'Términos de Uso',
+      },
+      
+      // Blog
+      blog: {
+        title: 'Blog RuidCar',
+        subtitle: 'Consejos, novedades e información sobre ruidos automotrices',
+        readMore: 'Leer más',
+        featured: 'Destacado',
+        recentPosts: 'Posts recientes',
+        searchPlaceholder: 'Buscar artículos...',
+        noResults: 'No se encontraron resultados',
+        share: 'Compartir',
+        tags: 'Etiquetas',
+        relatedPosts: 'Posts relacionados',
+        minutesToRead: 'min de lectura',
+        backToList: 'Volver a la lista',
+        notFound: 'Post no encontrado',
       },
       
       // Página de inicio

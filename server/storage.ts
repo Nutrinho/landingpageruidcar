@@ -16,7 +16,7 @@ import {
   type InsertBlogPost
 } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 
 export interface IStorage {
   // Usuários
@@ -181,8 +181,10 @@ export class DatabaseStorage implements IStorage {
   async getFeaturedBlogPosts(): Promise<BlogPost[]> {
     return db.select()
       .from(blogPosts)
-      .where(eq(blogPosts.published, true))
-      .where(eq(blogPosts.featured, true))
+      .where(and(
+        eq(blogPosts.published, true),
+        eq(blogPosts.featured, true)
+      ))
       .orderBy(blogPosts.publishedAt);
   }
   

@@ -4,7 +4,8 @@ import { storage } from "./storage";
 import { 
   insertContactSchema, 
   insertCalculationSchema,
-  insertUserSchema
+  insertUserSchema,
+  insertBlogPostSchema
 } from "@shared/schema";
 import { ROICalculationResult } from "@/components/RoiCalculator";
 import { z } from "zod";
@@ -202,6 +203,159 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Erro ao buscar depoimentos em destaque:", error);
       return res.status(500).json({ message: "Erro ao buscar depoimentos em destaque" });
+    }
+  });
+  
+  // API para Blog
+  
+  // Esquema para validação de posts do blog
+  const blogPostSchema = insertBlogPostSchema.extend({
+    authorId: z.number().optional(),
+    publishedAt: z.date().optional(),
+  });
+  
+  // Listar todos os posts publicados
+  app.get("/api/blog", async (_req: Request, res: Response) => {
+    try {
+      const posts = await storage.getPublishedBlogPosts();
+      return res.status(200).json({ posts });
+    } catch (error) {
+      console.error("Erro ao buscar posts do blog:", error);
+      return res.status(500).json({ message: "Erro ao buscar posts do blog" });
+    }
+  });
+  
+  // Obter posts em destaque
+  app.get("/api/blog/featured", async (_req: Request, res: Response) => {
+    try {
+      const posts = await storage.getFeaturedBlogPosts();
+      return res.status(200).json({ posts });
+    } catch (error) {
+      console.error("Erro ao buscar posts em destaque:", error);
+      return res.status(500).json({ message: "Erro ao buscar posts em destaque" });
+    }
+  });
+  
+  // Obter post por slug
+  app.get("/api/blog/:slug", async (req: Request, res: Response) => {
+    try {
+      const { slug } = req.params;
+      const post = await storage.getBlogPostBySlug(slug);
+      
+      if (!post) {
+        return res.status(404).json({ message: "Post não encontrado" });
+      }
+      
+      return res.status(200).json({ post });
+    } catch (error) {
+      console.error("Erro ao buscar post:", error);
+      return res.status(500).json({ message: "Erro ao buscar post" });
+    }
+  });
+  
+  // Criar novo post (requer autenticação em produção)
+  app.post("/api/blog", async (req: Request, res: Response) => {
+    try {
+      const result = blogPostSchema.safeParse(req.body);
+      
+      if (!result.success) {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: result.error.format() 
+        });
+      }
+      
+      const postData = result.data;
+      
+      // Se o post for marcado como publicado, defina a data de publicação
+      if (postData.published && !postData.publishedAt) {
+        postData.publishedAt = new Date();
+      }
+      
+      // Criar post
+      const post = await storage.createBlogPost({
+        ...postData,
+        authorId: postData.authorId || 1, // Em produção, usar o ID do usuário autenticado
+      });
+      
+      return res.status(201).json({
+        message: "Post criado com sucesso",
+        post
+      });
+    } catch (error) {
+      console.error("Erro ao criar post:", error);
+      return res.status(500).json({ message: "Erro ao criar post" });
+    }
+  });
+  
+  // Atualizar post (requer autenticação em produção)
+  app.put("/api/blog/:id", async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      const postId = parseInt(id);
+      
+      if (isNaN(postId)) {
+        return res.status(400).json({ message: "ID inválido" });
+      }
+      
+      const existingPost = await storage.getBlogPostById(postId);
+      if (!existingPost) {
+        return res.status(404).json({ message: "Post não encontrado" });
+      }
+      
+      const result = blogPostSchema.partial().safeParse(req.body);
+      
+      if (!result.success) {
+        return res.status(400).json({ 
+          message: "Dados inválidos", 
+          errors: result.error.format() 
+        });
+      }
+      
+      const postData = result.data;
+      
+      // Se o post está sendo publicado agora, defina a data de publicação
+      if (postData.published && !existingPost.published && !postData.publishedAt) {
+        postData.publishedAt = new Date();
+      }
+      
+      // Atualizar post
+      const updatedPost = await storage.updateBlogPost(postId, postData);
+      
+      return res.status(200).json({
+        message: "Post atualizado com sucesso",
+        post: updatedPost
+      });
+    } catch (error) {
+      console.error("Erro ao atualizar post:", error);
+      return res.status(500).json({ message: "Erro ao atualizar post" });
+    }
+  });
+  
+  // Excluir post (requer autenticação em produção)
+  app.delete("/api/blog/:id", async (req: Request, res: Response) => {
+    try {
+      const { id } = req.params;
+      const postId = parseInt(id);
+      
+      if (isNaN(postId)) {
+        return res.status(400).json({ message: "ID inválido" });
+      }
+      
+      const existingPost = await storage.getBlogPostById(postId);
+      if (!existingPost) {
+        return res.status(404).json({ message: "Post não encontrado" });
+      }
+      
+      // Excluir post
+      await storage.deleteBlogPost(postId);
+      
+      return res.status(200).json({
+        message: "Post excluído com sucesso"
+      });
+    } catch (error) {
+      console.error("Erro ao excluir post:", error);
+      return res.status(500).json({ message: "Erro ao excluir post" });
     }
   });
 
