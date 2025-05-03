@@ -85,18 +85,20 @@ export default function MediaSection() {
                           <X className="h-4 w-4" />
                         </button>
                       </div>
-                      <ReactPlayer
-                        url="https://youtu.be/XZgA3w3DVBQ"
-                        playing={true}
-                        controls={true}
-                        width="100%"
-                        height="100%"
+                      <iframe 
+                        src="https://www.youtube-nocookie.com/embed/XZgA3w3DVBQ?autoplay=1&rel=0&modestbranding=1&controls=1&disablekb=0&fs=1&iv_load_policy=3&loop=0&playlist=XZgA3w3DVBQ&color=white&playsinline=1&vq=hd1080&enablejsapi=1&origin=${window.location.origin}&widget_referrer=${window.location.origin}&showinfo=0&annotation=0"
+                        title="RuidCar no Auto Esporte"
+                        className="w-full h-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
                         style={{
                           position: 'absolute',
                           top: 0,
-                          left: 0
+                          left: 0,
+                          width: '100%',
+                          height: '100%',
+                          border: 'none'
                         }}
-                        className="react-player"
                       />
                     </div>
                   ) : (
