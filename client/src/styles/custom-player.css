@@ -31,7 +31,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  z-index: 2;
+  z-index: 9999;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -138,7 +138,7 @@
   justify-content: center;
   color: white;
   cursor: pointer;
-  z-index: 4;
+  z-index: 9999;
   transition: background-color 0.2s ease;
 }
 
@@ -160,4 +160,60 @@ iframe:focus {
 iframe[src*="youtube.com"]::-webkit-scrollbar,
 iframe[src*="youtube-nocookie.com"]::-webkit-scrollbar {
   display: none !important;
+}
+
+/* Classe especial para o iframe do YouTube para sobrepor pelo nosso player customizado */
+.ytp-chrome-top,
+.ytp-chrome-bottom,
+.ytp-watermark,
+.ytp-youtube-button,
+.ytp-title,
+.ytp-share-button,
+.ytp-watch-later-button,
+.ytp-impression-link,
+.ytp-pause-overlay,
+.ytp-endscreen-content {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* Estilo para ocultar o botão 'YouTube' no canto */
+.ytp-button[data-tooltip-target-id="ytp-youtube-button"] {
+  display: none !important;
+}
+
+/* Estilo para ocultar o botão 'Assistir mais tarde' */
+.ytp-button[data-tooltip-target-id="ytp-watch-later-button"] {
+  display: none !important;
+}
+
+/* Estilo para ocultar o botão 'Compartilhar' */
+.ytp-button[data-tooltip-target-id="ytp-share-button"] {
+  display: none !important;
+}
+
+/* Estilo para esconder elementos de tela final */
+.ytp-endscreen-content {
+  display: none !important;
+}
+
+/* Aumentando o z-index dos nossos controles para garantir que apareçam acima do player do YouTube */
+.video-player-container .video-controls,
+.video-player-container .video-close-button {
+  z-index: 2147483647; /* O valor mais alto possível para z-index */
+}
+
+/* Correção para previnir elementos do YouTube de ficarem por cima dos nossos controles */
+.video-player-container .YTPlayer {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Melhorando a visibilidade dos controles */
+.video-controls {
+  padding: 1.5rem 1rem 1rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
 }

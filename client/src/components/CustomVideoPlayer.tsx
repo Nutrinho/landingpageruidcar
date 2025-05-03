@@ -37,6 +37,44 @@ export function CustomVideoPlayer({
   const playerContainerRef = useRef<HTMLDivElement>(null);
   const playerElementRef = useRef<HTMLDivElement>(null);
   
+  // Função para limpar os elementos do YouTube
+  const cleanYouTubePlayer = () => {
+    try {
+      // Tenta encontrar o iframe
+      const iframe = document.querySelector('iframe[src*="youtube"]');
+      if (!iframe) return;
+      
+      // Acessa o documento dentro do iframe
+      const iframeDocument = (iframe as HTMLIFrameElement).contentDocument || 
+                            ((iframe as HTMLIFrameElement).contentWindow?.document);
+      
+      if (!iframeDocument) return;
+      
+      // Aplica estilo diretamente no documento do iframe
+      const style = iframeDocument.createElement('style');
+      style.textContent = `
+        .ytp-chrome-top,
+        .ytp-chrome-bottom,
+        .ytp-watermark,
+        .ytp-youtube-button,
+        .ytp-title,
+        .ytp-share-button,
+        .ytp-watch-later-button,
+        .ytp-impression-link,
+        .ytp-pause-overlay,
+        .ytp-endscreen-content {
+          display: none !important;
+          opacity: 0 !important;
+          visibility: hidden !important;
+        }
+      `;
+      
+      iframeDocument.head.appendChild(style);
+    } catch (error) {
+      console.error('Erro ao tentar limpar o player do YouTube:', error);
+    }
+  };
+  
   // Carregar a API do YouTube
   useEffect(() => {
     // Se a API já estiver carregada
@@ -99,14 +137,26 @@ export function CustomVideoPlayer({
     // Isso é uma técnica para contornar as restrições de autoplay
     event.target.unMute();
     event.target.playVideo();
+    
+    // Tenta limpar os elementos indesejados do YouTube
+    setTimeout(() => {
+      cleanYouTubePlayer();
+    }, 500);
   };
   
   // Quando o estado do player mudar
   const onPlayerStateChange = (event: any) => {
     if (event.data === window.YT.PlayerState.PLAYING) {
       setIsPlaying(true);
+      // Tentar limpar elementos quando o vídeo começa a tocar
+      cleanYouTubePlayer();
     } else if (event.data === window.YT.PlayerState.PAUSED) {
       setIsPlaying(false);
+    } else if (event.data === window.YT.PlayerState.ENDED) {
+      // Quando o vídeo terminar, executar ação de fechar se fornecida
+      if (onClose) {
+        onClose();
+      }
     }
   };
   
@@ -162,6 +212,20 @@ export function CustomVideoPlayer({
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
     };
   }, []);
+  
+  // Executar limpeza de elementos indesejados em intervalos
+  useEffect(() => {
+    if (isLoaded) {
+      // Executar a limpeza periodicamente para garantir que elementos não reapareçam
+      const cleanInterval = setInterval(() => {
+        cleanYouTubePlayer();
+      }, 2000);
+      
+      return () => {
+        clearInterval(cleanInterval);
+      };
+    }
+  }, [isLoaded]);
   
   return (
     <div 
