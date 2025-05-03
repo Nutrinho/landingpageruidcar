@@ -15,7 +15,7 @@ import { fadeUpVariants, staggerContainerVariants } from '@/lib/animations';
 export default function BlogPage() {
   const { t } = useTranslation();
   const [searchTerm, setSearchTerm] = useState('');
-  
+
   // Fetch posts from the API
   const { 
     data: postsData,
@@ -25,7 +25,7 @@ export default function BlogPage() {
     queryKey: ['/api/blog'],
     retry: 1
   });
-  
+
   // Fetch featured posts
   const { 
     data: featuredData,
@@ -34,14 +34,14 @@ export default function BlogPage() {
     queryKey: ['/api/blog/featured'],
     retry: 1
   });
-  
+
   const posts = postsData?.posts || [];
   const featuredPosts = featuredData?.posts || [];
-  
+
   // Filter posts based on search term
   const filteredPosts = posts.filter((post: BlogPost) => {
     if (!searchTerm) return true;
-    
+
     const searchLower = searchTerm.toLowerCase();
     return (
       post.title.toLowerCase().includes(searchLower) ||
@@ -60,7 +60,7 @@ export default function BlogPage() {
       day: 'numeric'
     }).format(date);
   };
-  
+
   // Calculate read time in minutes (rough estimate)
   const getReadTime = (content: string) => {
     const wordsPerMinute = 200;
@@ -68,11 +68,11 @@ export default function BlogPage() {
     const readTime = Math.ceil(wordCount / wordsPerMinute);
     return readTime;
   };
-  
+
   return (
     <div className="flex flex-col min-h-screen bg-white">
       <Navbar />
-      
+
       <main className="flex-grow pt-16">
         {/* Hero Section */}
         <section className="bg-gradient-to-b from-primary/10 to-white py-16 md:py-24">
@@ -89,7 +89,7 @@ export default function BlogPage() {
               <p className="text-lg text-gray-600 mb-8">
                 {t('blog.subtitle')}
               </p>
-              
+
               <div className="relative max-w-xl mx-auto">
                 <Input
                   type="text"
@@ -103,7 +103,7 @@ export default function BlogPage() {
             </motion.div>
           </div>
         </section>
-        
+
         {/* Featured Posts */}
         {featuredPosts.length > 0 && (
           <section className="py-12 md:py-16 bg-white">
@@ -111,7 +111,7 @@ export default function BlogPage() {
               <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-8">
                 {t('blog.featured')}
               </h2>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {featuredPosts.map((post: BlogPost) => (
                   <motion.div 
@@ -125,7 +125,7 @@ export default function BlogPage() {
                     {post.featuredImage && (
                       <div className="h-52 overflow-hidden">
                         <img 
-                          src={post.featuredImage} 
+                          src="/attached_assets/instasave.jpeg" 
                           alt={post.title} 
                           className="w-full h-full object-cover"
                         />
@@ -147,7 +147,7 @@ export default function BlogPage() {
                       <p className="text-gray-600 mb-4 line-clamp-3">
                         {post.excerpt}
                       </p>
-                      
+
                       {post.tags && post.tags.length > 0 && (
                         <div className="flex flex-wrap gap-2 mb-4">
                           {post.tags.map((tag, idx) => (
@@ -160,7 +160,7 @@ export default function BlogPage() {
                           ))}
                         </div>
                       )}
-                      
+
                       <Link href={`/blog/${post.slug}`}>
                         <Button variant="link" className="p-0 h-auto font-semibold text-primary">
                           {t('blog.readMore')} →
@@ -173,14 +173,14 @@ export default function BlogPage() {
             </div>
           </section>
         )}
-        
+
         {/* All Posts */}
         <section className="py-12 md:py-16 bg-gray-50">
           <div className="container px-4 mx-auto">
             <h2 className="text-2xl md:text-3xl font-bold text-secondary mb-8">
               {t('blog.recentPosts')}
             </h2>
-            
+
             {isLoading ? (
               <div className="text-center py-12">
                 <div className="w-10 h-10 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
@@ -233,7 +233,7 @@ export default function BlogPage() {
                       <p className="text-gray-600 mb-4 text-sm line-clamp-3">
                         {post.excerpt}
                       </p>
-                      
+
                       <Link href={`/blog/${post.slug}`}>
                         <Button variant="link" className="p-0 h-auto font-semibold text-primary">
                           {t('blog.readMore')} →
@@ -247,7 +247,7 @@ export default function BlogPage() {
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );
