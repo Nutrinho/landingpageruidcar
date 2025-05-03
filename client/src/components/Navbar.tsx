@@ -31,7 +31,7 @@ export default function Navbar() {
               </a>
             </Link>
           </div>
-          
+
           <div className="hidden md:flex items-center space-x-6">
             <NavLinks className="text-secondary hover:text-primary font-medium transition-colors" />
             <Button asChild>
@@ -41,7 +41,7 @@ export default function Navbar() {
               <LanguageSwitcher />
             </div>
           </div>
-          
+
           <div className="flex md:hidden items-center space-x-2">
             <LanguageSwitcher />
             <button
@@ -59,7 +59,7 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-      
+
       {/* Mobile menu */}
       {isMenuOpen && (
         <motion.div
@@ -71,9 +71,9 @@ export default function Navbar() {
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
             <a href="#calculator" className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
-              {t('calculator.title')}
+              Calculadora de ROI
             </a>
-            
+
             {/* Grupo Recursos (Mobile) */}
             <div className="border-t border-gray-100 pt-2">
               <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
@@ -86,7 +86,7 @@ export default function Navbar() {
                 {t('nav.specs')}
               </a>
             </div>
-            
+
             {/* Grupo Credibilidade (Mobile) */}
             <div className="border-t border-gray-100 pt-2">
               <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
@@ -99,23 +99,23 @@ export default function Navbar() {
                 {t('recognition.title')}
               </a>
             </div>
-            
+
             <a href="#success" className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
               {t('roi.title')}
             </a>
-            
+
             <Link href="/blog">
               <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
                 Blog
               </a>
             </Link>
-            
+
             <Link href="/map">
               <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
                 {t('nav.about')}
               </a>
             </Link>
-            
+
             <a href="#contact" className="block px-3 py-2 bg-primary text-white rounded-md">
               {t('nav.contact')}
             </a>
@@ -132,13 +132,13 @@ interface NavLinksProps {
 
 function NavLinks({ className }: NavLinksProps) {
   const { t } = useTranslation();
-  
+
   return (
     <>
       <a href="#calculator" className={className}>
-        {t('calculator.title')}
+        Calculadora de ROI
       </a>
-      
+
       {/* Menu Recursos agrupado */}
       <DropdownMenu>
         <DropdownMenuTrigger className={`flex items-center gap-1 ${className}`}>
@@ -182,13 +182,13 @@ function NavLinks({ className }: NavLinksProps) {
       <a href="#success" className={className}>
         {t('roi.title')}
       </a>
-      
+
       <Link href="/blog">
         <a className={className}>
           Blog
         </a>
       </Link>
-      
+
       <Link href="/map">
         <a className={className}>
           {t('nav.about')}
