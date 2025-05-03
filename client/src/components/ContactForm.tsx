@@ -91,16 +91,20 @@ export default function ContactForm() {
       // Em seguida, também enviamos para o Coda
       try {
         // Mapeando os campos para o formato esperado pelo Coda
+        // Usamos nomes em português para manter compatibilidade com a tabela do Coda
         const codaData = {
           nome: data.fullName,
           empresa: data.company,
           email: data.email,
           whatsapp: data.whatsapp,
-          nomeEmpresa: data.company,
           cidade: data.city,
           estado: data.state,
-          tipoEmpresa: data.businessType,
-          mensagem: data.message
+          tipoEmpresa: data.businessType === 'officina' ? 'Oficina Mecânica' :
+                       data.businessType === 'blindadora' ? 'Blindadora' :
+                       data.businessType === 'auto-center' ? 'Auto Center' : 'Outro',
+          mensagem: data.message,
+          origem: 'Site RuidCar - Formulário de Contato',
+          dataEnvio: new Date().toLocaleString('pt-BR')
         };
         
         // Chamada à API do Coda

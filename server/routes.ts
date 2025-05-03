@@ -13,46 +13,99 @@ import fetch from "node-fetch";
 
 // Função para enviar dados ao Coda
 async function sendToCoda(formData: any) {
-  const url = 'https://coda.io/apis/v1/docs/dHzALJIw0O-/tables/Leads-RUIDCAR-SITE_suhRo7_w/rows';
-  const apiToken = '9f2e1d40-e489-47fc-bc77-fbfdf78a45f8';
+  // Implementação direta para integração com webhook do Coda
+  const formWebhookUrl = 'https://coda.io/form/RuidCar-Lead-Capture_dHzALJIw0O/webhook';
+  
+  // Cabeçalhos para a requisição
   const headers = {
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${apiToken}`
+    'Content-Type': 'application/json'
   };
 
-  // Mapear dados do formulário para os campos do Coda
-  // Os IDs das colunas estão definidos conforme documentação da Coda
+  // Para webhook de formulário Coda, precisamos enviar dados em formato chave-valor simples
+  // Sem a estrutura complexa de rows/cells que é usada na API oficial
   const body = JSON.stringify({
-    rows: [
-      {
-        cells: [
-          { column: 'c-Uy5J-5bI99', value: formData.fullName },
-          { column: 'c--BsvZCMtLn', value: formData.company },
-          { column: 'c-qS2uWpfZXI', value: formData.email },
-          { column: 'c-_IezREDWlx', value: formData.whatsapp },
-          { column: 'c-uaO8u1PuI1', value: formData.company }, // Usando company como nomeEmpresa
-          { column: 'c-tYdJF7rpL4', value: formData.city },
-          { column: 'c-aBcGF5_b1z', value: formData.state }, // Coluna para estado
-          { column: 'c-6hcch5C_Hm', value: formData.businessType },
-          { column: 'c-ccPJWB2KJI', value: formData.message }
-        ]
+    nome: formData.nome || formData.fullName || '',
+    empresa: formData.empresa || formData.company || '',
+    email: formData.email || '',
+    whatsapp: formData.whatsapp || '',
+    cidade: formData.cidade || formData.city || '',
+    estado: formData.estado || formData.state || '',
+    tipoEmpresa: formData.tipoEmpresa || formData.businessType || '',
+    mensagem: formData.mensagem || formData.message || '',
+    dataEnvio: new Date().toLocaleString('pt-BR'),
+    origem: 'Site RuidCar'
+  });
+
+  try {
+    // Tentativa de envio para o webhook do Coda
+    const response = await fetch(formWebhookUrl, {
+      method: 'POST',
+      headers: headers,
+      body: body
+    });
+    
+    // O webhook pode retornar HTML, não JSON
+    let data;
+    const contentType = response.headers.get('content-type');
+    if (contentType && contentType.includes('application/json')) {
+      data = await response.json();
+    } else {
+      // Se não for JSON, apenas pegar o texto da resposta
+      const text = await response.text();
+      data = { text, status: response.status };
+    }
+    
+    if (!response.ok) {
+      throw new Error(JSON.stringify(data));
+    }
+    
+    return data;
+  } catch (error) {
+    console.error("Erro ao enviar para o webhook do Coda:", error);
+    
+    // Como alternativa, podemos tentar o método direto da documentação do prompt
+    try {
+      const directUrl = 'https://coda.io/apis/v1/docs/dHzALJIw0O/tables/Leads-RUIDCAR-SITE_suhRo7_w/rows';
+      const apiToken = '9f2e1d40-e489-47fc-bc77-fbfdf78a45f8';
+      
+      const directResponse = await fetch(directUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${apiToken}`
+        },
+        body: JSON.stringify({
+          rows: [
+            {
+              cells: [
+                { column: 'c-Uy5J-5bI99', value: formData.nome || formData.fullName || '' },
+                { column: 'c--BsvZCMtLn', value: formData.empresa || formData.company || '' },
+                { column: 'c-qS2uWpfZXI', value: formData.email || '' },
+                { column: 'c-_IezREDWlx', value: formData.whatsapp || '' },
+                { column: 'c-uaO8u1PuI1', value: formData.empresa || formData.company || '' },
+                { column: 'c-tYdJF7rpL4', value: formData.cidade || formData.city || '' },
+                { column: 'c-tYdJF7rpL4', value: formData.estado || formData.state || '' },
+                { column: 'c-6hcch5C_Hm', value: formData.tipoEmpresa || formData.businessType || '' },
+                { column: 'c-ccPJWB2KJI', value: formData.mensagem || formData.message || '' }
+              ]
+            }
+          ]
+        })
+      });
+      
+      // Verificar se a resposta da API direta é JSON ou não
+      const directContentType = directResponse.headers.get('content-type');
+      if (directContentType && directContentType.includes('application/json')) {
+        return await directResponse.json();
+      } else {
+        const text = await directResponse.text();
+        return { text, status: directResponse.status };
       }
-    ]
-  });
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: headers,
-    body: body
-  });
-
-  const data = await response.json();
-  
-  if (!response.ok) {
-    throw new Error(JSON.stringify(data));
+    } catch (secondError) {
+      console.error("Ambos os métodos de integração com Coda falharam:", secondError);
+      throw error; // Re-lançamos o erro original
+    }
   }
-  
-  return data;
 }
 
 // Esquema estendido para validação de contato
