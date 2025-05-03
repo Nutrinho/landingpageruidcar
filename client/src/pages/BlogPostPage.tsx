@@ -12,7 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { BlogPost } from '@shared/schema';
 import { fadeUpVariants } from '@/lib/animations';
-import { BlogImage, processBlogImageUrls } from '@/components/BlogImageManager';
+import { BlogImage } from '@/components/BlogImageManager';
 
 export default function BlogPostPage() {
   const { t } = useTranslation();
