@@ -229,6 +229,15 @@ const resources = {
         privacy: 'Política de Privacidade',
         terms: 'Termos de Uso',
       },
+      
+      // Página inicial
+      landing: {
+        title: 'Como podemos te ajudar hoje?',
+        findWorkshop: 'Quero localizar uma oficina',
+        findWorkshopDescription: 'Encontre a oficina credenciada mais próxima de você',
+        moreInfo: 'Quero mais informações sobre o equipamento',
+        moreInfoDescription: 'Saiba mais sobre as características e benefícios do RuidCar',
+      },
     },
   },
   
@@ -456,6 +465,15 @@ const resources = {
         privacy: 'Privacy Policy',
         terms: 'Terms of Use',
       },
+      
+      // Landing page
+      landing: {
+        title: 'How can we help you today?',
+        findWorkshop: 'I want to find a workshop',
+        findWorkshopDescription: 'Find the nearest authorized workshop to you',
+        moreInfo: 'I want more information about the equipment',
+        moreInfoDescription: 'Learn more about RuidCar features and benefits',
+      },
     },
   },
   
@@ -592,6 +610,15 @@ const resources = {
         product: 'RuidCar es un producto patentado.',
         privacy: 'Política de Privacidad',
         terms: 'Términos de Uso',
+      },
+      
+      // Página de inicio
+      landing: {
+        title: '¿Cómo podemos ayudarte hoy?',
+        findWorkshop: 'Quiero encontrar un taller',
+        findWorkshopDescription: 'Encuentra el taller autorizado más cercano a ti',
+        moreInfo: 'Quiero más información sobre el equipo',
+        moreInfoDescription: 'Conoce más sobre las características y beneficios de RuidCar',
       }
     },
   },
