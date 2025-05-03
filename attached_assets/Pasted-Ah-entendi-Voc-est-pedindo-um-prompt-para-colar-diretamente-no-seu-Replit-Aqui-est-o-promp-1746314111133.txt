@@ -1,0 +1,94 @@
+Ah, entendi! Você está pedindo um **prompt** para colar diretamente no seu Replit. Aqui está o prompt completo que você pode usar para configurar o envio dos dados do formulário para a API do Coda:
+
+### Prompt para configurar no Replit:
+
+```javascript
+// Função para enviar dados ao Coda
+async function enviarParaCoda(dadosFormulario) {
+  const url = 'https://coda.io/apis/v1/docs/dHzALJIw0O-/tables/Leads-RUIDCAR-SITE_suhRo7_w/rows'; // URL para enviar os dados
+  const apiToken = '9f2e1d40-e489-47fc-bc77-fbfdf78a45f8'; // Sua API token
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${apiToken}`
+  };
+
+  // Montagem do corpo da requisição com os dados do formulário
+  const body = JSON.stringify({
+    rows: [
+      {
+        cells: [
+          { column: 'c-Uy5J-5bI99', value: dadosFormulario.nome },
+          { column: 'c--BsvZCMtLn', value: dadosFormulario.empresa },
+          { column: 'c-qS2uWpfZXI', value: dadosFormulario.email },
+          { column: 'c-_IezREDWlx', value: dadosFormulario.whatsapp },
+          { column: 'c-uaO8u1PuI1', value: dadosFormulario.nomeEmpresa },
+          { column: 'c-tYdJF7rpL4', value: dadosFormulario.cidade },
+          { column: 'c-tYdJF7rpL4', value: dadosFormulario.estado },
+          { column: 'c-6hcch5C_Hm', value: dadosFormulario.tipoEmpresa },
+          { column: 'c-ccPJWB2KJI', value: dadosFormulario.mensagem }
+        ]
+      }
+    ]
+  });
+
+  try {
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: headers,
+      body: body
+    });
+
+    const data = await response.json();
+    if (response.ok) {
+      console.log('Dados enviados com sucesso para o Coda:', data);
+    } else {
+      console.error('Erro ao enviar dados para o Coda:', data);
+    }
+  } catch (error) {
+    console.error('Erro de conexão com o Coda:', error);
+  }
+}
+
+// Captura os dados do formulário quando ele for enviado
+document.getElementById('seuFormulario').addEventListener('submit', function(event) {
+  event.preventDefault(); // Impede o envio padrão do formulário
+
+  // Captura os dados dos campos do formulário
+  const dadosFormulario = {
+    nome: document.getElementById('campoNome').value,
+    empresa: document.getElementById('campoEmpresa').value,
+    email: document.getElementById('campoEmail').value,
+    whatsapp: document.getElementById('campoWhatsapp').value,
+    nomeEmpresa: document.getElementById('campoNomeEmpresa').value,
+    cidade: document.getElementById('campoCidade').value,
+    estado: document.getElementById('campoEstado').value,
+    tipoEmpresa: document.getElementById('campoTipoEmpresa').value,
+    mensagem: document.getElementById('campoMensagem').value
+  };
+
+  // Envia os dados para o Coda
+  enviarParaCoda(dadosFormulario);
+});
+```
+
+### Instruções:
+
+1. **IDs dos campos**: No seu formulário HTML, certifique-se de que cada campo tenha os seguintes IDs:
+
+   * `campoNome`: Para o nome
+   * `campoEmpresa`: Para o nome da empresa
+   * `campoEmail`: Para o e-mail
+   * `campoWhatsapp`: Para o WhatsApp
+   * `campoNomeEmpresa`: Para o nome da empresa
+   * `campoCidade`: Para a cidade
+   * `campoEstado`: Para o estado
+   * `campoTipoEmpresa`: Para o tipo de empresa
+   * `campoMensagem`: Para a mensagem
+
+2. **Substitua a ID do formulário**: Troque `'seuFormulario'` pela ID do seu formulário real no HTML.
+
+3. **Token de API**: O código já inclui o token da sua API. Se precisar de ajustes, insira a token corretamente.
+
+Com isso, você tem um código pronto para ser integrado no seu site e enviar os dados do formulário diretamente para o Coda.
+
+Se precisar de mais alguma coisa, só me avisar!
