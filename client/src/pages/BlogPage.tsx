@@ -125,7 +125,7 @@ export default function BlogPage() {
                     {post.featuredImage && (
                       <div className="h-52 overflow-hidden">
                         <img 
-                          src="/attached_assets/instasave.jpeg" 
+                          src={post.featuredImage} 
                           alt={post.title} 
                           className="w-full h-full object-cover"
                         />
