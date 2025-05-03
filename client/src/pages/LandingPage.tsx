@@ -38,7 +38,11 @@ export default function LandingPage() {
           {/* Options */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-2xl">
             {/* Find Workshop Option */}
-            <Link href="/map">
+            <a 
+              href="https://localize.ruidcar.com.br" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
               <div className={cn(
                 "h-auto p-6 flex flex-col items-center text-center border-2 border-primary",
                 "hover:bg-primary/5 transition-all duration-300 rounded-md cursor-pointer",
@@ -55,7 +59,7 @@ export default function LandingPage() {
                   {t('landing.findWorkshopDescription', 'Encontre a oficina credenciada mais próxima de você')}
                 </p>
               </div>
-            </Link>
+            </a>
             
             {/* More Info Option */}
             <Link href="/home">
