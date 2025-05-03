@@ -82,10 +82,47 @@ export default function ContactForm() {
   // Mutation para salvar mensagem de contato
   const contactMutation = useMutation({
     mutationFn: async (data: ContactFormData) => {
-      return apiRequest('/api/contact', {
+      // Primeiro salvamos na nossa base de dados interna
+      const response = await apiRequest('/api/contact', {
         method: 'POST',
         body: JSON.stringify(data),
       });
+      
+      // Em seguida, também enviamos para o Coda
+      try {
+        // Mapeando os campos para o formato esperado pelo Coda
+        const codaData = {
+          nome: data.fullName,
+          empresa: data.company,
+          email: data.email,
+          whatsapp: data.whatsapp,
+          nomeEmpresa: data.company,
+          cidade: data.city,
+          estado: data.state,
+          tipoEmpresa: data.businessType,
+          mensagem: data.message
+        };
+        
+        // Chamada à API do Coda
+        const codaResponse = await fetch('/api/coda-send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(codaData)
+        });
+        
+        if (!codaResponse.ok) {
+          console.warn('Falha ao enviar dados para o Coda, mas os dados foram salvos no sistema interno');
+        } else {
+          console.log('Dados enviados com sucesso para o Coda');
+        }
+      } catch (codaError) {
+        console.error('Erro ao tentar enviar para o Coda:', codaError);
+        // Não falharemos a mutation principal se o Coda falhar
+      }
+      
+      return response;
     },
     onSuccess: () => {
       toast({

@@ -1,4 +1,4 @@
-import type { Express, Request, Response } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { 
@@ -9,6 +9,51 @@ import {
 } from "@shared/schema";
 import { ROICalculationResult } from "@/components/RoiCalculator";
 import { z } from "zod";
+import fetch from "node-fetch";
+
+// Função para enviar dados ao Coda
+async function sendToCoda(formData: any) {
+  const url = 'https://coda.io/apis/v1/docs/dHzALJIw0O-/tables/Leads-RUIDCAR-SITE_suhRo7_w/rows';
+  const apiToken = '9f2e1d40-e489-47fc-bc77-fbfdf78a45f8';
+  const headers = {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${apiToken}`
+  };
+
+  // Mapear dados do formulário para os campos do Coda
+  // Os IDs das colunas estão definidos conforme documentação da Coda
+  const body = JSON.stringify({
+    rows: [
+      {
+        cells: [
+          { column: 'c-Uy5J-5bI99', value: formData.fullName },
+          { column: 'c--BsvZCMtLn', value: formData.company },
+          { column: 'c-qS2uWpfZXI', value: formData.email },
+          { column: 'c-_IezREDWlx', value: formData.whatsapp },
+          { column: 'c-uaO8u1PuI1', value: formData.company }, // Usando company como nomeEmpresa
+          { column: 'c-tYdJF7rpL4', value: formData.city },
+          { column: 'c-aBcGF5_b1z', value: formData.state }, // Coluna para estado
+          { column: 'c-6hcch5C_Hm', value: formData.businessType },
+          { column: 'c-ccPJWB2KJI', value: formData.message }
+        ]
+      }
+    ]
+  });
+
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: headers,
+    body: body
+  });
+
+  const data = await response.json();
+  
+  if (!response.ok) {
+    throw new Error(JSON.stringify(data));
+  }
+  
+  return data;
+}
 
 // Esquema estendido para validação de contato
 const contactFormSchema = insertContactSchema.extend({
@@ -131,6 +176,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userId: req.body.userId // opcional
       });
       
+      // Tentar enviar para Coda
+      try {
+        await sendToCoda(result.data);
+        console.log("Dados enviados com sucesso para o Coda");
+      } catch (codaError) {
+        console.error("Erro ao enviar dados para o Coda:", codaError);
+        // Não falha a requisição principal se o Coda falhar
+      }
+      
       return res.status(201).json({ 
         message: "Mensagem recebida com sucesso",
         contactId: contactMessage.id
@@ -233,6 +287,34 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Erro ao buscar posts em destaque:", error);
       return res.status(500).json({ message: "Erro ao buscar posts em destaque" });
+    }
+  });
+  
+  // Endpoint dedicado para enviar dados diretamente ao Coda
+  app.post("/api/coda-send", async (req: Request, res: Response) => {
+    try {
+      // Validar os dados recebidos
+      const formData = req.body;
+      
+      if (!formData || !formData.nome || !formData.email) {
+        return res.status(400).json({
+          message: "Dados inválidos. Nome e email são obrigatórios."
+        });
+      }
+      
+      // Enviar para o Coda
+      const result = await sendToCoda(formData);
+      
+      return res.status(200).json({
+        message: "Dados enviados com sucesso para o Coda",
+        result
+      });
+    } catch (error) {
+      console.error("Erro ao enviar dados para o Coda:", error);
+      return res.status(500).json({
+        message: "Erro ao enviar dados para o Coda",
+        error: error instanceof Error ? error.message : String(error)
+      });
     }
   });
   
