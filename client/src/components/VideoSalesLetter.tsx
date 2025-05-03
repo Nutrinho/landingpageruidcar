@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Play, X } from 'lucide-react';
 import { motion } from "framer-motion";
 import { useTranslation } from 'react-i18next';
@@ -11,40 +11,56 @@ interface VideoSalesLetterProps {
 }
 
 export default function VideoSalesLetter({ 
-  videoUrl = "https://youtu.be/gMwNsjspTVU?si=a2IdglFJdT4gzYyY", // Vídeo do YouTube
+  videoUrl = "https://youtu.be/gMwNsjspTVU", // Vídeo do YouTube
   thumbnailUrl = "https://i.ytimg.com/vi/gMwNsjspTVU/maxresdefault.jpg", // Thumbnail do YouTube
   title = "Descubra como o RuidCar pode transformar sua oficina"
 }: VideoSalesLetterProps) {
   const { t } = useTranslation();
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isReady, setIsReady] = useState(false);
+  
+  // Desativar scroll quando o vídeo estiver reproduzindo
+  useEffect(() => {
+    if (isPlaying) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isPlaying]);
   
   const toggleVideo = () => {
     setIsPlaying(!isPlaying);
+  };
+  
+  const handleReady = () => {
+    setIsReady(true);
   };
   
   return (
     <div className="w-full rounded-xl overflow-hidden shadow-lg relative bg-secondary/5">
       <div className="relative aspect-video">
         {isPlaying ? (
-          <div className="relative w-full h-full">
-            <div className="absolute top-3 right-3 z-10">
-              <button 
-                onClick={toggleVideo}
-                className="bg-gray-900/70 hover:bg-gray-900 text-white rounded-full p-1.5 transition-colors"
-                aria-label="Fechar vídeo"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="absolute inset-0">
-              <ReactPlayer
-                url={videoUrl}
-                playing={true}
-                controls={true}
-                width="100%"
-                height="100%"
-              />
-            </div>
+          <div className="relative w-full h-full player-wrapper">
+            <button 
+              onClick={toggleVideo}
+              className="video-close-button"
+              aria-label="Fechar vídeo"
+            >
+              <X className="h-4 w-4" />
+            </button>
+            <ReactPlayer
+              url={videoUrl}
+              playing={true}
+              controls={true}
+              width="100%"
+              height="100%"
+              onReady={handleReady}
+              className={`react-player ${isReady ? 'opacity-100' : 'opacity-0'}`}
+            />
           </div>
         ) : (
           <div 

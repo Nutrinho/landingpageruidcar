@@ -96,6 +96,7 @@ export default function MediaSection() {
                           top: 0,
                           left: 0
                         }}
+                        className="react-player"
                       />
                     </div>
                   ) : (
