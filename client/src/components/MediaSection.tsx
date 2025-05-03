@@ -10,6 +10,7 @@ import {
   X
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ReactPlayer from 'react-player/youtube';
 
 export default function MediaSection() {
   const sectionRef = useRef(null);
@@ -84,22 +85,18 @@ export default function MediaSection() {
                           <X className="h-4 w-4" />
                         </button>
                       </div>
-                      <iframe 
-                        src="https://www.youtube-nocookie.com/embed/XZgA3w3DVBQ?autoplay=1&rel=0&modestbranding=1&controls=1&disablekb=1&fs=0&hd=1&vq=hd1080&iv_load_policy=3&showinfo=0&loop=0&playlist=XZgA3w3DVBQ&color=white&playsinline=1&cc_load_policy=0&annotation=0" 
-                        title="RuidCar no Auto Esporte" 
-                        className="w-full h-full youtube-player"
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope" 
-                        allowFullScreen
+                      <ReactPlayer
+                        url="https://youtu.be/XZgA3w3DVBQ"
+                        playing={true}
+                        controls={true}
+                        width="100%"
+                        height="100%"
                         style={{
-                          border: 'none',
                           position: 'absolute',
                           top: 0,
-                          left: 0,
-                          width: '100%',
-                          height: '100%'
+                          left: 0
                         }}
-                      ></iframe>
+                      />
                     </div>
                   ) : (
                     <div 
