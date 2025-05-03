@@ -214,7 +214,7 @@ export default function SuccessCases() {
                     <div className="w-full max-w-sm mx-auto bg-white/10 backdrop-blur rounded-lg p-6">
                       <div className="flex justify-between items-center mb-4 border-b border-white/20 pb-3">
                         <span className="text-white/90 font-medium">Valor médio por diagnóstico</span>
-                        <span className="font-bold">R$ 800,00</span>
+                        <span className="font-bold">R$ 350,00</span>
                       </div>
                       
                       <div className="flex justify-between items-center mb-4 border-b border-white/20 pb-3">
@@ -224,7 +224,7 @@ export default function SuccessCases() {
                       
                       <div className="flex justify-between items-center">
                         <span className="text-white/90 font-medium">Faturamento adicional</span>
-                        <span className="font-bold text-lg">R$ 16.000,00+</span>
+                        <span className="font-bold text-lg">R$ 7.000,00+</span>
                       </div>
                     </div>
                     
