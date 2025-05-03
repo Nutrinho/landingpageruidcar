@@ -30,6 +30,8 @@ const contactFormSchema = z.object({
   company: z.string().min(1, "Nome da empresa é obrigatório"),
   email: z.string().email("Email inválido"),
   whatsapp: z.string().min(8, "WhatsApp deve ter pelo menos 8 dígitos"),
+  city: z.string().min(2, "Cidade é obrigatória"),
+  state: z.string().min(2, "Estado é obrigatório"),
   country: z.string().optional(),
   businessType: z.string(),
   message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres")
@@ -110,6 +112,8 @@ export default function ContactForm() {
       company: "",
       email: "",
       whatsapp: "",
+      city: "",
+      state: "",
       country: "br",
       businessType: "officina",
       message: ""
@@ -204,6 +208,27 @@ export default function ContactForm() {
                         dropdownClass="country-dropdown"
                       />
                     </div>
+                  </div>
+                </div>
+                
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <Label htmlFor="city">{t('contact.form.city', 'Cidade')}</Label>
+                    <Input 
+                      id="city"
+                      {...register("city", { required: true })}
+                      className={errors.city ? "border-red-500" : ""}
+                      placeholder={t('contact.form.cityPlaceholder', 'Ex: São Paulo')}
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="state">{t('contact.form.state', 'Estado')}</Label>
+                    <Input 
+                      id="state"
+                      {...register("state", { required: true })}
+                      className={errors.state ? "border-red-500" : ""}
+                      placeholder={t('contact.form.statePlaceholder', 'Ex: SP')}
+                    />
                   </div>
                 </div>
                 
