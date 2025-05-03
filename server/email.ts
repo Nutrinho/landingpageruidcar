@@ -33,17 +33,38 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
       return false;
     }
 
-    await mailService.send({
+    // Garantindo que temos conteúdo válido
+    const message: any = {
       to: params.to,
       from: params.from,
-      subject: params.subject,
-      text: params.text,
-      html: params.html,
-    });
+      subject: params.subject
+    };
+    
+    // Adicionando pelo menos um tipo de conteúdo
+    if (params.html && params.html.trim() !== '') {
+      message.html = params.html;
+    }
+    if (params.text && params.text.trim() !== '') {
+      message.text = params.text;
+    }
+    
+    // Se não tiver nenhum conteúdo, adiciona um texto padrão
+    if (!message.html && !message.text) {
+      message.text = 'Conteúdo do lead RuidCar.';
+    }
+    
+    await mailService.send(message);
     console.log(`Email enviado com sucesso para: ${params.to}`);
     return true;
-  } catch (error) {
+  } catch (error: any) {
     console.error('Erro ao enviar email:', error);
+    // Log mais detalhado para entender o problema
+    if (error && error.response) {
+      console.error('Detalhes do erro SendGrid:');
+      console.error('Status:', error.response.status);
+      console.error('Body:', error.response.body);
+      console.error('Headers:', error.response.headers);
+    }
     return false;
   }
 }
@@ -121,7 +142,7 @@ export async function sendContactToTrello(formData: any): Promise<boolean> {
     // Parâmetros do email
     const emailParams: EmailParams = {
       to: TRELLO_EMAIL,
-      from: 'site@ruidcar.com.br', // O email "from" deve ser verificado no SendGrid
+      from: 'noreply@example.com', // Para fins de teste. Em produção, deve ser um domínio verificado no SendGrid
       subject: emailSubject,
       html: emailContent
     };
