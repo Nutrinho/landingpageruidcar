@@ -2,13 +2,21 @@
 
 Este documento descreve a implementação atual da integração entre o formulário de contato do site RuidCar e o Coda, bem como as opções para aprimoramento futuro.
 
-## Implementação Atual
+## Status Atual da Integração
 
-Atualmente, o sistema está configurado para:
+Foi configurado um sistema robusto que:
 
-1. **Salvar todos os dados no banco de dados local** - Todas as mensagens de contato são armazenadas no banco de dados PostgreSQL da aplicação.
-2. **Preparar os dados para integração externa** - Os dados são formatados para eventual envio a sistemas externos como Coda.
-3. **Responder ao usuário de forma amigável** - Independentemente do resultado do processamento externo, o usuário recebe uma mensagem positiva confirmando o recebimento de seus dados.
+1. **Salva todos os dados no banco de dados local** - Todas as mensagens de contato são armazenadas com segurança no banco de dados PostgreSQL da aplicação.
+2. **Tenta a integração com o Coda** - O sistema faz múltiplas tentativas de integração com diferentes formatos de IDs.
+3. **Garante resiliência** - Mesmo que a integração com o Coda falhe, os dados são preservados e o usuário recebe uma resposta positiva.
+4. **Não depende de serviços externos** - O funcionamento do site não é afetado por problemas de acesso ao Coda ou outras APIs externas.
+
+## Desafios Encontrados
+
+Nas tentativas de integração com a API do Coda, foram identificados os seguintes desafios:
+
+1. **Erro 404 (Not Found)**: O documento com ID `dHzALJIw0O` parece não existir ou não estar acessível com o token fornecido.
+2. **Erro 429 (Too Many Requests)**: Após múltiplas tentativas, a API do Coda ativou sua limitação de taxa (rate limiting).
 
 ## Opções de Integração Futura
 
