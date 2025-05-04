@@ -45,11 +45,11 @@ export default function FeaturesSection() {
   };
 
   return (
-    <section className="py-16 bg-white" ref={ref}>
+    <section className="py-16 bg-background dark:bg-slate-900" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <motion.h2 
-            className="section-title"
+            className="section-title dark:text-white"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6 }}
@@ -57,7 +57,7 @@ export default function FeaturesSection() {
             Por que o RuidCar revoluciona sua oficina
           </motion.h2>
           <motion.p 
-            className="section-subtitle"
+            className="section-subtitle dark:text-gray-300"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2 }}
@@ -75,14 +75,14 @@ export default function FeaturesSection() {
           {features.map((feature, index) => (
             <motion.div 
               key={index} 
-              className="feature-card"
+              className="feature-card dark:bg-slate-800 dark:border-slate-700 dark:p-6 dark:rounded-xl"
               variants={itemVariants}
             >
               <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
                 {feature.icon}
               </div>
-              <h3 className="text-xl font-semibold text-secondary mb-2">{feature.title}</h3>
-              <p className="text-secondary/80">
+              <h3 className="text-xl font-semibold text-secondary dark:text-white mb-2">{feature.title}</h3>
+              <p className="text-secondary/80 dark:text-gray-300">
                 {feature.description}
               </p>
             </motion.div>

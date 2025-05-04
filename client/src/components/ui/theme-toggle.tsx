@@ -24,14 +24,18 @@ export function ThemeToggle() {
   // Verificar tema atual ao montar o componente
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
     
-    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+    // Tema claro é o padrão, só usar dark se explicitamente salvo como "dark"
+    if (savedTheme === "dark") {
       setTheme("dark");
       document.documentElement.classList.add("dark");
     } else {
       setTheme("light");
       document.documentElement.classList.remove("dark");
+      // Se o tema não foi salvo ainda, definir como light por padrão
+      if (!savedTheme) {
+        localStorage.setItem("theme", "light");
+      }
     }
   }, []);
 

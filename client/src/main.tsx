@@ -9,11 +9,15 @@ import "./i18n";
 const savedTheme = localStorage.getItem('theme');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-// Aplicar tema dark se necessário
-if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+// Usar tema claro como padrão, apenas usar dark se explicitamente salvo como 'dark'
+if (savedTheme === 'dark') {
   document.documentElement.classList.add('dark');
 } else {
   document.documentElement.classList.remove('dark');
+  // Se o tema não foi salvo ainda, definir como light por padrão
+  if (!savedTheme) {
+    localStorage.setItem('theme', 'light');
+  }
 }
 
 // Verificar idioma
