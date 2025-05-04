@@ -117,7 +117,7 @@ export default function SuccessCases() {
   };
 
   return (
-    <section id="success" className="py-16 bg-gradient-to-br from-gray-50 to-white" ref={sectionRef}>
+    <section id="success" className="py-16 bg-gradient-to-br from-muted to-background dark:from-slate-800 dark:to-slate-900" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -125,13 +125,13 @@ export default function SuccessCases() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title"></h2>
-          <p className="section-subtitle">
+          <h2 className="section-title dark:text-white"></h2>
+          <p className="section-subtitle dark:text-gray-300">
           </p>
         </motion.div>
 
         <div className="relative pb-12">
-          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20"></div>
+          <div className="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20 dark:bg-primary/30"></div>
 
           <motion.div 
             className="relative mb-20"
@@ -141,18 +141,18 @@ export default function SuccessCases() {
           >
             {/* Layout completamente novo para ROI */}
             <div className="max-w-6xl mx-auto">
-              <div className="bg-white">
+              <div className="bg-card dark:bg-slate-900">
                 <div className="grid md:grid-cols-2 gap-0 items-stretch">
                   {/* Lado esquerdo - Imagem e destaques */}
-                  <div className="bg-primary/5 p-8 md:p-12 flex flex-col justify-center relative">
+                  <div className="bg-primary/5 dark:bg-primary/10 p-8 md:p-12 flex flex-col justify-center relative">
                     <div className="absolute top-0 left-0 w-full h-1 bg-primary"></div>
                     
-                    <h3 className="text-3xl font-bold text-secondary mb-6 relative">
+                    <h3 className="text-3xl font-bold text-foreground mb-6 relative">
                       Retorno sobre Investimento
                       <span className="absolute -bottom-2 left-0 w-16 h-1 bg-primary"></span>
                     </h3>
                     
-                    <p className="text-lg text-gray-700 mb-10 pr-4">
+                    <p className="text-lg text-card-foreground mb-10 pr-4">
                       Nossas oficinas parceiras recuperam o investimento rapidamente e expandem seus negócios com um serviço exclusivo de diagnóstico de ruídos.
                     </p>
                     
@@ -164,7 +164,7 @@ export default function SuccessCases() {
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                           </div>
-                          <span className="ml-3 text-gray-700">Diagnósticos em <strong>5 minutos</strong> vs. 2+ horas no método tradicional</span>
+                          <span className="ml-3 text-card-foreground">Diagnósticos em <strong>5 minutos</strong> vs. 2+ horas no método tradicional</span>
                         </li>
                         <li className="flex items-start">
                           <div className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
@@ -172,7 +172,7 @@ export default function SuccessCases() {
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                           </div>
-                          <span className="ml-3 text-gray-700">Aumento médio de <strong>200%</strong> no faturamento de diagnósticos</span>
+                          <span className="ml-3 text-card-foreground">Aumento médio de <strong>200%</strong> no faturamento de diagnósticos</span>
                         </li>
                         <li className="flex items-start">
                           <div className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
@@ -180,7 +180,7 @@ export default function SuccessCases() {
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                           </div>
-                          <span className="ml-3 text-gray-700">Taxa de conversão de <strong>90%</strong> para serviços adicionais</span>
+                          <span className="ml-3 text-card-foreground">Taxa de conversão de <strong>90%</strong> para serviços adicionais</span>
                         </li>
                       </ul>
                     </div>
@@ -259,7 +259,7 @@ export default function SuccessCases() {
               {testimonials && testimonials.map((testimonial) => (
                 <motion.div 
                   key={testimonial.id}
-                  className="bg-white rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-gray-100"
+                  className="bg-card dark:bg-slate-900 rounded-xl shadow-sm hover:shadow-md transition-shadow p-6 border border-border"
                   variants={itemVariants}
                 >
                   <div className="flex items-center mb-4">
@@ -273,13 +273,13 @@ export default function SuccessCases() {
                       )}
                     </div>
                     <div>
-                      <h4 className="font-semibold text-secondary">{testimonial.name}</h4>
-                      <p className="text-sm text-secondary/70">{testimonial.location}</p>
+                      <h4 className="font-semibold text-foreground">{testimonial.name}</h4>
+                      <p className="text-sm text-muted-foreground">{testimonial.location}</p>
                     </div>
                   </div>
 
                   {testimonial.mediaType === 'video' && testimonial.mediaUrl && (
-                    <div className="mb-4 relative rounded-lg overflow-hidden bg-gray-100 aspect-video cursor-pointer" 
+                    <div className="mb-4 relative rounded-lg overflow-hidden bg-muted dark:bg-slate-800 aspect-video cursor-pointer" 
                          onClick={() => toggleMedia(testimonial.mediaUrl || '')}>
                       {activeMedia === testimonial.mediaUrl ? (
                         <video 
@@ -304,7 +304,7 @@ export default function SuccessCases() {
                   )}
 
                   {testimonial.mediaType === 'audio' && testimonial.mediaUrl && (
-                    <div className="mb-4 p-3 bg-gray-50 rounded-lg">
+                    <div className="mb-4 p-3 bg-muted dark:bg-slate-800 rounded-lg">
                       {activeMedia === testimonial.mediaUrl ? (
                         <audio 
                           src={testimonial.mediaUrl} 
@@ -325,13 +325,13 @@ export default function SuccessCases() {
                           >
                             <Play className="h-4 w-4" />
                           </Button>
-                          <span className="text-sm text-secondary/70">Ouvir depoimento em áudio</span>
+                          <span className="text-sm text-muted-foreground">Ouvir depoimento em áudio</span>
                         </div>
                       )}
                     </div>
                   )}
 
-                  <p className="text-secondary/80 italic">
+                  <p className="text-muted-foreground italic">
                     "{testimonial.testimonial}"
                   </p>
 
@@ -349,10 +349,10 @@ export default function SuccessCases() {
           >
             {/* Layout completamente novo para Reconhecimentos */}
             <div className="max-w-6xl mx-auto">
-              <div className="bg-white">
+              <div className="bg-card dark:bg-slate-900">
                 <div className="grid md:grid-cols-2 gap-0 items-stretch">
                   {/* Lado esquerdo - Banner com texto */}
-                  <div className="bg-blue-600 p-8 md:p-12 flex flex-col justify-center text-white relative">                    
+                  <div className="bg-blue-600 dark:bg-blue-800 p-8 md:p-12 flex flex-col justify-center text-white relative">                    
                     <h3 className="text-3xl font-bold text-white mb-6 relative">
                       Reconhecimento & Homologações
                       <span className="absolute -bottom-2 left-0 w-16 h-1 bg-white"></span>
@@ -388,7 +388,7 @@ export default function SuccessCases() {
                       <Button 
                         variant="outline" 
                         size="lg" 
-                        className="border-white border-2 bg-white/20 text-white font-medium hover:bg-white hover:text-blue-600 group"
+                        className="border-white border-2 bg-white/20 text-white font-medium hover:bg-white hover:text-blue-600 dark:hover:text-blue-800 group"
                         asChild
                       >
                         <a href="#contact">
@@ -400,15 +400,15 @@ export default function SuccessCases() {
                   </div>
                   
                   {/* Lado direito - Grid de parceiros */}
-                  <div className="bg-gray-50 p-8 md:p-12">
+                  <div className="bg-muted dark:bg-slate-800 p-8 md:p-12">
                     <div className="text-center mb-8">
-                      <h4 className="text-xl font-semibold text-secondary">Nossos Parceiros e Apoiadores</h4>
-                      <p className="text-gray-500 mt-2">Confiado por profissionais e empresas referência do setor</p>
+                      <h4 className="text-xl font-semibold text-foreground">Nossos Parceiros e Apoiadores</h4>
+                      <p className="text-muted-foreground mt-2">Confiado por profissionais e empresas referência do setor</p>
                     </div>
                     
                     <div className="grid grid-cols-2 gap-8">
-                      <div className="bg-white p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
-                        <div className="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-3">
+                      <div className="bg-card dark:bg-slate-900 p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div className="w-16 h-16 bg-blue-50 dark:bg-blue-950 rounded-full flex items-center justify-center mb-3">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" className="w-10 h-10">
                             <path fill="#37474F" d="M12 22v-9H9v9c0 1.7 1.3 3 3 3v5h3v-5C13.3 25 12 23.7 12 22zM39 22v-9h-3v9c0 1.7-1.3 3-3 3v5h3v-5C37.7 25 39 23.7 39 22z"/>
                             <path fill="#0D47A1" d="M39.7 4.7C38.6 6.8 35.1 8 31 8h-1v9h1c2.2 0 4.1-.2 5.7-.5C36.4 13.6 36 10.9 36 8c0-1.1.1-2.2.2-3.3C38.2 4.3 39.3 4.3 39.7 4.7zM8.3 4.7C9.4 6.8 12.9 8 17 8h1v9h-1c-2.2 0-4.1-.2-5.7-.5C11.6 13.6 12 10.9 12 8c0-1.1-.1-2.2-.2-3.3C9.8 4.3 8.7 4.3 8.3 4.7z"/>
@@ -416,50 +416,50 @@ export default function SuccessCases() {
                             <path fill="#0D47A1" d="M24 7C14.6 7 7 8.4 7 10v7c0 1.6 7.6 3 17 3s17-1.4 17-3v-7C41 8.4 33.4 7 24 7z"/>
                           </svg>
                         </div>
-                        <h5 className="font-bold">Volkswagen</h5>
-                        <span className="text-xs text-blue-600 font-medium px-2 py-0.5 bg-blue-50 rounded-full mt-1">
+                        <h5 className="font-bold text-foreground">Volkswagen</h5>
+                        <span className="text-xs text-blue-600 dark:text-blue-400 font-medium px-2 py-0.5 bg-blue-50 dark:bg-blue-950 rounded-full mt-1">
                           Homologado
                         </span>
-                        <p className="text-gray-500 text-sm mt-3">Equipamento aprovado pelos padrões de qualidade da montadora</p>
+                        <p className="text-muted-foreground text-sm mt-3">Equipamento aprovado pelos padrões de qualidade da montadora</p>
                       </div>
                       
-                      <div className="bg-white p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
-                        <div className="w-16 h-16 bg-red-50 rounded-full flex items-center justify-center mb-3">
+                      <div className="bg-card dark:bg-slate-900 p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div className="w-16 h-16 bg-red-50 dark:bg-red-950 rounded-full flex items-center justify-center mb-3">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-10 h-10" fill="#DD2C00">
                             <path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/>
                           </svg>
                         </div>
-                        <h5 className="font-bold">High Torque</h5>
-                        <span className="text-xs text-red-600 font-medium px-2 py-0.5 bg-red-50 rounded-full mt-1">
+                        <h5 className="font-bold text-foreground">High Torque</h5>
+                        <span className="text-xs text-red-600 dark:text-red-400 font-medium px-2 py-0.5 bg-red-50 dark:bg-red-950 rounded-full mt-1">
                           1.3M+ inscritos
                         </span>
-                        <p className="text-gray-500 text-sm mt-3">Canal de referência em mecânica automotiva com vídeos sobre o RuidCar</p>
+                        <p className="text-muted-foreground text-sm mt-3">Canal de referência em mecânica automotiva com vídeos sobre o RuidCar</p>
                       </div>
                       
-                      <div className="bg-white p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
-                        <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mb-3">
+                      <div className="bg-card dark:bg-slate-900 p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div className="w-16 h-16 bg-green-50 dark:bg-green-950 rounded-full flex items-center justify-center mb-3">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-10 h-10" fill="#2E7D32">
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
                           </svg>
                         </div>
-                        <h5 className="font-bold">Tonimek</h5>
-                        <span className="text-xs text-green-600 font-medium px-2 py-0.5 bg-green-50 rounded-full mt-1">
+                        <h5 className="font-bold text-foreground">Tonimek</h5>
+                        <span className="text-xs text-green-600 dark:text-green-400 font-medium px-2 py-0.5 bg-green-50 dark:bg-green-950 rounded-full mt-1">
                           650K+ inscritos
                         </span>
-                        <p className="text-gray-500 text-sm mt-3">Youtuber especialista e influenciador no setor automotivo</p>
+                        <p className="text-muted-foreground text-sm mt-3">Youtuber especialista e influenciador no setor automotivo</p>
                       </div>
                       
-                      <div className="bg-white p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
-                        <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mb-3">
+                      <div className="bg-card dark:bg-slate-900 p-5 rounded-lg shadow-sm flex flex-col items-center text-center">
+                        <div className="w-16 h-16 bg-purple-50 dark:bg-purple-950 rounded-full flex items-center justify-center mb-3">
                           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="w-10 h-10" fill="#6A1B9A">
                             <path d="M15.402 21v-6.966h2.333l.349-2.708h-2.682V9.598c0-.784.218-1.319 1.342-1.319h1.434V5.857a19.19 19.19 0 00-2.09-.107c-2.067 0-3.482 1.262-3.482 3.58v1.996h-2.338v2.708h2.338V21H4a1 1 0 01-1-1V4a1 1 0 011-1h16a1 1 0 011 1v16a1 1 0 01-1 1h-4.598z"/>
                           </svg>
                         </div>
-                        <h5 className="font-bold">Auto Esporte</h5>
-                        <span className="text-xs text-purple-600 font-medium px-2 py-0.5 bg-purple-50 rounded-full mt-1">
+                        <h5 className="font-bold text-foreground">Auto Esporte</h5>
+                        <span className="text-xs text-purple-600 dark:text-purple-400 font-medium px-2 py-0.5 bg-purple-50 dark:bg-purple-950 rounded-full mt-1">
                           Mídia Especializada
                         </span>
-                        <p className="text-gray-500 text-sm mt-3">Renomada revista do setor automotivo com matéria sobre o RuidCar</p>
+                        <p className="text-muted-foreground text-sm mt-3">Renomada revista do setor automotivo com matéria sobre o RuidCar</p>
                       </div>
                     </div>
                   </div>
