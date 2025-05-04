@@ -13,12 +13,12 @@ export function StarBorder<T extends ElementType = "button">({
   as,
   className,
   color,
-  speed = "6s",
+  speed = "12s",
   children,
   ...props
 }: StarBorderProps<T> & Omit<ComponentPropsWithoutRef<T>, keyof StarBorderProps<T>>) {
   const Component = as || "button"
-  const defaultColor = color || "hsl(var(--foreground))"
+  const defaultColor = color || "hsl(25, 95%, 53%)" // Laranja por padrão
 
   return (
     <Component 
@@ -50,8 +50,8 @@ export function StarBorder<T extends ElementType = "button">({
       />
       <div className={cn(
         "relative z-1 border text-foreground text-center text-base py-4 px-6 rounded-[20px]",
-        "bg-gradient-to-b from-background to-muted border-primary/30",
-        "dark:from-background dark:to-muted/80 dark:border-primary/50"
+        "bg-gradient-to-b from-slate-200 to-slate-300 border-orange-500/40",
+        "dark:from-slate-800 dark:to-slate-900 dark:border-orange-400/50"
       )}>
         {children}
       </div>

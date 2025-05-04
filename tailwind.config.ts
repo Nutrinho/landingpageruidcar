@@ -91,8 +91,8 @@ export default {
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "star-movement-top": "star-movement-top 6s linear infinite",
-        "star-movement-bottom": "star-movement-bottom 6s linear infinite",
+        "star-movement-top": "star-movement-top 12s linear infinite",
+        "star-movement-bottom": "star-movement-bottom 12s linear infinite",
       },
     },
   },
