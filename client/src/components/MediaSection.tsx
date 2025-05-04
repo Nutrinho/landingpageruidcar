@@ -38,7 +38,7 @@ export default function MediaSection() {
   };
 
   return (
-    <section id="media" className="py-16 bg-gradient-to-br from-white to-gray-50" ref={sectionRef}>
+    <section id="media" className="py-16 bg-gradient-to-br from-background to-muted dark:from-slate-900 dark:to-slate-800" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -46,8 +46,8 @@ export default function MediaSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Reconhecimento & Presença Global</h2>
-          <p className="section-subtitle">
+          <h2 className="section-title dark:text-white">Reconhecimento & Presença Global</h2>
+          <p className="section-subtitle dark:text-gray-300">
             Reconhecido por especialistas e presente em oficinas do mundo todo
           </p>
         </motion.div>
@@ -59,14 +59,14 @@ export default function MediaSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.2 }}
         >
-          <div className="bg-white rounded-xl shadow-sm overflow-hidden border border-gray-100">
+          <div className="bg-card dark:bg-slate-900 rounded-xl shadow-sm overflow-hidden border border-border">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="p-6 flex flex-col justify-center">
                 <div className="flex items-center mb-4">
                   <Youtube className="h-6 w-6 text-red-600 mr-2" />
-                  <h3 className="text-xl font-bold text-secondary">Auto Esporte - Rede Globo</h3>
+                  <h3 className="text-xl font-bold text-foreground">Auto Esporte - Rede Globo</h3>
                 </div>
-                <p className="text-secondary/80 mb-6">
+                <p className="text-muted-foreground mb-6">
                   O RuidCar foi destaque no programa Auto Esporte da Rede Globo, reconhecido como 
                   uma tecnologia inovadora para diagnóstico de problemas automotivos.
                 </p>
@@ -112,32 +112,32 @@ export default function MediaSection() {
                 </div>
               </div>
               
-              <div className="bg-gray-50 p-6">
-                <h3 className="text-lg font-semibold text-secondary mb-4">Aparições na Mídia</h3>
+              <div className="bg-muted dark:bg-slate-800 p-6">
+                <h3 className="text-lg font-semibold text-foreground mb-4">Aparições na Mídia</h3>
                 <div className="space-y-4">
                   <div className="flex items-start">
-                    <Award className="h-5 w-5 text-primary mr-3 mt-0.5" />
+                    <Award className="h-5 w-5 text-primary dark:text-primary-foreground mr-3 mt-0.5" />
                     <div>
-                      <p className="font-medium text-secondary">4 edições do Auto Esporte</p>
-                      <p className="text-sm text-secondary/70">
+                      <p className="font-medium text-foreground">4 edições do Auto Esporte</p>
+                      <p className="text-sm text-muted-foreground">
                         O RuidCar apareceu em 4 edições do programa Auto Esporte da Rede Globo
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <Users className="h-5 w-5 text-primary mr-3 mt-0.5" />
+                    <Users className="h-5 w-5 text-primary dark:text-primary-foreground mr-3 mt-0.5" />
                     <div>
-                      <p className="font-medium text-secondary">Recomendado por especialistas</p>
-                      <p className="text-sm text-secondary/70">
+                      <p className="font-medium text-foreground">Recomendado por especialistas</p>
+                      <p className="text-sm text-muted-foreground">
                         Influenciadores como Tonimek (650 mil inscritos) e High Torque (1,3 milhão de inscritos)
                       </p>
                     </div>
                   </div>
                   <div className="flex items-start">
-                    <Globe className="h-5 w-5 text-primary mr-3 mt-0.5" />
+                    <Globe className="h-5 w-5 text-primary dark:text-primary-foreground mr-3 mt-0.5" />
                     <div>
-                      <p className="font-medium text-secondary">Presença internacional</p>
-                      <p className="text-sm text-secondary/70">
+                      <p className="font-medium text-foreground">Presença internacional</p>
+                      <p className="text-sm text-muted-foreground">
                         Em mais de 10 países ao redor do mundo, incluindo EUA e Oriente Médio
                       </p>
                     </div>
@@ -145,15 +145,15 @@ export default function MediaSection() {
                 </div>
                 
                 <div className="mt-6">
-                  <h4 className="text-sm font-semibold text-secondary mb-2">Presente em:</h4>
+                  <h4 className="text-sm font-semibold text-foreground mb-2">Presente em:</h4>
                   <div className="flex flex-wrap gap-2">
                     {countries.map((country, index) => (
                       <div 
                         key={index} 
-                        className="inline-flex items-center bg-white rounded-full px-3 py-1 text-xs border border-gray-200"
+                        className="inline-flex items-center bg-card dark:bg-slate-900 rounded-full px-3 py-1 text-xs border border-border"
                       >
-                        <MapPin className="h-3 w-3 text-primary mr-1" />
-                        <span>{country}</span>
+                        <MapPin className="h-3 w-3 text-primary dark:text-primary-foreground mr-1" />
+                        <span className="text-foreground">{country}</span>
                       </div>
                     ))}
                   </div>
@@ -170,21 +170,21 @@ export default function MediaSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 border border-gray-100 text-center">
-            <p className="text-primary font-bold text-3xl md:text-4xl">150k+</p>
-            <p className="text-secondary text-sm md:text-base">Seguidores</p>
+          <div className="bg-card dark:bg-slate-900 rounded-xl shadow-sm p-4 md:p-6 border border-border text-center">
+            <p className="text-primary dark:text-primary-foreground font-bold text-3xl md:text-4xl">150k+</p>
+            <p className="text-muted-foreground text-sm md:text-base">Seguidores</p>
           </div>
-          <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 border border-gray-100 text-center">
-            <p className="text-primary font-bold text-3xl md:text-4xl">13M+</p>
-            <p className="text-secondary text-sm md:text-base">Visualizações mensais</p>
+          <div className="bg-card dark:bg-slate-900 rounded-xl shadow-sm p-4 md:p-6 border border-border text-center">
+            <p className="text-primary dark:text-primary-foreground font-bold text-3xl md:text-4xl">13M+</p>
+            <p className="text-muted-foreground text-sm md:text-base">Visualizações mensais</p>
           </div>
-          <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 border border-gray-100 text-center">
-            <p className="text-primary font-bold text-3xl md:text-4xl">200+</p>
-            <p className="text-secondary text-sm md:text-base">Oficinas no Brasil</p>
+          <div className="bg-card dark:bg-slate-900 rounded-xl shadow-sm p-4 md:p-6 border border-border text-center">
+            <p className="text-primary dark:text-primary-foreground font-bold text-3xl md:text-4xl">200+</p>
+            <p className="text-muted-foreground text-sm md:text-base">Oficinas no Brasil</p>
           </div>
-          <div className="bg-white rounded-xl shadow-sm p-4 md:p-6 border border-gray-100 text-center">
-            <p className="text-primary font-bold text-3xl md:text-4xl">10+</p>
-            <p className="text-secondary text-sm md:text-base">Países</p>
+          <div className="bg-card dark:bg-slate-900 rounded-xl shadow-sm p-4 md:p-6 border border-border text-center">
+            <p className="text-primary dark:text-primary-foreground font-bold text-3xl md:text-4xl">10+</p>
+            <p className="text-muted-foreground text-sm md:text-base">Países</p>
           </div>
         </motion.div>
         
