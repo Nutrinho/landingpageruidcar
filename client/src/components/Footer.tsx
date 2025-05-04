@@ -43,7 +43,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-gradient-to-b from-secondary/90 to-secondary text-white">
+    <footer className="bg-secondary/90 text-white">
       {/* Rastro de gradiente na parte superior */}
       <div className="h-1 bg-gradient-to-r from-primary/60 via-primary to-primary/60"></div>
       
@@ -109,26 +109,26 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a href="#patented" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#patented" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   RuidCar
                 </a>
               </li>
               <li>
-                <a href="#specifications" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#specifications" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Especificações' : 'Specifications'}
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Treinamento' : 'Training'}
                 </a>
               </li>
               <li>
                 <Link href="/map">
-                  <a className="text-gray-300 hover:text-white transition-colors flex items-center">
+                  <a className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                     <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                     {langSelection === 'pt' ? 'Mapa Interativo' : 'Interactive Map'}
                   </a>
@@ -140,17 +140,17 @@ export default function Footer() {
               {langSelection === 'pt' ? 'Redes Sociais' : 'Social Media'}
             </h3>
             <div className="flex space-x-3">
-              <a href="#" className="bg-gray-800 hover:bg-gray-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-accent hover:bg-accent/80 p-2 rounded-full transition-colors">
                 <span className="sr-only">Facebook</span>
-                <Facebook className="h-5 w-5 text-gray-300" />
+                <Facebook className="h-5 w-5 text-accent-foreground/80" />
               </a>
-              <a href="#" className="bg-gray-800 hover:bg-gray-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-accent hover:bg-accent/80 p-2 rounded-full transition-colors">
                 <span className="sr-only">Instagram</span>
-                <Instagram className="h-5 w-5 text-gray-300" />
+                <Instagram className="h-5 w-5 text-accent-foreground/80" />
               </a>
-              <a href="#" className="bg-gray-800 hover:bg-gray-700 p-2 rounded-full transition-colors">
+              <a href="#" className="bg-accent hover:bg-accent/80 p-2 rounded-full transition-colors">
                 <span className="sr-only">YouTube</span>
-                <Youtube className="h-5 w-5 text-gray-300" />
+                <Youtube className="h-5 w-5 text-accent-foreground/80" />
               </a>
             </div>
           </div>
@@ -161,39 +161,39 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <a href="#" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Sobre nós' : 'About us'}
                 </a>
               </li>
               <li>
-                <a href="#influencers" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#influencers" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Influenciadores' : 'Influencers'}
                 </a>
               </li>
               <li>
-                <a href="#testimonials-gallery" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#testimonials-gallery" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Depoimentos' : 'Testimonials'}
                 </a>
               </li>
               <li>
-                <a href="#success" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#success" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Casos de sucesso' : 'Success cases'}
                 </a>
               </li>
               <li>
-                <a href="#contact" className="text-gray-300 hover:text-white transition-colors flex items-center">
+                <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors flex items-center">
                   <ArrowRight className="h-3 w-3 mr-2 text-primary" />
                   {langSelection === 'pt' ? 'Contato' : 'Contact'}
                 </a>
               </li>
             </ul>
             
-            <div className="mt-10 bg-gray-800/50 p-4 rounded-lg border border-gray-700">
-              <p className="text-sm text-gray-400">
+            <div className="mt-10 bg-card/30 p-4 rounded-lg border border-border">
+              <p className="text-sm text-muted-foreground">
                 {langSelection === 'pt' 
                   ? 'Quer se tornar um revendedor RuidCar?' 
                   : 'Want to become a RuidCar reseller?'}
@@ -207,18 +207,18 @@ export default function Footer() {
           </div>
         </div>
         
-        <div className="mt-16 border-t border-gray-700/80 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-base text-gray-400">
+        <div className="mt-16 border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-base text-muted-foreground">
             &copy; {new Date().getFullYear()} RuidCar. {langSelection === 'pt' ? 'Todos os direitos reservados.' : 'All rights reserved.'}
           </p>
           <div className="mt-4 md:mt-0 flex flex-wrap gap-4 md:gap-6 justify-center">
-            <a href="#" className="text-gray-400 hover:text-gray-300 transition-colors text-sm">
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">
               {langSelection === 'pt' ? 'Política de privacidade' : 'Privacy policy'}
             </a>
-            <a href="#" className="text-gray-400 hover:text-gray-300 transition-colors text-sm">
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">
               {langSelection === 'pt' ? 'Termos de uso' : 'Terms of use'}
             </a>
-            <a href="#" className="text-gray-400 hover:text-gray-300 transition-colors text-sm">
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors text-sm">
               {langSelection === 'pt' ? 'Garantia' : 'Warranty'}
             </a>
           </div>

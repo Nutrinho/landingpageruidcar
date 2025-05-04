@@ -166,7 +166,7 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="py-16 bg-gradient-to-br from-primary/5 to-neutral-light" ref={sectionRef}>
+    <section id="contact" className="py-16 bg-muted" ref={sectionRef}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -181,14 +181,14 @@ export default function ContactForm() {
         </motion.div>
         
         <motion.div 
-          className="bg-white rounded-xl shadow-lg overflow-hidden"
+          className="bg-card rounded-xl shadow-lg overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
           <div className="grid grid-cols-1 lg:grid-cols-2">
             <div className="p-6 lg:p-8">
-              <h3 className="text-xl font-semibold text-secondary mb-6">{t('contact.requestInfo')}</h3>
+              <h3 className="text-xl font-semibold text-card-foreground mb-6">{t('contact.requestInfo')}</h3>
               
               <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -307,8 +307,8 @@ export default function ContactForm() {
               </form>
             </div>
             
-            <div className="bg-gradient-to-br from-primary/10 to-neutral-light p-6 lg:p-8">
-              <h3 className="text-xl font-semibold text-secondary mb-6">{t('contact.contactInfo')}</h3>
+            <div className="bg-accent/50 p-6 lg:p-8">
+              <h3 className="text-xl font-semibold text-card-foreground mb-6">{t('contact.contactInfo')}</h3>
               
               <div className="space-y-6">
                 <div className="flex items-start">
@@ -316,8 +316,8 @@ export default function ContactForm() {
                     <Mail className="h-6 w-6 text-primary" />
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-secondary">Email</p>
-                    <p className="text-sm text-secondary/80">{info.email}</p>
+                    <p className="text-sm font-medium text-foreground">Email</p>
+                    <p className="text-sm text-muted-foreground">{info.email}</p>
                   </div>
                 </div>
                 
@@ -326,8 +326,8 @@ export default function ContactForm() {
                     <MessageSquare className="h-6 w-6 text-primary" />
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-secondary">WhatsApp</p>
-                    <p className="text-sm text-secondary/80">{info.whatsapp}</p>
+                    <p className="text-sm font-medium text-foreground">WhatsApp</p>
+                    <p className="text-sm text-muted-foreground">{info.whatsapp}</p>
                   </div>
                 </div>
                 
@@ -336,15 +336,15 @@ export default function ContactForm() {
                     <MapPin className="h-6 w-6 text-primary" />
                   </div>
                   <div className="ml-3">
-                    <p className="text-sm font-medium text-secondary">{t('contact.form.address', 'Endereço')}</p>
-                    <p className="text-sm text-secondary/80">{info.address}</p>
+                    <p className="text-sm font-medium text-foreground">{t('contact.form.address', 'Endereço')}</p>
+                    <p className="text-sm text-muted-foreground">{info.address}</p>
                   </div>
                 </div>
               </div>
               
               <div className="mt-8">
-                <h4 className="text-lg font-medium text-secondary mb-4">{t('contact.callToAction')}</h4>
-                <p className="text-secondary/80 mb-4">
+                <h4 className="text-lg font-medium text-foreground mb-4">{t('contact.callToAction')}</h4>
+                <p className="text-muted-foreground mb-4">
                   {t('contact.demoText')}
                 </p>
                 <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
