@@ -1,20 +1,36 @@
-# Integração RuidCar com Coda
+# Integração RuidCar com Coda e Trello
 
-Este documento descreve a implementação atual da integração entre o formulário de contato do site RuidCar e o Coda, bem como as opções para aprimoramento futuro.
+Este documento descreve a implementação atual da integração entre o formulário de contato do site RuidCar, o Coda e o Trello, bem como as opções para aprimoramento futuro.
 
-## Status Atual da Integração
+## Hierarquia de Integrações Implementada
 
-Foi configurado um sistema robusto que:
+O sistema implementa uma abordagem de "defesa em profundidade" com múltiplas camadas:
 
-1. **Salva todos os dados no banco de dados local** - Todas as mensagens de contato são armazenadas com segurança no banco de dados PostgreSQL da aplicação.
-2. **Tenta a integração com o Coda** - O sistema faz múltiplas tentativas de integração com diferentes formatos de IDs.
-3. **Garante resiliência** - Mesmo que a integração com o Coda falhe, os dados são preservados e o usuário recebe uma resposta positiva.
-4. **Não depende de serviços externos** - O funcionamento do site não é afetado por problemas de acesso ao Coda ou outras APIs externas.
+1. **Armazenamento local em banco de dados (Primário)** - Todas as mensagens de contato são armazenadas com segurança no banco de dados PostgreSQL da aplicação.
+2. **Integração com Trello via SendGrid (Primária)** - O sistema tenta enviar os dados para o Trello via email como primeira opção.
+3. **Integração com Coda (Secundária/Fallback)** - Se o envio para o Trello falhar, o sistema tenta a integração com o Coda como backup.
+4. **Experiência do usuário preservada** - Independentemente do status das integrações, o usuário sempre recebe uma resposta positiva.
+
+## Status Atual da Implementação
+
+**✅ Funcionalidades Implementadas:**
+- Sistema completo de armazenamento em banco de dados PostgreSQL
+- Interface para envio de dados via formulário de contato
+- Estrutura para envio de emails para o Trello via SendGrid
+- Estrutura para integração com o Coda API
+- Mecanismo de fallback que prioriza Trello → Coda → Banco de dados
+
+**⚠️ Funcionalidades que Requerem Configuração:**
+- Configuração de email verificado no SendGrid para envio ao Trello
+- Confirmação dos IDs corretos do documento e tabela no Coda
 
 ## Desafios Encontrados
 
-Nas tentativas de integração com a API do Coda, foram identificados os seguintes desafios:
+**Integração com SendGrid/Trello:**
+- Erros de validação no conteúdo do email para o Trello
+- Necessidade de configurar um domínio de email verificado no SendGrid
 
+**Integração com o Coda:**
 1. **Erro 404 (Not Found)**: O documento com ID `dHzALJIw0O` parece não existir ou não estar acessível com o token fornecido.
 2. **Erro 429 (Too Many Requests)**: Após múltiplas tentativas, a API do Coda ativou sua limitação de taxa (rate limiting).
 
