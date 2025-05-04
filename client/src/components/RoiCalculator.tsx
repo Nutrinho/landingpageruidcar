@@ -138,7 +138,7 @@ export default function RoiCalculator() {
   ];
 
   return (
-    <section id="calculator" className="py-20 bg-gradient-to-b from-white to-neutral-light" ref={sectionRef}>
+    <section id="calculator" className="py-20 bg-gradient-to-b from-background to-muted dark:from-slate-900 dark:to-slate-800" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         <div className="absolute -top-10 -left-10 w-40 h-40 bg-primary/5 rounded-full filter blur-3xl opacity-70"></div>
         <div className="absolute top-1/2 -right-10 w-32 h-32 bg-primary/10 rounded-full filter blur-2xl opacity-50"></div>
@@ -152,17 +152,17 @@ export default function RoiCalculator() {
           <div className="inline-block mb-2 bg-primary/10 text-primary font-medium rounded-full px-4 py-1 text-sm">
             ROI Estimado
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold text-secondary mb-4">Calculadora de Retorno</h2>
-          <p className="text-xl text-secondary/80 max-w-2xl mx-auto">
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Calculadora de Retorno</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Descubra o potencial de faturamento adicional que o RuidCar pode trazer para o seu negócio.
           </p>
         </motion.div>
         
-        <Card className="bg-white rounded-2xl shadow-xl overflow-hidden border-0">
+        <Card className="bg-card rounded-2xl shadow-xl overflow-hidden border-0">
           <CardContent className="p-0">
             <div className="grid grid-cols-1 lg:grid-cols-5">
               {/* Inputs section */}
-              <div className="p-8 lg:col-span-2 border-b lg:border-b-0 lg:border-r border-gray-100 bg-gradient-to-br from-white to-neutral-50">
+              <div className="p-8 lg:col-span-2 border-b lg:border-b-0 lg:border-r border-border bg-gradient-to-br from-card to-muted/50 dark:from-slate-800 dark:to-slate-900/50">
                 <h3 className="text-2xl font-semibold text-primary mb-8 flex items-center">
                   <span className="inline-flex justify-center items-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 text-lg">1</span>
                   Dados do seu negócio
@@ -211,7 +211,7 @@ export default function RoiCalculator() {
                       />
                     </div>
                     
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div className="bg-card p-6 rounded-xl shadow-sm border border-border">
                       <div className="flex justify-between mb-2">
                         <Label htmlFor="noise-percent" className="text-base font-medium">% de clientes com problemas de ruído</Label>
                         <span className="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-md">{noisePercent}%</span>
@@ -225,14 +225,14 @@ export default function RoiCalculator() {
                         onChange={(e) => setNoisePercent(parseInt(e.target.value))}
                         className="mt-2 block w-full accent-primary h-2 rounded-lg appearance-none cursor-pointer"
                       />
-                      <div className="flex justify-between mt-1 text-xs text-gray-500">
+                      <div className="flex justify-between mt-1 text-xs text-muted-foreground">
                         <span>10%</span>
                         <span>30%</span>
                         <span>50%</span>
                       </div>
                     </div>
                     
-                    <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <div className="bg-card p-6 rounded-xl shadow-sm border border-border">
                       <div className="flex justify-between mb-2">
                         <Label htmlFor="diagnosis-value" className="text-base font-medium">Valor médio do diagnóstico (R$)</Label>
                         <span className="text-primary font-bold bg-primary/10 px-2 py-0.5 rounded-md">R$ {diagnosisValue}</span>
@@ -247,7 +247,7 @@ export default function RoiCalculator() {
                         onChange={(e) => setDiagnosisValue(parseInt(e.target.value))}
                         className="mt-2 block w-full accent-primary h-2 rounded-lg appearance-none cursor-pointer"
                       />
-                      <div className="flex justify-between mt-1 text-xs text-gray-500">
+                      <div className="flex justify-between mt-1 text-xs text-muted-foreground">
                         <span>R$ 200</span>
                         <span>R$ 450</span>
                         <span>R$ 700</span>
@@ -258,7 +258,7 @@ export default function RoiCalculator() {
               </div>
               
               {/* Results section */}
-              <div className="p-8 lg:col-span-3 bg-white">
+              <div className="p-8 lg:col-span-3 bg-card dark:bg-slate-800">
                 <h3 className="text-2xl font-semibold text-primary mb-8 flex items-center">
                   <span className="inline-flex justify-center items-center w-8 h-8 rounded-full bg-primary/10 text-primary mr-3 text-lg">2</span>
                   Seu potencial de receita
@@ -266,30 +266,30 @@ export default function RoiCalculator() {
                 
                 {/* Results cards */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-8">
-                  <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 p-5 rounded-xl shadow-sm border border-blue-100 flex flex-col">
-                    <p className="text-sm text-blue-800/80 mb-2 flex items-center">
+                  <div className="bg-gradient-to-br from-blue-50 to-blue-100/50 dark:from-blue-950 dark:to-blue-900 p-5 rounded-xl shadow-sm border border-blue-100 dark:border-blue-800 flex flex-col">
+                    <p className="text-sm text-blue-800/80 dark:text-blue-300 mb-2 flex items-center">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 opacity-70"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                       Diagnósticos mensais
                     </p>
-                    <p className="text-3xl font-bold text-blue-700 mt-auto">
+                    <p className="text-3xl font-bold text-blue-700 dark:text-blue-300 mt-auto">
                       {results.diagnosticsCount}
                     </p>
                   </div>
-                  <div className="bg-gradient-to-br from-green-50 to-green-100/50 p-5 rounded-xl shadow-sm border border-green-100 flex flex-col">
-                    <p className="text-sm text-green-800/80 mb-2 flex items-center">
+                  <div className="bg-gradient-to-br from-green-50 to-green-100/50 dark:from-green-950 dark:to-green-900 p-5 rounded-xl shadow-sm border border-green-100 dark:border-green-800 flex flex-col">
+                    <p className="text-sm text-green-800/80 dark:text-green-300 mb-2 flex items-center">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 opacity-70"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                       Receita diagnósticos
                     </p>
-                    <p className="text-3xl font-bold text-green-600 mt-auto">
+                    <p className="text-3xl font-bold text-green-600 dark:text-green-300 mt-auto">
                       {`R$ ${results.diagnosisRevenue.toLocaleString('pt-BR')}`}
                     </p>
                   </div>
-                  <div className="bg-gradient-to-br from-purple-50 to-purple-100/50 p-5 rounded-xl shadow-sm border border-purple-100 flex flex-col">
-                    <p className="text-sm text-purple-800/80 mb-2 flex items-center">
+                  <div className="bg-gradient-to-br from-purple-50 to-purple-100/50 dark:from-purple-950 dark:to-purple-900 p-5 rounded-xl shadow-sm border border-purple-100 dark:border-purple-800 flex flex-col">
+                    <p className="text-sm text-purple-800/80 dark:text-purple-300 mb-2 flex items-center">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 opacity-70"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                       Serviços adicionais
                     </p>
-                    <p className="text-3xl font-bold text-purple-600 mt-auto">
+                    <p className="text-3xl font-bold text-purple-600 dark:text-purple-300 mt-auto">
                       {`R$ ${results.additionalServicesRevenue.toLocaleString('pt-BR')}`}
                     </p>
                   </div>
@@ -297,8 +297,8 @@ export default function RoiCalculator() {
                 
                 {/* Chart and ROI period */}
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                  <div className="lg:col-span-2 bg-white p-5 rounded-xl shadow-sm border border-gray-100">
-                    <h4 className="text-lg font-semibold text-gray-700 mb-3 flex items-center">
+                  <div className="lg:col-span-2 bg-card dark:bg-slate-900 p-5 rounded-xl shadow-sm border border-border">
+                    <h4 className="text-lg font-semibold text-card-foreground mb-3 flex items-center">
                       <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mr-2 text-primary"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
                       Comparativo de faturamento
                     </h4>
@@ -338,52 +338,52 @@ export default function RoiCalculator() {
                   </div>
                   
                   {/* ROI Card - Totalmente redesenhado */}
-                  <div className="bg-white rounded-lg shadow-md p-0 overflow-hidden">
+                  <div className="bg-card dark:bg-slate-900 rounded-lg shadow-md p-0 overflow-hidden">
                     <div className="w-full h-0.5 bg-gradient-to-r from-orange-500 to-green-500"></div>
                     
                     <div className="px-2 py-2">
                       {/* Título principal simplificado */}
-                      <div className="border-b border-gray-100 pb-1.5 mb-2">
+                      <div className="border-b border-border pb-1.5 mb-2">
                         <div className="flex items-center gap-1.5">
                           <svg className="w-4 h-4 text-orange-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-                          <p className="text-xs font-semibold text-gray-700">Retorno do Investimento</p>
+                          <p className="text-xs font-semibold text-card-foreground">Retorno do Investimento</p>
                         </div>
                       </div>
                       
                       {/* Valores em formato grid mais compacto */}
                       <div className="mb-2.5 grid grid-cols-2 gap-2">
-                        <div className="bg-white">
-                          <p className="text-[9px] text-gray-500 mb-0.5">Faturamento adicional</p>
+                        <div className="bg-card dark:bg-slate-900">
+                          <p className="text-[9px] text-muted-foreground mb-0.5">Faturamento adicional</p>
                           <p className="text-lg font-bold text-orange-500">
                             R$ {Math.floor(results.totalAdditionalRevenue / 1000) > 0 
                               ? Math.floor(results.totalAdditionalRevenue / 1000) + "k" 
                               : results.totalAdditionalRevenue.toLocaleString('pt-BR', {maximumFractionDigits: 0})}
                           </p>
-                          <p className="text-[9px] text-gray-400">mensal</p>
+                          <p className="text-[9px] text-muted-foreground">mensal</p>
                         </div>
                         
-                        <div className="bg-green-50 rounded pl-2 py-1">
-                          <p className="text-[9px] text-gray-500 mb-0.5">ROI estimado</p>
-                          <p className="text-lg font-bold text-green-600">
+                        <div className="bg-green-50 dark:bg-green-950 rounded pl-2 py-1">
+                          <p className="text-[9px] text-muted-foreground mb-0.5">ROI estimado</p>
+                          <p className="text-lg font-bold text-green-600 dark:text-green-400">
                             {results.roiPeriod.replace(' meses', '')}
                           </p>
-                          <p className="text-[9px] text-gray-400">meses</p>
+                          <p className="text-[9px] text-muted-foreground">meses</p>
                         </div>
                       </div>
                       
                       {/* Aumento de faturamento como tag separada */}
                       <div className="flex items-start gap-1.5 mb-2.5">
-                        <p className="text-[9px] text-gray-600 pt-0.5">
+                        <p className="text-[9px] text-muted-foreground pt-0.5">
                           Aumento no faturamento:
                         </p>
-                        <span className="bg-orange-100 text-orange-600 text-[9px] px-1.5 py-0.5 rounded inline-block">
+                        <span className="bg-orange-100 dark:bg-orange-950 text-orange-600 dark:text-orange-400 text-[9px] px-1.5 py-0.5 rounded inline-block">
                           +{Math.round((results.totalNewRevenue / results.currentRevenue - 1) * 100)}%
                         </span>
                       </div>
                       
                       {/* Email input ou botões */}
                       {showEmailInput ? (
-                        <div className="bg-gray-50 rounded p-2 mb-1">
+                        <div className="bg-muted dark:bg-slate-950 rounded p-2 mb-1">
                           <Input
                             id="email"
                             type="email"
@@ -420,7 +420,7 @@ export default function RoiCalculator() {
                           </Button>
                           
                           <Button 
-                            className="w-full h-7 text-[10px] font-medium bg-white border border-orange-500 text-orange-500" 
+                            className="w-full h-7 text-[10px] font-medium bg-card border border-orange-500 text-orange-500 dark:border-orange-400 dark:text-orange-400" 
                             asChild
                           >
                             <a href="#contact">
