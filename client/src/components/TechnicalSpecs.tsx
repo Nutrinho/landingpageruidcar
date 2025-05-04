@@ -67,7 +67,7 @@ export default function TechnicalSpecs() {
   };
 
   return (
-    <section id="specifications" className="py-16 bg-white" ref={sectionRef}>
+    <section id="specifications" className="py-16 bg-background" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -83,7 +83,7 @@ export default function TechnicalSpecs() {
         
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <motion.div 
-            className="bg-white rounded-xl overflow-hidden shadow-sm border border-gray-100"
+            className="bg-card rounded-xl overflow-hidden shadow-sm border border-border"
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.8 }}
@@ -102,7 +102,7 @@ export default function TechnicalSpecs() {
                 <Button 
                   variant="outline" 
                   size="icon" 
-                  className="h-8 w-8 rounded-full bg-white/80 hover:bg-white"
+                  className="h-8 w-8 rounded-full bg-card/80 hover:bg-card dark:text-foreground"
                   onClick={prevImage}
                 >
                   <ChevronLeft className="h-4 w-4" />
@@ -113,7 +113,7 @@ export default function TechnicalSpecs() {
                 <Button 
                   variant="outline" 
                   size="icon" 
-                  className="h-8 w-8 rounded-full bg-white/80 hover:bg-white"
+                  className="h-8 w-8 rounded-full bg-card/80 hover:bg-card dark:text-foreground"
                   onClick={nextImage}
                 >
                   <ChevronRight className="h-4 w-4" />
@@ -123,16 +123,16 @@ export default function TechnicalSpecs() {
             
             <div className="p-6">
               <div className="grid grid-cols-3 gap-4">
-                <div className="bg-gray-50 rounded-lg p-3 text-center">
-                  <p className="text-sm text-secondary">Capacidade</p>
+                <div className="bg-muted rounded-lg p-3 text-center">
+                  <p className="text-sm text-muted-foreground">Capacidade</p>
                   <p className="text-lg font-bold text-primary">3.000 kg</p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-3 text-center">
-                  <p className="text-sm text-secondary">Diagnóstico</p>
+                <div className="bg-muted rounded-lg p-3 text-center">
+                  <p className="text-sm text-muted-foreground">Diagnóstico</p>
                   <p className="text-lg font-bold text-primary">5 a 10 min</p>
                 </div>
-                <div className="bg-gray-50 rounded-lg p-3 text-center">
-                  <p className="text-sm text-secondary">Precisão</p>
+                <div className="bg-muted rounded-lg p-3 text-center">
+                  <p className="text-sm text-muted-foreground">Precisão</p>
                   <p className="text-lg font-bold text-primary">99%</p>
                 </div>
               </div>
@@ -145,8 +145,8 @@ export default function TechnicalSpecs() {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 30 }}
             transition={{ duration: 0.8 }}
           >
-            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-              <h3 className="text-xl font-semibold text-secondary mb-4">Componentes Principais</h3>
+            <div className="bg-card rounded-xl shadow-sm p-6 border border-border">
+              <h3 className="text-xl font-semibold text-card-foreground mb-4">Componentes Principais</h3>
               <ul className="space-y-4">
                 {componentsData.map((component, index) => (
                   <li key={index} className="flex items-start">
@@ -154,21 +154,21 @@ export default function TechnicalSpecs() {
                       {component.icon}
                     </div>
                     <div>
-                      <p className="font-medium text-secondary">{component.label}</p>
-                      <p className="text-secondary/80 text-sm">{component.description}</p>
+                      <p className="font-medium text-card-foreground">{component.label}</p>
+                      <p className="text-muted-foreground text-sm">{component.description}</p>
                     </div>
                   </li>
                 ))}
               </ul>
             </div>
             
-            <div className="bg-white rounded-xl shadow-sm p-6 border border-gray-100">
-              <h3 className="text-xl font-semibold text-secondary mb-4">Vantagens Exclusivas</h3>
+            <div className="bg-card rounded-xl shadow-sm p-6 border border-border">
+              <h3 className="text-xl font-semibold text-card-foreground mb-4">Vantagens Exclusivas</h3>
               <ul className="space-y-3">
                 {advantagesData.map((advantage, index) => (
                   <li key={index} className="flex items-start">
                     <CheckCircle className="h-5 w-5 text-primary mr-2 mt-0.5" />
-                    <span className="text-secondary/80">
+                    <span className="text-muted-foreground">
                       {advantage}
                     </span>
                   </li>
