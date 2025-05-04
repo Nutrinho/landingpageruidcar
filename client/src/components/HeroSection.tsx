@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { StarBorder } from "@/components/ui/star-border";
 import { motion } from "framer-motion";
 import { Play, Award, CheckCircle } from "lucide-react";
 import DemoVideo from "@/components/DemoVideo";
@@ -101,16 +102,14 @@ export default function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
               >
-                <Button 
-                  size="lg" 
-                  className="w-full py-6 text-lg bg-primary hover:bg-primary/90 group relative overflow-hidden"
-                  asChild
+                <StarBorder 
+                  as="a" 
+                  href="#contact"
+                  className="w-full text-lg font-medium"
+                  color="hsl(var(--primary))"
                 >
-                  <a href="#contact">
-                    <span className="relative z-10">{t('hero.cta.demo')}</span>
-                    <span className="absolute bottom-0 left-0 w-full h-1 bg-white/30 group-hover:h-full transition-all duration-300 opacity-30"></span>
-                  </a>
-                </Button>
+                  {t('hero.cta.demo')}
+                </StarBorder>
               </motion.div>
             </motion.div>
           </div>
@@ -156,16 +155,14 @@ export default function HeroSection() {
               <motion.div
                 variants={itemVariants}
               >
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  className="w-full mt-2 border-primary text-primary hover:bg-primary/10"
-                  asChild
+                <StarBorder 
+                  as="a" 
+                  href="#calculator"
+                  className="w-full"
+                  color="hsl(var(--primary))"
                 >
-                  <a href="#calculator">
-                    {t('hero.cta.calculator')}
-                  </a>
-                </Button>
+                  {t('hero.cta.calculator')}
+                </StarBorder>
               </motion.div>
             </motion.div>
             
