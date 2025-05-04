@@ -253,3 +253,12 @@ input[type="range"]::-webkit-slider-thumb:hover {
 .navbar-dropdown-item {
   @apply hover:bg-accent hover:text-accent-foreground;
 }
+
+/* Section Titles */
+.section-title {
+  @apply text-3xl md:text-4xl font-bold mb-3 text-foreground;
+}
+
+.section-subtitle {
+  @apply text-xl text-muted-foreground max-w-3xl mx-auto;
+}

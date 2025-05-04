@@ -28,13 +28,13 @@ export default function Navbar() {
           <div className="flex items-center">
             <Link href="/">
               <a className="flex-shrink-0 flex items-center">
-                <span className="text-2xl font-bold"><span className="text-primary">RUID</span><span className="text-secondary">CAR</span><span className="text-secondary text-sm align-super">®</span></span>
+                <span className="text-2xl font-bold"><span className="text-primary">RUID</span><span className="text-foreground">CAR</span><span className="text-foreground text-sm align-super">®</span></span>
               </a>
             </Link>
           </div>
 
           <div className="hidden md:flex items-center space-x-6">
-            <NavLinks className="text-secondary hover:text-primary font-medium transition-colors" />
+            <NavLinks className="text-foreground hover:text-primary font-medium transition-colors" />
             <Button asChild>
               <a href="#contact">{t('nav.contact')}</a>
             </Button>
@@ -49,7 +49,7 @@ export default function Navbar() {
             <LanguageSwitcher />
             <button
               type="button"
-              className="text-secondary hover:text-primary"
+              className="text-foreground hover:text-primary"
               onClick={toggleMenu}
               aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'}
             >
@@ -95,26 +95,26 @@ export default function Navbar() {
               <div className="px-3 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Credibilidade
               </div>
-              <a href="#testimonials-gallery" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
+              <a href="#testimonials-gallery" className="block px-4 py-2 text-foreground hover:bg-accent rounded-md ml-2">
                 {t('nav.testimonials')}
               </a>
-              <a href="#influencers" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
+              <a href="#influencers" className="block px-4 py-2 text-foreground hover:bg-accent rounded-md ml-2">
                 {t('recognition.title')}
               </a>
             </div>
 
-            <a href="#success" className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
+            <a href="#success" className="block px-3 py-2 text-foreground hover:bg-accent rounded-md">
               {t('roi.title')}
             </a>
 
             <Link href="/blog">
-              <a className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
+              <a className="block px-3 py-2 text-foreground hover:bg-accent rounded-md">
                 Blog
               </a>
             </Link>
 
             <Link href="/map">
-              <a className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
+              <a className="block px-3 py-2 text-foreground hover:bg-accent rounded-md">
                 {t('nav.about')}
               </a>
             </Link>

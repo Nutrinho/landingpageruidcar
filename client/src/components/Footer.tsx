@@ -43,7 +43,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-secondary/90 text-white">
+    <footer className="bg-muted text-accent-foreground">
       {/* Rastro de gradiente na parte superior */}
       <div className="h-1 bg-gradient-to-r from-primary/60 via-primary to-primary/60"></div>
       
@@ -52,19 +52,19 @@ export default function Footer() {
           <div className="col-span-1 md:col-span-2 space-y-6">
             <div>
               <div className="flex items-center mb-4">
-                <span className="text-3xl font-bold text-white">Ruid<span className="text-primary">Car</span></span>
+                <span className="text-3xl font-bold text-foreground">Ruid<span className="text-primary">Car</span></span>
                 <Badge variant="outline" className="ml-3 border-primary/50 text-primary/90 text-xs px-2">
                   <Award className="h-3 w-3 mr-1" />
                   PATENTEADO
                 </Badge>
               </div>
-              <p className="text-gray-300 mb-6 text-lg max-w-md">
+              <p className="text-muted-foreground mb-6 text-lg max-w-md">
                 Tecnologia inovadora para diagnóstico preciso de ruídos automotivos, transformando o seu negócio.
               </p>
             </div>
             
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-white">
+              <h3 className="text-lg font-semibold text-foreground">
                 {langSelection === 'pt' ? 'Fale Conosco' : 'Contact Us'}
               </h3>
               
@@ -73,7 +73,7 @@ export default function Footer() {
                   href={info.whatsappLink} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="flex items-center text-gray-300 hover:text-primary transition-colors group"
+                  className="flex items-center text-muted-foreground hover:text-primary transition-colors group"
                 >
                   <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
                     <Phone className="h-5 w-5 text-primary" />
@@ -83,7 +83,7 @@ export default function Footer() {
                 
                 <a 
                   href={`mailto:${info.email}`} 
-                  className="flex items-center text-gray-300 hover:text-primary transition-colors group"
+                  className="flex items-center text-muted-foreground hover:text-primary transition-colors group"
                 >
                   <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
                     <Mail className="h-5 w-5 text-primary" />
@@ -91,7 +91,7 @@ export default function Footer() {
                   <span>E-mail: {info.email}</span>
                 </a>
                 
-                <div className="flex items-center text-gray-300">
+                <div className="flex items-center text-muted-foreground">
                   <div className="bg-primary/10 rounded-full p-2 mr-3">
                     <MapPin className="h-5 w-5 text-primary" />
                   </div>
