@@ -1,100 +1,56 @@
-"use client"
+import { useState, useEffect } from "react";
+import { Moon, Sun } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
-import { useState, useEffect } from "react"
-import { Moon, Sun } from "lucide-react"
-import { cn } from "@/lib/utils"
+export function ThemeToggle() {
+  const [theme, setTheme] = useState<"light" | "dark">("light");
 
-interface ThemeToggleProps {
-  className?: string
-}
-
-export function ThemeToggle({ className }: ThemeToggleProps) {
-  const [isDark, setIsDark] = useState(false)
-
-  // Check if user has a preferred theme in local storage
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme')
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-      setIsDark(true)
-      document.documentElement.classList.add('dark')
-    } else {
-      setIsDark(false)
-      document.documentElement.classList.remove('dark')
-    }
-  }, [])
-
+  // Função para alternar o tema
   const toggleTheme = () => {
-    if (isDark) {
-      // Switch to light theme
-      document.documentElement.classList.remove('dark')
-      localStorage.setItem('theme', 'light')
-      setIsDark(false)
+    const newTheme = theme === "light" ? "dark" : "light";
+    setTheme(newTheme);
+    
+    // Salva a preferência no localStorage
+    localStorage.setItem("theme", newTheme);
+    
+    // Aplica ou remove a classe dark do documento
+    if (newTheme === "dark") {
+      document.documentElement.classList.add("dark");
     } else {
-      // Switch to dark theme
-      document.documentElement.classList.add('dark')
-      localStorage.setItem('theme', 'dark')
-      setIsDark(true)
+      document.documentElement.classList.remove("dark");
     }
-  }
+  };
+
+  // Verificar tema atual ao montar o componente
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    
+    if (savedTheme === "dark" || (!savedTheme && prefersDark)) {
+      setTheme("dark");
+      document.documentElement.classList.add("dark");
+    } else {
+      setTheme("light");
+      document.documentElement.classList.remove("dark");
+    }
+  }, []);
 
   return (
-    <div
-      className={cn(
-        "flex w-16 h-8 p-1 rounded-full cursor-pointer transition-all duration-300",
-        isDark 
-          ? "bg-zinc-950 border border-zinc-800" 
-          : "bg-white border border-zinc-200",
-        className
-      )}
+    <Button
+      variant="ghost"
+      size="sm"
+      className="h-9 w-9 rounded-md p-0"
       onClick={toggleTheme}
-      role="button"
-      tabIndex={0}
-      aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
+      title={theme === "light" ? "Ativar modo escuro" : "Ativar modo claro"}
     >
-      <div className="flex justify-between items-center w-full">
-        <div
-          className={cn(
-            "flex justify-center items-center w-6 h-6 rounded-full transition-transform duration-300",
-            isDark 
-              ? "transform translate-x-0 bg-zinc-800" 
-              : "transform translate-x-8 bg-gray-200"
-          )}
-        >
-          {isDark ? (
-            <Moon 
-              className="w-4 h-4 text-white" 
-              strokeWidth={1.5}
-            />
-          ) : (
-            <Sun 
-              className="w-4 h-4 text-gray-700" 
-              strokeWidth={1.5}
-            />
-          )}
-        </div>
-        <div
-          className={cn(
-            "flex justify-center items-center w-6 h-6 rounded-full transition-transform duration-300",
-            isDark 
-              ? "bg-transparent" 
-              : "transform -translate-x-8"
-          )}
-        >
-          {isDark ? (
-            <Sun 
-              className="w-4 h-4 text-gray-500" 
-              strokeWidth={1.5}
-            />
-          ) : (
-            <Moon 
-              className="w-4 h-4 text-black" 
-              strokeWidth={1.5}
-            />
-          )}
-        </div>
-      </div>
-    </div>
-  )
+      {theme === "light" ? (
+        <Moon className="h-4 w-4" />
+      ) : (
+        <Sun className="h-4 w-4" />
+      )}
+      <span className="sr-only">
+        {theme === "light" ? "Ativar modo escuro" : "Ativar modo claro"}
+      </span>
+    </Button>
+  );
 }

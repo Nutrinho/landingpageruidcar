@@ -244,3 +244,12 @@ input[type="range"]::-webkit-slider-thumb:hover {
   border-color: hsl(var(--border));
   color: hsl(var(--foreground));
 }
+
+/* Navbar dropdown custom styling */
+.navbar-dropdown {
+  @apply bg-card border-border;
+}
+
+.navbar-dropdown-item {
+  @apply hover:bg-accent hover:text-accent-foreground;
+}

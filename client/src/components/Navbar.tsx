@@ -45,7 +45,7 @@ export default function Navbar() {
           </div>
 
           <div className="flex md:hidden items-center space-x-2">
-            <ThemeToggle className="mr-1" />
+            <ThemeToggle />
             <LanguageSwitcher />
             <button
               type="button"
@@ -73,7 +73,7 @@ export default function Navbar() {
           className="md:hidden bg-background border-t border-border"
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <a href="#calculator" className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
+            <a href="#calculator" className="block px-3 py-2 text-foreground hover:bg-accent rounded-md">
               Calculadora de ROI
             </a>
 
@@ -82,10 +82,10 @@ export default function Navbar() {
               <div className="px-3 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 {t('nav.features')}
               </div>
-              <a href="#pricing" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
+              <a href="#pricing" className="block px-4 py-2 text-foreground hover:bg-accent rounded-md ml-2">
                 {t('nav.features')}
               </a>
-              <a href="#specifications" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
+              <a href="#specifications" className="block px-4 py-2 text-foreground hover:bg-accent rounded-md ml-2">
                 {t('nav.specs')}
               </a>
             </div>

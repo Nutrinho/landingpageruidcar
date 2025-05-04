@@ -31,7 +31,7 @@ export default function PatentedProduct() {
   ];
 
   return (
-    <section id="patented" className="py-16 bg-gradient-to-br from-white to-slate-50" ref={sectionRef}>
+    <section id="patented" className="py-16 bg-background" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -55,7 +55,7 @@ export default function PatentedProduct() {
             animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            <div className="bg-gradient-to-br from-yellow-50 to-orange-50 p-8 rounded-2xl relative">
+            <div className="bg-gradient-to-br from-primary/5 to-primary/10 p-8 rounded-2xl relative dark:border dark:border-border">
               <div className="absolute top-4 right-4">
                 <Badge variant="secondary" className="font-bold">
                   PATENTEADO
@@ -79,7 +79,7 @@ export default function PatentedProduct() {
               {features.map((feature, index) => (
                 <motion.div 
                   key={index}
-                  className="flex gap-4 items-start bg-white p-6 rounded-lg shadow-sm border border-gray-100"
+                  className="flex gap-4 items-start bg-card p-6 rounded-lg shadow-sm border border-border"
                   initial={{ opacity: 0, y: 20 }}
                   animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
                   transition={{ duration: 0.5, delay: 0.4 + (index * 0.1) }}
@@ -88,8 +88,8 @@ export default function PatentedProduct() {
                     {feature.icon}
                   </div>
                   <div>
-                    <h3 className="font-medium text-secondary mb-1">{feature.title}</h3>
-                    <p className="text-gray-600 text-sm">{feature.description}</p>
+                    <h3 className="font-medium text-card-foreground mb-1">{feature.title}</h3>
+                    <p className="text-muted-foreground text-sm">{feature.description}</p>
                   </div>
                 </motion.div>
               ))}
