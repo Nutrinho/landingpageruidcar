@@ -31,27 +31,27 @@ export function StarBorder<T extends ElementType = "button">({
       <div
         className={cn(
           "absolute w-[300%] h-[50%] bottom-[-11px] right-[-250%] rounded-full animate-star-movement-bottom z-0",
-          "opacity-20 dark:opacity-70" 
+          "opacity-40 dark:opacity-80" 
         )}
         style={{
-          background: `radial-gradient(circle, ${defaultColor}, transparent 10%)`,
+          background: `radial-gradient(circle, ${defaultColor}, transparent 15%)`,
           animationDuration: speed,
         }}
       />
       <div
         className={cn(
           "absolute w-[300%] h-[50%] top-[-10px] left-[-250%] rounded-full animate-star-movement-top z-0",
-          "opacity-20 dark:opacity-70"
+          "opacity-40 dark:opacity-80"
         )}
         style={{
-          background: `radial-gradient(circle, ${defaultColor}, transparent 10%)`,
+          background: `radial-gradient(circle, ${defaultColor}, transparent 15%)`,
           animationDuration: speed,
         }}
       />
       <div className={cn(
         "relative z-1 border text-foreground text-center text-base py-4 px-6 rounded-[20px]",
-        "bg-gradient-to-b from-background/90 to-muted/90 border-border/40",
-        "dark:from-background dark:to-muted dark:border-border"
+        "bg-gradient-to-b from-background to-muted border-primary/30",
+        "dark:from-background dark:to-muted/80 dark:border-primary/50"
       )}>
         {children}
       </div>
