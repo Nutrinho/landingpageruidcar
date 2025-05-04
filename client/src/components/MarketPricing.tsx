@@ -35,7 +35,7 @@ export default function MarketPricing() {
   ];
 
   return (
-    <section id="pricing" className="py-16 bg-white" ref={sectionRef}>
+    <section id="pricing" className="py-16 bg-background dark:bg-slate-900" ref={sectionRef}>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -43,8 +43,8 @@ export default function MarketPricing() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Preços de Mercado para Diagnósticos</h2>
-          <p className="section-subtitle">
+          <h2 className="section-title dark:text-white">Preços de Mercado para Diagnósticos</h2>
+          <p className="section-subtitle dark:text-gray-300">
             Saiba quanto as oficinas estão cobrando por diagnósticos precisos com tecnologia avançada.
           </p>
         </motion.div>
@@ -53,37 +53,37 @@ export default function MarketPricing() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="overflow-hidden rounded-xl shadow-lg border border-gray-100"
+          className="overflow-hidden rounded-xl shadow-lg border border-border"
         >
           <Table>
-            <TableHeader className="bg-neutral-light">
+            <TableHeader className="bg-muted dark:bg-slate-800">
               <TableRow>
-                <TableHead className="text-left text-sm font-semibold text-secondary uppercase tracking-wider">
+                <TableHead className="text-left text-sm font-semibold text-foreground uppercase tracking-wider">
                   Categoria de Veículo
                 </TableHead>
-                <TableHead className="text-right text-sm font-semibold text-secondary uppercase tracking-wider">
+                <TableHead className="text-right text-sm font-semibold text-foreground uppercase tracking-wider">
                   Valor Médio
                 </TableHead>
-                <TableHead className="text-right text-sm font-semibold text-secondary uppercase tracking-wider">
+                <TableHead className="text-right text-sm font-semibold text-foreground uppercase tracking-wider">
                   Tempo de Diagnóstico
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {marketPrices.map((item, index) => (
-                <TableRow key={index} className="hover:bg-neutral-light/30 transition-colors">
+                <TableRow key={index} className="hover:bg-muted/30 dark:hover:bg-slate-800/50 transition-colors">
                   <TableCell className="whitespace-nowrap">
                     <div className="flex items-center">
                       <div className="ml-0">
-                        <div className="text-sm font-medium text-secondary">{item.category}</div>
-                        <div className="text-sm text-secondary/70">{item.description}</div>
+                        <div className="text-sm font-medium text-foreground">{item.category}</div>
+                        <div className="text-sm text-muted-foreground">{item.description}</div>
                       </div>
                     </div>
                   </TableCell>
                   <TableCell className="whitespace-nowrap text-right text-sm font-bold text-primary">
                     {item.price}
                   </TableCell>
-                  <TableCell className="whitespace-nowrap text-right text-sm text-secondary">
+                  <TableCell className="whitespace-nowrap text-right text-sm text-muted-foreground">
                     {item.time}
                   </TableCell>
                 </TableRow>
@@ -96,10 +96,10 @@ export default function MarketPricing() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-8 p-6 bg-neutral-light rounded-lg"
+          className="mt-8 p-6 bg-muted dark:bg-slate-800 rounded-lg"
         >
-          <p className="text-secondary/80 italic">
-            <span className="font-semibold">Nota:</span> Os valores são baseados em pesquisas de mercado e podem variar de acordo com a região e o posicionamento do estabelecimento. O diagnóstico com RuidCar é significativamente mais rápido e preciso que métodos tradicionais, o que justifica o valor premium cobrado pelo serviço.
+          <p className="text-muted-foreground italic">
+            <span className="font-semibold dark:text-white">Nota:</span> Os valores são baseados em pesquisas de mercado e podem variar de acordo com a região e o posicionamento do estabelecimento. O diagnóstico com RuidCar é significativamente mais rápido e preciso que métodos tradicionais, o que justifica o valor premium cobrado pelo serviço.
           </p>
         </motion.div>
       </div>
