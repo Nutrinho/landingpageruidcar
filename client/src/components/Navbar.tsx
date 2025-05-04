@@ -5,6 +5,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,13 +22,13 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-white shadow-md z-50">
+    <nav className="fixed top-0 left-0 right-0 bg-background shadow-md z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/">
               <a className="flex-shrink-0 flex items-center">
-                <span className="text-2xl font-bold"><span className="text-orange-500">RUID</span><span className="text-gray-700">CAR</span><span className="text-gray-700 text-sm align-super">®</span></span>
+                <span className="text-2xl font-bold"><span className="text-primary">RUID</span><span className="text-secondary">CAR</span><span className="text-secondary text-sm align-super">®</span></span>
               </a>
             </Link>
           </div>
@@ -37,12 +38,14 @@ export default function Navbar() {
             <Button asChild>
               <a href="#contact">{t('nav.contact')}</a>
             </Button>
-            <div className="ml-2">
+            <div className="ml-2 flex items-center space-x-3">
+              <ThemeToggle />
               <LanguageSwitcher />
             </div>
           </div>
 
           <div className="flex md:hidden items-center space-x-2">
+            <ThemeToggle className="mr-1" />
             <LanguageSwitcher />
             <button
               type="button"
