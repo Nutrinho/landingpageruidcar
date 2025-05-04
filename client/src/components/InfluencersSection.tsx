@@ -55,7 +55,7 @@ export default function InfluencersSection() {
   };
 
   return (
-    <section id="influencers" className="py-16 bg-gradient-to-br from-slate-100 to-white" ref={sectionRef}>
+    <section id="influencers" className="py-16 bg-gradient-to-br from-muted to-background dark:from-slate-800 dark:to-slate-900" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-12"
@@ -63,8 +63,8 @@ export default function InfluencersSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">Reconhecido pelos Especialistas</h2>
-          <p className="section-subtitle">
+          <h2 className="section-title dark:text-white">Reconhecido pelos Especialistas</h2>
+          <p className="section-subtitle dark:text-gray-300">
             Os maiores influenciadores da mecânica no Brasil aprovam e utilizam o RuidCar
           </p>
           <div className="flex justify-center gap-3 mt-4">
@@ -72,8 +72,8 @@ export default function InfluencersSection() {
               <Award className="h-4 w-4 mr-1" />
               Tecnologia Premiada
             </Badge>
-            <Badge variant="outline" className="px-4 py-1 text-sm font-bold text-primary border-primary">
-              <Star className="h-4 w-4 mr-1 text-primary fill-primary" />
+            <Badge variant="outline" className="px-4 py-1 text-sm font-bold text-primary border-primary dark:text-primary-foreground dark:border-primary/70">
+              <Star className="h-4 w-4 mr-1 text-primary fill-primary dark:text-primary-foreground dark:fill-primary-foreground" />
               PATENTEADO
             </Badge>
           </div>
@@ -88,10 +88,10 @@ export default function InfluencersSection() {
           {influencers.map((influencer) => (
             <motion.div 
               key={influencer.id}
-              className="bg-white rounded-xl overflow-hidden shadow-lg border border-gray-100 flex flex-col md:flex-row"
+              className="bg-card dark:bg-slate-900 rounded-xl overflow-hidden shadow-lg border border-border flex flex-col md:flex-row"
               variants={itemVariants}
             >
-              <div className="md:w-2/5 bg-gradient-to-br from-primary/10 to-secondary/5 p-6 flex items-center justify-center">
+              <div className="md:w-2/5 bg-gradient-to-br from-primary/10 to-secondary/5 dark:from-primary/5 dark:to-primary/10 p-6 flex items-center justify-center">
                 <img 
                   src={influencer.image} 
                   alt={influencer.name} 
@@ -99,20 +99,20 @@ export default function InfluencersSection() {
                 />
               </div>
               <div className="md:w-3/5 p-6">
-                <h3 className="text-2xl font-bold text-secondary">{influencer.name}</h3>
-                <p className="text-sm text-primary font-medium mb-1">{influencer.role}</p>
-                <p className="text-sm text-gray-500 mb-3">Seguidores: {influencer.followers}</p>
+                <h3 className="text-2xl font-bold text-foreground">{influencer.name}</h3>
+                <p className="text-sm text-primary font-medium mb-1 dark:text-primary-foreground">{influencer.role}</p>
+                <p className="text-sm text-muted-foreground mb-3">Seguidores: {influencer.followers}</p>
                 
-                <p className="text-gray-700 mb-6">{influencer.description}</p>
+                <p className="text-card-foreground mb-6">{influencer.description}</p>
                 
                 <div className="space-y-2 mb-6">
                   <div className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <p className="text-sm text-gray-600">Utiliza o RuidCar em diagnósticos diários</p>
+                    <Check className="h-5 w-5 text-green-500 dark:text-green-400 mr-2 mt-1 flex-shrink-0" />
+                    <p className="text-sm text-muted-foreground">Utiliza o RuidCar em diagnósticos diários</p>
                   </div>
                   <div className="flex items-start">
-                    <Check className="h-5 w-5 text-green-500 mr-2 mt-1 flex-shrink-0" />
-                    <p className="text-sm text-gray-600">Recomenda para profissionais e oficinas</p>
+                    <Check className="h-5 w-5 text-green-500 dark:text-green-400 mr-2 mt-1 flex-shrink-0" />
+                    <p className="text-sm text-muted-foreground">Recomenda para profissionais e oficinas</p>
                   </div>
                 </div>
                 
