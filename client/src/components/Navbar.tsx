@@ -70,56 +70,56 @@ export default function Navbar() {
           animate={{ opacity: 1, height: "auto" }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3 }}
-          className="md:hidden bg-white"
+          className="md:hidden bg-background border-t border-border"
         >
           <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            <a href="#calculator" className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+            <a href="#calculator" className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
               Calculadora de ROI
             </a>
 
             {/* Grupo Recursos (Mobile) */}
-            <div className="border-t border-gray-100 pt-2">
-              <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <div className="border-t border-border pt-2">
+              <div className="px-3 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 {t('nav.features')}
               </div>
-              <a href="#pricing" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+              <a href="#pricing" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
                 {t('nav.features')}
               </a>
-              <a href="#specifications" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+              <a href="#specifications" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
                 {t('nav.specs')}
               </a>
             </div>
 
             {/* Grupo Credibilidade (Mobile) */}
-            <div className="border-t border-gray-100 pt-2">
-              <div className="px-3 py-1 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+            <div className="border-t border-border pt-2">
+              <div className="px-3 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Credibilidade
               </div>
-              <a href="#testimonials-gallery" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+              <a href="#testimonials-gallery" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
                 {t('nav.testimonials')}
               </a>
-              <a href="#influencers" className="block px-4 py-2 text-secondary hover:bg-gray-100 rounded-md ml-2">
+              <a href="#influencers" className="block px-4 py-2 text-secondary hover:bg-accent rounded-md ml-2">
                 {t('recognition.title')}
               </a>
             </div>
 
-            <a href="#success" className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+            <a href="#success" className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
               {t('roi.title')}
             </a>
 
             <Link href="/blog">
-              <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+              <a className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
                 Blog
               </a>
             </Link>
 
             <Link href="/map">
-              <a className="block px-3 py-2 text-secondary hover:bg-gray-100 rounded-md">
+              <a className="block px-3 py-2 text-secondary hover:bg-accent rounded-md">
                 {t('nav.about')}
               </a>
             </Link>
 
-            <a href="#contact" className="block px-3 py-2 bg-primary text-white rounded-md">
+            <a href="#contact" className="block px-3 py-2 bg-primary text-primary-foreground rounded-md">
               {t('nav.contact')}
             </a>
           </div>

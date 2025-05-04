@@ -32,9 +32,9 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="pt-6 pb-16 md:pt-6 md:pb-24 bg-gradient-to-br from-neutral-light to-white relative overflow-hidden">
+    <section className="pt-6 pb-16 md:pt-6 md:pb-24 bg-background relative overflow-hidden">
       {/* Frase bíblica no topo */}
-      <div className="w-full bg-gradient-to-r from-secondary/5 via-secondary/10 to-secondary/5 mb-8">
+      <div className="w-full bg-muted mb-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
             <p className="text-secondary/80 italic text-sm font-serif">
@@ -51,16 +51,16 @@ export default function HeroSection() {
         {/* Cabeçalho principal */}
         <div className="text-center mb-10">
           <motion.h1 
-            className="text-4xl md:text-5xl font-bold text-secondary leading-tight mb-4"
+            className="text-4xl md:text-5xl font-bold text-foreground leading-tight mb-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-orange-500">RUIDCAR:</span> {t('hero.title').split(':')[1]}
+            <span className="text-primary">RUIDCAR:</span> {t('hero.title').split(':')[1]}
           </motion.h1>
           
           <motion.h2 
-            className="text-xl md:text-2xl text-secondary/80 max-w-4xl mx-auto"
+            className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -84,13 +84,13 @@ export default function HeroSection() {
               
               {/* Badge "Homologado" */}
               <div className="mt-3 flex items-center justify-start gap-4">
-                <div className="bg-blue-50 text-blue-700 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
-                  <Award className="w-4 h-4 mr-1 text-blue-500" />
+                <div className="bg-accent text-accent-foreground/90 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
+                  <Award className="w-4 h-4 mr-1 text-primary" />
                   {t('vsl.badges.volkswagen')}
                 </div>
                 
-                <div className="bg-green-50 text-green-700 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
-                  <CheckCircle className="w-4 h-4 mr-1 text-green-500" />
+                <div className="bg-accent text-accent-foreground/90 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
+                  <CheckCircle className="w-4 h-4 mr-1 text-primary" />
                   {t('vsl.badges.workshops')}
                 </div>
               </div>
@@ -117,13 +117,13 @@ export default function HeroSection() {
           {/* Benefícios e métricas */}
           <div className="lg:col-span-4">
             <motion.div 
-              className="space-y-6 bg-white rounded-xl p-6 shadow-sm border border-gray-100"
+              className="space-y-6 bg-card rounded-xl p-6 shadow-sm border border-border"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
             >
               <motion.h3 
-                className="text-xl font-bold text-secondary mb-4"
+                className="text-xl font-bold text-card-foreground mb-4"
                 variants={itemVariants}
               >
                 {t('hero.results.title')}
@@ -134,21 +134,21 @@ export default function HeroSection() {
                 variants={itemVariants}
               >
                 <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-secondary">{t('hero.results.diagnose.label')}</p>
+                  <p className="text-sm text-muted-foreground">{t('hero.results.diagnose.label')}</p>
                   <p className="text-3xl font-bold text-primary">{t('hero.results.diagnose.value')}</p>
-                  <p className="text-xs text-secondary/70">{t('hero.results.diagnose.comparison')}</p>
+                  <p className="text-xs text-muted-foreground">{t('hero.results.diagnose.comparison')}</p>
                 </div>
                 
                 <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-secondary">{t('hero.results.revenue.label')}</p>
+                  <p className="text-sm text-muted-foreground">{t('hero.results.revenue.label')}</p>
                   <p className="text-3xl font-bold text-primary">{t('hero.results.revenue.value')}</p>
-                  <p className="text-xs text-secondary/70">{t('hero.results.revenue.description')}</p>
+                  <p className="text-xs text-muted-foreground">{t('hero.results.revenue.description')}</p>
                 </div>
                 
                 <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-secondary">{t('hero.results.conversion.label')}</p>
+                  <p className="text-sm text-muted-foreground">{t('hero.results.conversion.label')}</p>
                   <p className="text-3xl font-bold text-primary">{t('hero.results.conversion.value')}</p>
-                  <p className="text-xs text-secondary/70">{t('hero.results.conversion.description')}</p>
+                  <p className="text-xs text-muted-foreground">{t('hero.results.conversion.description')}</p>
                 </div>
               </motion.div>
               
