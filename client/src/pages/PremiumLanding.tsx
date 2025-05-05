@@ -119,7 +119,7 @@ export default function PremiumLanding() {
           variants={itemVariants}
         >
           <motion.a 
-            href="/landing" 
+            href="/home" 
             className="premium-button button-buy"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
