@@ -159,7 +159,7 @@ export default function HeroSection() {
                   as="a" 
                   href="#calculator"
                   className="w-full"
-                  variant="gradient"
+                  variant="golden"
                 >
                   {t('hero.cta.calculator')}
                 </StarBorder>

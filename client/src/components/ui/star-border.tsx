@@ -21,7 +21,7 @@ export function StarBorder<T extends ElementType = "button">({
   ...props
 }: StarBorderProps<T> & Omit<ComponentPropsWithoutRef<T>, keyof StarBorderProps<T>>) {
   const Component = as || "button"
-  const defaultColor = color || "hsl(25, 95%, 53%)" // Laranja por padrão
+  const defaultColor = color || "hsl(var(--primary))" // Laranja padrão do site
   const [isHovered, setIsHovered] = useState(false);
 
   // Obter o estilo com base na variante
@@ -31,51 +31,52 @@ export function StarBorder<T extends ElementType = "button">({
         return {
           container: cn(
             "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
-            "transition-all duration-300 ease-out",
-            "animate-scale-up"
+            "transition-all duration-300 ease-out hover:scale-[1.02]",
           ),
           inner: cn(
             "relative z-1 border text-center text-base font-medium rounded-[20px]",
-            "bg-gradient-to-b from-amber-100 via-yellow-400 to-amber-300",
-            "text-black shadow-md py-4 px-8",
-            "border-amber-500/80 animate-pulse-soft",
-            "dark:from-amber-300 dark:via-amber-500 dark:to-amber-600"
+            "bg-gradient-to-b from-amber-50 via-amber-200 to-amber-100",
+            "text-amber-800 shadow-md py-4 px-8",
+            "border-amber-400/30 hover:border-amber-500/50",
+            "transition-all duration-300",
+            "dark:from-slate-800 dark:via-amber-900/30 dark:to-slate-800 dark:text-amber-300"
           ),
-          icon: <Sparkles className="w-4 h-4 ml-2 inline-block" />,
+          icon: <ChevronRight className="w-4 h-4 ml-2 inline-block transition-transform duration-300 transform group-hover:translate-x-1" />,
         };
       case "gradient":
         return {
           container: cn(
             "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
-            "transition-all duration-300 ease-out hover:scale-[1.03]",
-            "animate-scale-up"
+            "transition-all duration-300 ease-out hover:scale-[1.02]",
+            "group"
           ),
           inner: cn(
             "relative z-1 text-center text-base font-medium py-4 px-8 rounded-[20px]",
-            "bg-gradient-to-r from-orange-500 via-orange-400 to-amber-500 animate-shimmer bg-[length:200%_100%]",
+            "bg-gradient-to-r from-orange-500 to-orange-600",
             "text-white shadow-lg border border-orange-400/20",
-            "transition-all duration-300"
+            "transition-all duration-300 hover:shadow-md"
           ),
-          icon: <ChevronRight className="w-5 h-5 ml-2 inline-block transition-transform duration-300 transform group-hover:translate-x-1" />,
+          icon: <ChevronRight className="w-4 h-4 ml-2 inline-block transition-transform duration-300 transform group-hover:translate-x-1" />,
         };
       case "premium":
         return {
           container: cn(
             "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
-            "transition-all duration-300 ease-out hover:scale-[1.02]",
-            "group animate-scale-up"
+            "transition-all duration-500 ease-out hover:scale-[1.02]",
+            "group"
           ),
           inner: cn(
             "relative z-1 text-center text-base font-medium py-4 px-8 rounded-[20px]",
-            "border border-orange-500/30 shadow-xl",
-            "bg-gradient-to-b from-slate-50 to-slate-200 text-slate-900",
-            "dark:from-slate-800 dark:to-slate-900 dark:text-white dark:border-orange-500/20",
-            "transition-all duration-500 animate-premium-glow",
-            "hover:shadow-orange-500/20 hover:border-orange-500/40"
+            "border shadow-lg",
+            "bg-gradient-to-b from-white to-slate-100 text-orange-600",
+            "dark:from-slate-800 dark:to-slate-900 dark:text-orange-400",
+            "border-orange-400/30 dark:border-orange-500/20",
+            "transition-all duration-300",
+            "hover:border-orange-500/50 dark:hover:border-orange-400/40",
           ),
           overlay: cn(
-            "absolute inset-0 -z-10 rounded-[20px] blur-sm opacity-75",
-            "bg-gradient-to-r from-orange-600/30 via-amber-500/30 to-orange-600/30 animate-shimmer bg-[length:200%_100%]"
+            "absolute inset-0 -z-10 rounded-[20px] opacity-60",
+            "bg-gradient-to-r from-orange-500/10 via-orange-400/10 to-orange-500/10"
           ),
           shine: cn(
             "absolute inset-0 w-full h-full",
@@ -145,7 +146,7 @@ export function StarBorder<T extends ElementType = "button">({
       <div className={style.inner}>
         <span className="flex items-center justify-center">
           {variant === "premium" && (
-            <Sparkles className="w-4 h-4 mr-2 text-amber-500 animate-pulse-soft" />
+            <Sparkles className="w-4 h-4 mr-2 text-orange-500" />
           )}
           {children || "Quero Faturar Mais"}
           {style.icon}
