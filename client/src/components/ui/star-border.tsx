@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils"
-import { ElementType, ComponentPropsWithoutRef } from "react"
+import { ElementType, ComponentPropsWithoutRef, useState } from "react"
+import { ArrowRight, ChevronRight, Sparkles } from "lucide-react"
 
 interface StarBorderProps<T extends ElementType> {
   as?: T
@@ -7,6 +8,7 @@ interface StarBorderProps<T extends ElementType> {
   speed?: string
   className?: string
   children: React.ReactNode
+  variant?: "golden" | "gradient" | "premium" | "default"
 }
 
 export function StarBorder<T extends ElementType = "button">({
@@ -14,47 +16,141 @@ export function StarBorder<T extends ElementType = "button">({
   className,
   color,
   speed = "12s",
+  variant = "premium",
   children,
   ...props
 }: StarBorderProps<T> & Omit<ComponentPropsWithoutRef<T>, keyof StarBorderProps<T>>) {
   const Component = as || "button"
   const defaultColor = color || "hsl(25, 95%, 53%)" // Laranja por padrão
+  const [isHovered, setIsHovered] = useState(false);
+
+  // Obter o estilo com base na variante
+  const getVariantStyle = () => {
+    switch (variant) {
+      case "golden":
+        return {
+          container: cn(
+            "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
+            "transition-all duration-300 ease-out",
+            "animate-scale-up"
+          ),
+          inner: cn(
+            "relative z-1 border text-center text-base font-medium rounded-[20px]",
+            "bg-gradient-to-b from-amber-100 via-yellow-400 to-amber-300",
+            "text-black shadow-md py-4 px-8",
+            "border-amber-500/80 animate-pulse-soft",
+            "dark:from-amber-300 dark:via-amber-500 dark:to-amber-600"
+          ),
+          icon: <Sparkles className="w-4 h-4 ml-2 inline-block" />,
+        };
+      case "gradient":
+        return {
+          container: cn(
+            "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
+            "transition-all duration-300 ease-out hover:scale-[1.03]",
+            "animate-scale-up"
+          ),
+          inner: cn(
+            "relative z-1 text-center text-base font-medium py-4 px-8 rounded-[20px]",
+            "bg-gradient-to-r from-orange-500 via-orange-400 to-amber-500 animate-shimmer bg-[length:200%_100%]",
+            "text-white shadow-lg border border-orange-400/20",
+            "transition-all duration-300"
+          ),
+          icon: <ChevronRight className="w-5 h-5 ml-2 inline-block transition-transform duration-300 transform group-hover:translate-x-1" />,
+        };
+      case "premium":
+        return {
+          container: cn(
+            "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
+            "transition-all duration-300 ease-out hover:scale-[1.02]",
+            "group animate-scale-up"
+          ),
+          inner: cn(
+            "relative z-1 text-center text-base font-medium py-4 px-8 rounded-[20px]",
+            "border border-orange-500/30 shadow-xl",
+            "bg-gradient-to-b from-slate-50 to-slate-200 text-slate-900",
+            "dark:from-slate-800 dark:to-slate-900 dark:text-white dark:border-orange-500/20",
+            "transition-all duration-500 animate-premium-glow",
+            "hover:shadow-orange-500/20 hover:border-orange-500/40"
+          ),
+          overlay: cn(
+            "absolute inset-0 -z-10 rounded-[20px] blur-sm opacity-75",
+            "bg-gradient-to-r from-orange-600/30 via-amber-500/30 to-orange-600/30 animate-shimmer bg-[length:200%_100%]"
+          ),
+          shine: cn(
+            "absolute inset-0 w-full h-full",
+            "before:absolute before:top-0 before:left-[-100%] before:z-[3] before:block",
+            "before:w-1/2 before:h-full before:skew-x-[-25deg]",
+            "before:bg-gradient-to-r before:from-transparent before:via-white/10 before:to-transparent",
+            "group-hover:before:animate-slide-in overflow-hidden rounded-[20px]"
+          ),
+          icon: <ArrowRight className="w-4 h-4 ml-2 inline-block transition-transform duration-300 transform group-hover:translate-x-1" />,
+        };
+      default:
+        return {
+          container: cn(
+            "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
+            "transition-all duration-300 ease-out"
+          ),
+          inner: cn(
+            "relative z-1 border text-foreground text-center text-base py-4 px-6 rounded-[20px]",
+            "bg-gradient-to-b from-slate-200 to-slate-300 border-orange-500/40",
+            "dark:from-slate-800 dark:to-slate-900 dark:border-orange-400/50"
+          ),
+        };
+    }
+  };
+
+  const style = getVariantStyle();
 
   return (
     <Component 
-      className={cn(
-        "relative inline-block py-[1px] overflow-hidden rounded-[20px]",
-        className
-      )} 
+      className={cn(style.container, className)} 
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
       {...props}
     >
-      <div
-        className={cn(
-          "absolute w-[300%] h-[50%] bottom-[-11px] right-[-250%] rounded-full animate-star-movement-bottom z-0",
-          "opacity-40 dark:opacity-80" 
-        )}
-        style={{
-          background: `radial-gradient(circle, ${defaultColor}, transparent 15%)`,
-          animationDuration: speed,
-        }}
-      />
-      <div
-        className={cn(
-          "absolute w-[300%] h-[50%] top-[-10px] left-[-250%] rounded-full animate-star-movement-top z-0",
-          "opacity-40 dark:opacity-80"
-        )}
-        style={{
-          background: `radial-gradient(circle, ${defaultColor}, transparent 15%)`,
-          animationDuration: speed,
-        }}
-      />
-      <div className={cn(
-        "relative z-1 border text-foreground text-center text-base py-4 px-6 rounded-[20px]",
-        "bg-gradient-to-b from-slate-200 to-slate-300 border-orange-500/40",
-        "dark:from-slate-800 dark:to-slate-900 dark:border-orange-400/50"
-      )}>
-        {children || "Quero Faturar Mais"}
+      {variant === "default" && (
+        <>
+          <div
+            className={cn(
+              "absolute w-[300%] h-[50%] bottom-[-11px] right-[-250%] rounded-full animate-star-movement-bottom z-0",
+              "opacity-40 dark:opacity-80" 
+            )}
+            style={{
+              background: `radial-gradient(circle, ${defaultColor}, transparent 15%)`,
+              animationDuration: speed,
+            }}
+          />
+          <div
+            className={cn(
+              "absolute w-[300%] h-[50%] top-[-10px] left-[-250%] rounded-full animate-star-movement-top z-0",
+              "opacity-40 dark:opacity-80"
+            )}
+            style={{
+              background: `radial-gradient(circle, ${defaultColor}, transparent 15%)`,
+              animationDuration: speed,
+            }}
+          />
+        </>
+      )}
+
+      {variant === "premium" && (
+        <>
+          <div className={style.overlay}></div>
+          <div className={style.shine}></div>
+        </>
+      )}
+
+      <div className={style.inner}>
+        <span className="flex items-center justify-center">
+          {variant === "premium" && (
+            <Sparkles className="w-4 h-4 mr-2 text-amber-500 animate-pulse-soft" />
+          )}
+          {children || "Quero Faturar Mais"}
+          {style.icon}
+        </span>
       </div>
     </Component>
-  )
+  );
 }

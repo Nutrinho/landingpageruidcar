@@ -106,7 +106,7 @@ export default function HeroSection() {
                   as="a" 
                   href="#contact"
                   className="w-full text-lg font-medium"
-                  color="hsl(25, 95%, 53%)"
+                  variant="premium"
                 >
                   {t('hero.cta.demo')}
                 </StarBorder>
@@ -159,7 +159,7 @@ export default function HeroSection() {
                   as="a" 
                   href="#calculator"
                   className="w-full"
-                  color="hsl(25, 95%, 53%)"
+                  variant="gradient"
                 >
                   {t('hero.cta.calculator')}
                 </StarBorder>
