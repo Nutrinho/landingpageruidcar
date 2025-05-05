@@ -118,21 +118,25 @@ export default function PremiumLanding() {
           className="buttons-container"
           variants={itemVariants}
         >
-          <motion.button 
+          <motion.a 
+            href="/landing" 
             className="premium-button button-buy"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
           >
             {t('premium.buy', 'Compre')}
-          </motion.button>
+          </motion.a>
           
-          <motion.button 
+          <motion.a 
+            href="https://localize.ruidcar.com.br" 
+            target="_blank" 
+            rel="noopener noreferrer"
             className="premium-button button-locate"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
           >
             {t('premium.locate', 'Localize')}
-          </motion.button>
+          </motion.a>
         </motion.div>
       </motion.div>
     </div>
