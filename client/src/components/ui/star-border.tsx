@@ -49,7 +49,7 @@ export function StarBorder<T extends ElementType = "button">({
         }}
       />
       <div className={cn(
-        "relative z-1 border text-foreground text-center text-base py-4 px-6">Quero faturar mais rounded-[20px]",
+        "relative z-1 border text-foreground text-center text-base py-4 px-6 rounded-[20px]",
         "bg-gradient-to-b from-slate-200 to-slate-300 border-orange-500/40",
         "dark:from-slate-800 dark:to-slate-900 dark:border-orange-400/50"
       )}>
