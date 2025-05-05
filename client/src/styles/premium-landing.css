@@ -30,15 +30,27 @@
   animation: fadeIn 1.5s ease-in-out;
 }
 
-.premium-title {
-  font-family: 'Inter', 'Montserrat', sans-serif;
-  font-weight: 700;
-  font-size: 4rem;
-  line-height: 1.1;
-  color: white;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.02em;
+.logo-container {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.premium-logo {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  0% {
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+  }
+  100% {
+    filter: drop-shadow(0 4px 20px rgba(255, 102, 0, 0.7));
+  }
 }
 
 .premium-subtitle {
@@ -77,29 +89,30 @@
 }
 
 .button-buy {
-  background-color: #1947E5;
+  background-color: #FF6600; /* Cor laranja do logo RuidCar */
   color: white;
   border: none;
-  box-shadow: 0 4px 15px rgba(25, 71, 229, 0.25);
+  box-shadow: 0 4px 15px rgba(255, 102, 0, 0.25);
 }
 
 .button-buy:hover {
-  background-color: #1039C0;
+  background-color: #E05A00;
   transform: translateY(-2px);
-  box-shadow: 0 7px 20px rgba(25, 71, 229, 0.3);
+  box-shadow: 0 7px 20px rgba(255, 102, 0, 0.45);
 }
 
 .button-locate {
-  background-color: transparent;
+  background-color: rgba(51, 51, 51, 0.7); /* Cor cinza escuro semitransparente, similar à parte cinza do logo */
   color: white;
-  border: 2px solid #fff;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(51, 51, 51, 0.9);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
 }
 
 .button-locate:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(51, 51, 51, 0.9);
   transform: translateY(-2px);
-  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.25);
+  border-color: white;
 }
 
 /* Button animation */
@@ -168,8 +181,8 @@
 
 /* Responsive styles */
 @media (max-width: 768px) {
-  .premium-title {
-    font-size: 3rem;
+  .premium-logo {
+    max-width: 260px;
   }
   
   .premium-subtitle {
@@ -191,11 +204,12 @@
 }
 
 @media (max-width: 480px) {
-  .premium-title {
-    font-size: 2.5rem;
+  .premium-logo {
+    max-width: 220px;
   }
   
   .premium-subtitle {
     font-size: 1.1rem;
+    margin-bottom: 2rem;
   }
 }

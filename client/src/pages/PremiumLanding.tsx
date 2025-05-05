@@ -3,8 +3,9 @@ import '../styles/premium-landing.css';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-// Import the video using the correct path
+// Import the video and logo
 import backgroundVideo from '../assets/videos/ruidcar-bg.mp4';
+import logoImage from '../assets/logo.png';
 
 export default function PremiumLanding() {
   const { t } = useTranslation();
@@ -95,12 +96,16 @@ export default function PremiumLanding() {
         initial="hidden"
         animate={isVideoLoaded ? "visible" : "hidden"}
       >
-        <motion.h1 
-          className="premium-title"
+        <motion.div 
+          className="logo-container"
           variants={itemVariants}
         >
-          {t('premium.title', 'RuidCar Diagnostic Pro')}
-        </motion.h1>
+          <img 
+            src={logoImage} 
+            alt="RuidCar" 
+            className="premium-logo" 
+          />
+        </motion.div>
         
         <motion.p 
           className="premium-subtitle"
