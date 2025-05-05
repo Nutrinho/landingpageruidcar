@@ -24,7 +24,7 @@ const resources = {
         title: 'RuidCar: A Tecnologia Patenteada que Dobra o Faturamento da Sua Oficina',
         subtitle: 'Diagnósticos precisos em 5 minutos e um novo serviço altamente lucrativo para sua oficina',
         cta: {
-          demo: 'Agende sua Demonstração Gratuita Agora!',
+          demo: 'Quero Faturar Mais',
           calculator: 'Calcule seu Potencial de Faturamento',
         },
         results: {
@@ -285,7 +285,7 @@ const resources = {
         title: 'RuidCar: The Patented Technology that Doubles Your Workshop Revenue',
         subtitle: 'Precise diagnostics in 5 minutes and a new highly profitable service for your workshop',
         cta: {
-          demo: 'Schedule Your Free Demo Now!',
+          demo: 'I Want to Earn More',
           calculator: 'Calculate Your Revenue Potential',
         },
         results: {
@@ -546,7 +546,7 @@ const resources = {
         title: 'RuidCar: La Tecnología Patentada que Duplica los Ingresos de su Taller',
         subtitle: 'Diagnósticos precisos en 5 minutos y un nuevo servicio altamente rentable para su taller',
         cta: {
-          demo: '¡Programe su Demostración Gratuita Ahora!',
+          demo: 'Quiero Ganar Más',
           calculator: 'Calcule su Potencial de Ingresos',
         },
         results: {
