@@ -9,12 +9,14 @@ import MapPage from "@/pages/MapPage";
 import LandingPage from "@/pages/LandingPage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
+import PremiumLanding from "@/pages/PremiumLanding";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={LandingPage}/>
+      <Route path="/" component={PremiumLanding}/> {/* Changed to PremiumLanding */}
       <Route path="/home" component={Home}/>
+      <Route path="/landing" component={LandingPage}/> {/* Original landing page moved to /landing */}
       <Route path="/map" component={MapPage}/>
       <Route path="/blog" component={BlogPage}/>
       <Route path="/blog/:slug" component={BlogPostPage}/>
