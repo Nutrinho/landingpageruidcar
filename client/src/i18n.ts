@@ -255,6 +255,14 @@ const resources = {
         moreInfo: 'Quero mais informações sobre o equipamento',
         moreInfoDescription: 'Saiba mais sobre as características e benefícios do RuidCar',
       },
+      
+      // Landing page premium
+      premium: {
+        title: 'RuidCar Diagnostic Pro',
+        subtitle: 'A solução definitiva para diagnóstico automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.',
+        buy: 'Compre',
+        locate: 'Localize'
+      },
     },
   },
   
@@ -508,6 +516,14 @@ const resources = {
         moreInfo: 'I want more information about the equipment',
         moreInfoDescription: 'Learn more about RuidCar features and benefits',
       },
+      
+      // Premium landing page
+      premium: {
+        title: 'RuidCar Diagnostic Pro',
+        subtitle: 'The ultimate automotive diagnostic solution that revolutionizes your workshop with precision and cutting-edge technology.',
+        buy: 'Buy Now',
+        locate: 'Find Nearby'
+      },
     },
   },
   
@@ -670,6 +686,14 @@ const resources = {
         findWorkshopDescription: 'Encuentra el taller autorizado más cercano a ti',
         moreInfo: 'Quiero más información sobre el equipo',
         moreInfoDescription: 'Conoce más sobre las características y beneficios de RuidCar',
+      },
+      
+      // Página premium de aterrizaje 
+      premium: {
+        title: 'RuidCar Diagnostic Pro',
+        subtitle: 'La solución definitiva para diagnóstico automotriz que revoluciona tu taller con precisión y tecnología de vanguardia.',
+        buy: 'Comprar',
+        locate: 'Localizar'
       }
     },
   },

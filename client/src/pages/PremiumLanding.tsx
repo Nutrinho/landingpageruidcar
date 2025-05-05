@@ -3,8 +3,8 @@ import '../styles/premium-landing.css';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-// Import the video using the assets path
-import backgroundVideo from '@assets/Video apresnetação ruidcar.mp4';
+// Import the video using the correct path
+import backgroundVideo from '../assets/videos/ruidcar-bg.mp4';
 
 export default function PremiumLanding() {
   const { t } = useTranslation();
