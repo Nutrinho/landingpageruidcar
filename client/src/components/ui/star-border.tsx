@@ -53,7 +53,7 @@ export function StarBorder<T extends ElementType = "button">({
         "bg-gradient-to-b from-slate-200 to-slate-300 border-orange-500/40",
         "dark:from-slate-800 dark:to-slate-900 dark:border-orange-400/50"
       )}>
-        {children}
+        {children || "Quero Faturar Mais"}
       </div>
     </Component>
   )
