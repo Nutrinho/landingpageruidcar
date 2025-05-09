@@ -10,8 +10,8 @@ export default function FeaturesSection() {
   const features = [
     {
       icon: <Clock className="h-6 w-6 text-primary" />,
-      title: "Diagnóstico em 5 minutos",
-      description: "Reduza para 5 minutos diagnósticos que levavam até 60 minutos pelos métodos tradicionais."
+      title: "Diagnósticos mais rápidos",
+      description: "Reduza para 5 a 30 minutos diagnósticos que levavam até 60 minutos pelos métodos tradicionais. Obs: este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso."
     },
     {
       icon: <BarChart3 className="h-6 w-6 text-primary" />,
@@ -62,7 +62,7 @@ export default function FeaturesSection() {
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Diagnósticos rápidos e precisos que aumentam sua produtividade e transformam problemas complexos em oportunidades de negócio.
+            Diagnósticos mais rápidos e mais precisos que aumentam sua produtividade e transformam problemas complexos em oportunidades de negócio.
           </motion.p>
         </div>
         

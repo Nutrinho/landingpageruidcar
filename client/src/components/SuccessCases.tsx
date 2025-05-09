@@ -164,7 +164,7 @@ export default function SuccessCases() {
                               <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
                             </svg>
                           </div>
-                          <span className="ml-3 text-card-foreground">Diagnósticos em <strong>5 minutos</strong> vs. 2+ horas no método tradicional</span>
+                          <span className="ml-3 text-card-foreground">Diagnósticos que podem durar de <strong>5 a 30 minutos</strong> vs. 2+ horas no método tradicional. Obs: este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.</span>
                         </li>
                         <li className="flex items-start">
                           <div className="flex-shrink-0 h-6 w-6 rounded-full bg-primary/20 flex items-center justify-center mt-0.5">
