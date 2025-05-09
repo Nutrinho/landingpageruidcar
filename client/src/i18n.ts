@@ -345,8 +345,8 @@ const resources = {
             description: 'Intuitive interface that doesn\'t require advanced technical knowledge',
           },
           reliable: {
-            title: 'Reliable Results',
-            description: '99% accuracy in performed diagnostics',
+            title: 'More Reliable Results',
+            description: 'Greater accuracy in diagnostics compared to traditional methods',
           },
           warranty: {
             title: '1 Year Warranty',
@@ -364,7 +364,7 @@ const resources = {
         title: 'Return on Investment',
         description: 'Our partner workshops recover their investment quickly and expand their business with an exclusive noise diagnostic service.',
         benefits: {
-          time: 'Diagnostics in <strong>5 minutes</strong> vs. 2+ hours with traditional methods',
+          time: 'Diagnostics in <strong>5 to 30 minutes*</strong> vs. 2+ hours with traditional methods. Note: this is only an estimated time based on previous service data and may vary depending on the case.',
           revenue: 'Average increase of <strong>200%</strong> in diagnostic revenue',
           conversion: 'Conversion rate of <strong>90%</strong> for additional services',
         },
@@ -544,7 +544,7 @@ const resources = {
       // Sección Hero
       hero: {
         title: 'RuidCar: La Tecnología Patentada que Duplica los Ingresos de su Taller',
-        subtitle: 'Diagnósticos precisos en 5 minutos y un nuevo servicio altamente rentable para su taller',
+        subtitle: 'Diagnósticos más precisos y un nuevo servicio altamente rentable para su taller',
         cta: {
           demo: 'Quiero Ganar Más',
           calculator: 'Calcule su Potencial de Ingresos',
@@ -552,8 +552,8 @@ const resources = {
         results: {
           title: 'Resultados comprobados:',
           diagnose: {
-            label: 'Diagnósticos en solo',
-            value: '5 minutos',
+            label: 'Diagnósticos en',
+            value: '5-30 minutos*',
             comparison: 'vs. 2+ horas con métodos tradicionales',
           },
           revenue: {
@@ -599,15 +599,15 @@ const resources = {
           },
           speed: {
             title: 'Diagnósticos Rápidos',
-            description: 'Finalice diagnósticos en 5 minutos que normalmente tomarían horas',
+            description: 'Finalice diagnósticos en 5-30 minutos* que normalmente tomarían horas',
           },
           easy: {
             title: 'Fácil de Usar',
             description: 'Interfaz intuitiva que no requiere conocimientos técnicos avanzados',
           },
           reliable: {
-            title: 'Resultados Confiables',
-            description: '99% de precisión en los diagnósticos realizados',
+            title: 'Resultados Más Confiables',
+            description: 'Mayor precisión en los diagnósticos comparado con métodos tradicionales',
           },
           warranty: {
             title: '1 Año de Garantía',

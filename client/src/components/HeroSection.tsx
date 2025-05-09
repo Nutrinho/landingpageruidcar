@@ -150,6 +150,10 @@ export default function HeroSection() {
                   <p className="text-3xl font-bold text-primary">{t('hero.results.conversion.value')}</p>
                   <p className="text-xs text-muted-foreground">{t('hero.results.conversion.description')}</p>
                 </div>
+                
+                <div className="text-xs text-muted-foreground/80 mt-2 italic">
+                  * Este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.
+                </div>
               </motion.div>
               
               <motion.div
