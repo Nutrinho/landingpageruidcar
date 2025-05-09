@@ -1,10 +1,7 @@
-// Definições para integração direta com o Trello
-// NOTA: É necessário configurar um Token e Key do Trello para uso em produção
-const TRELLO_BASE_URL = 'https://api.trello.com/1';
+import nodemailer from 'nodemailer';
 
-// Lista ID onde os cartões serão criados (pode ser obtido na URL da lista no Trello)
-// Este é um exemplo e deve ser substituído por um ID real de lista
-const TRELLO_LIST_ID = '5f8a7b3c9d4e2f1a0b8c7d6e'; 
+// Endereço de email do Trello para onde enviar os leads
+export const TRELLO_EMAIL = 'eduardo91134297+zsq4kvnmdkew6xesqnve@boards.trello.com';
 
 // Formatação de dados de contato
 interface ContactData {
@@ -18,6 +15,15 @@ interface ContactData {
   mensagem: string;
   dataEnvio: string;
   origem: string;
+}
+
+// Interface para parâmetros de email
+interface EmailParams {
+  to: string;
+  from: string;
+  subject: string;
+  text?: string;
+  html?: string;
 }
 
 /**
@@ -52,77 +58,131 @@ function formatBusinessType(businessType: string): string {
 }
 
 /**
- * Formatar os dados para descrição do cartão no Trello
- * @param data Dados formatados de contato
- * @returns String formatada para descrição do cartão
+ * Criar um transportador de email com Nodemailer
+ * Usando uma conta de serviço Gmail configurada
  */
-export function formatContactDescription(data: ContactData): string {
-  return `
-### Informações do Lead
+function createEmailTransporter() {
+  // Configuração para Gmail
+  // Nota: Em produção, essa configuração deve ser substituída por valores
+  // das variáveis de ambiente ou configurações seguras
+  const transporter = nodemailer.createTransport({
+    service: 'gmail',  // Use o serviço pré-configurado do Gmail
+    auth: {
+      user: process.env.EMAIL_USER || 'seu-email@gmail.com', // Email remetente
+      pass: process.env.EMAIL_PASSWORD || 'sua-senha-ou-app-password', // Senha ou senha de app
+    },
+    secure: true, // Usa TLS
+  });
 
-**Nome:** ${data.nome}
-**Empresa:** ${data.empresa}
-**Email:** ${data.email}
-**WhatsApp:** ${data.whatsapp}
-**Cidade:** ${data.cidade}
-**Estado:** ${data.estado}
-**Tipo de Empresa:** ${data.tipoEmpresa}
-
-### Mensagem
-${data.mensagem}
-
----
-**Data de Envio:** ${data.dataEnvio}
-**Origem:** ${data.origem}
-  `;
+  return transporter;
 }
 
 /**
- * Enviar dados do formulário para o Trello via API direta
- * Esta é uma implementação alternativa que não depende do SendGrid
+ * Enviar email usando Nodemailer
+ * @param params Parâmetros do email
+ * @returns Boolean indicando sucesso/falha
+ */
+export async function sendEmail(params: EmailParams): Promise<boolean> {
+  try {
+    // Verificar se temos as credenciais configuradas
+    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) {
+      console.log('⚠️ Credenciais de email não configuradas. Configure EMAIL_USER e EMAIL_PASSWORD nas variáveis de ambiente do Replit.');
+      console.log('📧 Simulando envio de email:');
+      console.log('- Para:', params.to);
+      console.log('- Assunto:', params.subject);
+      console.log('- Conteúdo HTML:', params.html?.substring(0, 100) + '...');
+      return false;
+    }
+    
+    // Criamos o transportador de email
+    const transporter = createEmailTransporter();
+    
+    // Configurando as opções de email
+    const mailOptions = {
+      from: params.from,
+      to: params.to,
+      subject: params.subject,
+      text: params.text || '',
+      html: params.html || '',
+    };
+    
+    // Enviando o email (com as credenciais reais)
+    await transporter.sendMail(mailOptions);
+    console.log(`✅ Email enviado com sucesso para: ${params.to}`);
+    return true;
+  } catch (error: any) {
+    console.error('❌ Erro ao enviar email:', error);
+    return false;
+  }
+}
+
+/**
+ * Formatar os dados do formulário de contato para email do Trello
+ * @param formData Dados do formulário
+ * @returns HTML formatado para o email
+ */
+export function formatContactDataForEmail(formData: any): string {
+  const data = formatContactData(formData);
+  
+  // Formatamos o título do cartão do Trello
+  const title = `Lead: ${data.nome} - ${data.empresa}`;
+  
+  // Formatamos o conteúdo do cartão
+  const content = `
+<strong>Nome:</strong> ${data.nome}<br>
+<strong>Empresa:</strong> ${data.empresa}<br>
+<strong>Email:</strong> ${data.email}<br>
+<strong>WhatsApp:</strong> ${data.whatsapp}<br>
+<strong>Cidade:</strong> ${data.cidade}<br>
+<strong>Estado:</strong> ${data.estado}<br>
+<strong>Tipo de Empresa:</strong> ${data.tipoEmpresa}<br>
+<strong>Mensagem:</strong> ${data.mensagem}<br>
+<strong>Data de Envio:</strong> ${data.dataEnvio}<br>
+<strong>Origem:</strong> ${data.origem}<br>
+  `;
+  
+  return `<h1>${title}</h1>${content}`;
+}
+
+/**
+ * Enviar dados do formulário para o Trello via email
  * @param formData Dados do formulário
  * @returns Boolean indicando sucesso/falha
  */
 export async function sendContactToTrello(formData: any): Promise<boolean> {
-  console.log('Dados do formulário processados:', formData);
-  
   try {
-    // Como não temos as credenciais do Trello configuradas,
-    // retornamos false para indicar falha no envio para o Trello
-    // Isso ativará o mecanismo de fallback para salvar no banco de dados
+    console.log('Dados do formulário processados:', formData);
     
-    // NOTA: Em um ambiente de produção, você deve:
-    // 1. Obter uma chave API e token do Trello
-    // 2. Configurar esses valores como variáveis de ambiente
-    // 3. Implementar a chamada real para a API do Trello
+    const data = formatContactData(formData);
     
-    // Simulação do que seria a implementação real
-    /*
-    const formattedData = formatContactData(formData);
-    const cardName = `Lead: ${formattedData.nome} - ${formattedData.empresa}`;
-    const cardDesc = formatContactDescription(formattedData);
+    // Formatamos o assunto do email que se tornará o título do cartão
+    const emailSubject = `Novo lead: ${data.nome} - ${data.empresa}`;
     
-    const response = await fetch(`${TRELLO_BASE_URL}/cards?key=${TRELLO_API_KEY}&token=${TRELLO_TOKEN}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: cardName,
-        desc: cardDesc,
-        idList: TRELLO_LIST_ID,
-        pos: 'top'
-      })
-    });
+    // Formatamos o conteúdo HTML do email
+    const emailContent = formatContactDataForEmail(formData);
     
-    if (!response.ok) {
-      throw new Error(`Erro na API do Trello: ${response.status}`);
+    // Configuramos o remetente do email - em produção deve ser atualizado para um email real
+    // Idealmente, use um email do seu domínio, como contato@seudominio.com.br
+    const fromEmail = process.env.EMAIL_USER || 'seu-email@gmail.com';
+    
+    // Parâmetros do email
+    const emailParams: EmailParams = {
+      to: TRELLO_EMAIL,
+      from: fromEmail,
+      subject: emailSubject,
+      html: emailContent
+    };
+    
+    // Enviamos o email
+    const result = await sendEmail(emailParams);
+    
+    if (result) {
+      console.log('Email enviado com sucesso para o Trello');
+    } else {
+      console.log('Falha ao enviar email para o Trello. Os dados foram salvos no banco de dados.');
     }
     
-    return true;
-    */
-    
-    // Para agora, vamos simular a falha para manter o comportamento esperado
-    console.log('Envio direto para Trello: Falha (simulada - API não configurada)');
-    return false;
+    return result;
   } catch (error) {
     console.error('Erro ao enviar contato para o Trello:', error);
     return false;
