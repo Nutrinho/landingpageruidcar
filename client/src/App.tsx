@@ -30,17 +30,18 @@ function Router() {
 function App() {
   // Inicializa a detecção de país por IP quando o app é carregado
   useEffect(() => {
-    // Inicia a detecção de país por IP
-    initIPGeoLocation();
-    
-    // Adiciona um listener para quando o DOM for completamente carregado
-    window.addEventListener('load', () => {
-      // Reaplica a detecção de país após o carregamento completo
-      // Isso garante que todos os elementos do DOM estão disponíveis
+    try {
+      // Inicia a detecção de país por IP de forma mais segura
       setTimeout(() => {
-        initIPGeoLocation();
-      }, 1000); // Espera 1 segundo para garantir que tudo esteja renderizado
-    });
+        if (typeof window !== 'undefined') {
+          initIPGeoLocation().catch(err => {
+            console.error("Erro ao inicializar geolocalização IP:", err);
+          });
+        }
+      }, 1500); // Damos um tempo maior para o DOM carregar completamente
+    } catch (error) {
+      console.error("Erro no useEffect de geolocalização:", error);
+    }
   }, []);
 
   return (
