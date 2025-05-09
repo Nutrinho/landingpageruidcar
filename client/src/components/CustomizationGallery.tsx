@@ -16,6 +16,19 @@ import magentaImage2 from "../assets/colors/FEABDC31-14F6-4D7D-9493-BCCBB11882F6
 import blackRedImage from "../assets/colors/8062a636-0a9a-4483-b7b3-0b7483d2fe8d.jpg";
 import orangeImage from "../assets/colors/930442FB-A0D2-4FF0-A6FC-53754CB3E1B5.jpg";
 
+// Novas imagens
+import orangeImage2 from "../assets/colors/continental_orange1.jpg";
+import orangeImage3 from "../assets/colors/continental_orange2.jpg";
+import whiteImage1 from "../assets/colors/white1.jpg";
+import whiteImage2 from "../assets/colors/white2.jpg";
+import blackAndWhiteImage1 from "../assets/colors/black_white1.jpg";
+import blackAndWhiteImage2 from "../assets/colors/black_white2.jpg";
+import magentaImage3 from "../assets/colors/magenta3.jpg";
+import redImage4 from "../assets/colors/red4.jpg";
+import redImage5 from "../assets/colors/red5.jpg";
+import panelImage from "../assets/colors/control_panel.jpg";
+import oscillatorsImage from "../assets/colors/oscillators.jpg";
+
 interface ColorOption {
   name: string;
   color: string;
@@ -38,7 +51,8 @@ export default function CustomizationGallery() {
       color: "#E0336F",
       examples: [
         { src: magentaImage, alt: "RuidCar na cor Magenta - Vista frontal" },
-        { src: magentaImage2, alt: "RuidCar na cor Magenta - Vista lateral" }
+        { src: magentaImage2, alt: "RuidCar na cor Magenta - Vista lateral" },
+        { src: magentaImage3, alt: "RuidCar na cor Magenta - Enviado para Rio Grande do Sul" }
       ]
     },
     {
@@ -47,7 +61,9 @@ export default function CustomizationGallery() {
       examples: [
         { src: redImage1, alt: "RuidCar na cor Vermelho - Múltiplas unidades" },
         { src: redImage2, alt: "RuidCar na cor Vermelho - Vista frontal detalhada" },
-        { src: redImage3, alt: "RuidCar na cor Vermelho - Vista em close" }
+        { src: redImage3, alt: "RuidCar na cor Vermelho - Vista em close" },
+        { src: redImage4, alt: "RuidCar na cor Vermelho - Enviado para Belém/PA" },
+        { src: redImage5, alt: "RuidCar na cor Vermelho - Modelo com degraus" }
       ]
     },
     {
@@ -61,7 +77,19 @@ export default function CustomizationGallery() {
       name: "Laranja",
       color: "#F7941D",
       examples: [
-        { src: orangeImage, alt: "RuidCar na cor Laranja" }
+        { src: orangeImage, alt: "RuidCar na cor Laranja - Vista padrão" },
+        { src: orangeImage2, alt: "RuidCar na cor Laranja - Modelo Continental" },
+        { src: orangeImage3, alt: "RuidCar na cor Laranja - Modelo Continental vista completa" }
+      ]
+    },
+    {
+      name: "Branco",
+      color: "#FFFFFF",
+      examples: [
+        { src: whiteImage1, alt: "RuidCar na cor Branca - Vista painel" },
+        { src: whiteImage2, alt: "RuidCar na cor Branca - Vista superior" },
+        { src: blackAndWhiteImage1, alt: "RuidCar na cor Branca e Preta - Vista frontal" },
+        { src: blackAndWhiteImage2, alt: "RuidCar na cor Branca e Preta - Vista completa" }
       ]
     },
     {
@@ -69,6 +97,15 @@ export default function CustomizationGallery() {
       color: "#5A5A5A",
       examples: [
         { src: greyImage, alt: "RuidCar na cor Cinza" }
+      ]
+    },
+    {
+      name: "Painéis",
+      color: "#3E3E3E",
+      examples: [
+        { src: panelImage, alt: "Painel elétrico do RuidCar" },
+        { src: oscillatorsImage, alt: "Sistema de osciladores do RuidCar" },
+        { src: supportImage, alt: "Cavaletes de apoio do RuidCar" }
       ]
     }
   ];
@@ -166,6 +203,10 @@ export default function CustomizationGallery() {
               <div className="space-y-3">
                 <p className="text-muted-foreground">
                   {t('customization.description', 'O RuidCar pode ser personalizado na cor da sua empresa, criando identidade visual e tornando-o um diferencial em seu negócio.')}
+                </p>
+                
+                <p className="text-muted-foreground text-sm mt-2">
+                  {t('customization.continental', '* Modelos especiais como o "RuidCar Continental" estão disponíveis para parceiros selecionados.')}
                 </p>
                 
                 <div className="flex flex-wrap gap-3 mt-4">
