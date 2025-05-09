@@ -22,8 +22,7 @@ import {
 import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
-import { detectUserLocation, getContactInfoForLocation } from '@/lib/locationDetector';
-import { detectCountryByIP, getWhatsAppInfoByCountry } from '@/lib/ipGeoLocation';
+import { detectLocationSafe, getContactInfoSafe } from '@/lib/safeGeoLocation';
 
 // Esquema de validação do formulário
 const contactFormSchema = z.object({
@@ -47,53 +46,47 @@ export default function ContactForm() {
   const { i18n, t } = useTranslation();
   const [isBrazil, setIsBrazil] = useState(true);
   
-  // Detecta a localização do usuário usando nossa biblioteca especializada
+  // Detecta a localização do usuário usando método seguro para produção
   useEffect(() => {
-    const detectLocation = async () => {
-      if (typeof window !== 'undefined' && window.navigator) {
-        // 1. Primeiro tenta usar o idioma do i18n
-        const currentLang = (i18n.language || '').toLowerCase();
-        console.log('Idioma atual i18n (ContactForm):', currentLang);
-        
-        if (currentLang && (currentLang.startsWith('pt') || currentLang.includes('br'))) {
-          console.log('Brasileiro detectado via i18n:', true);
-          setIsBrazil(true);
-          return;
-        }
-        
-        if (currentLang && currentLang.startsWith('es')) {
-          console.log('Idioma espanhol detectado via i18n - internacional:', true);
-          setIsBrazil(false);
-          return;
-        }
-        
-        // 2. Tenta através da detecção de IP (mais preciso)
-        try {
-          const countryCode = await detectCountryByIP();
-          console.log('IP Geolocation - Country Code:', countryCode);
-          
-          if (countryCode) {
-            const isBR = countryCode === 'BR';
-            console.log('Brasil detectado via IP:', isBR);
-            setIsBrazil(isBR);
-            return;
-          }
-        } catch (error) {
-          console.error('Erro na detecção por IP:', error);
-        }
-        
-        // 3. Fallback para detecção baseada no navegador
-        const locationInfo = detectUserLocation();
-        console.log('Informações de localização do navegador:', locationInfo);
-        setIsBrazil(locationInfo.fromBrazil);
+    try {
+      // 1. Primeiro tenta usar o idioma do i18n (método mais seguro)
+      const currentLang = (i18n.language || '').toLowerCase();
+      console.log('Idioma atual i18n (ContactForm):', currentLang);
+      
+      if (currentLang && (currentLang.startsWith('pt') || currentLang.includes('br'))) {
+        console.log('Brasileiro detectado via i18n:', true);
+        setIsBrazil(true);
+        return;
       }
-    };
-    
-    detectLocation();
+      
+      if (currentLang && currentLang.startsWith('es')) {
+        console.log('Idioma espanhol detectado via i18n - internacional:', true);
+        setIsBrazil(false);
+        return;
+      }
+      
+      // 2. Usa o detector seguro como fallback
+      const { isBrazil: fromBrazil } = detectLocationSafe();
+      console.log('Localização detectada via método seguro (ContactForm):', { fromBrazil });
+      setIsBrazil(fromBrazil);
+      
+    } catch (error) {
+      // Em caso de erro, usar Brasil como default
+      console.error('Erro ao detectar localização no ContactForm:', error);
+      setIsBrazil(true);
+    }
   }, [i18n.language]);
   
-  // Obter informações de contato baseadas na localização usando nossa biblioteca
-  const info = getContactInfoForLocation(isBrazil);
+  // Obter informações de contato seguras baseadas na localização
+  const contactInfo = getContactInfoSafe(isBrazil);
+  
+  // Compatibilidade com a interface antiga
+  const info = {
+    whatsapp: contactInfo.whatsapp,
+    whatsappLink: contactInfo.whatsappLink,
+    email: contactInfo.email,
+    address: "Lebón Régis, SC - " + (isBrazil ? "Brasil" : "Brazil")
+  };
 
   // Mutation para salvar mensagem de contato
   const contactMutation = useMutation({

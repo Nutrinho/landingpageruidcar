@@ -23,8 +23,8 @@ export const BRAZIL_WHATSAPP = {
 };
 
 export const INTERNATIONAL_WHATSAPP = {
-  number: "(49) 9 9161-2478",
-  link: "https://wa.me/5549991612478",
+  number: "+55 49 8886-2954",
+  link: "https://wa.me/5549988862954",
   displayEmail: false
 };
 

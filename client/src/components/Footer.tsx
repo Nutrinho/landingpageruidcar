@@ -3,40 +3,33 @@ import { Link } from "wouter";
 import { Facebook, Instagram, Youtube, Phone, Mail, MapPin, Globe, ArrowRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { detectCountryByIP } from "@/lib/ipGeoLocation";
+import { detectLocationSafe, getContactInfoSafe } from "@/lib/safeGeoLocation";
 
 export default function Footer() {
   const [isBrazil, setIsBrazil] = useState(true);
   const [langSelection, setLangSelection] = useState<'pt' | 'en'>('pt');
 
-  // Detecção de país combinando IP e idioma do navegador
+  // Detecção de localização simplificada e segura para produção
   useEffect(() => {
-    const detectLocation = async () => {
-      try {
-        // Tenta detectar o país usando IP (mais preciso)
-        const countryCode = await detectCountryByIP();
-        if (countryCode) {
-          const fromBrazil = countryCode === 'BR';
-          console.log('País detectado via IP:', countryCode, 'Brasil?', fromBrazil);
-          setIsBrazil(fromBrazil);
-          setLangSelection(fromBrazil ? 'pt' : 'en');
-          return;
-        }
-      } catch (error) {
-        console.error('Erro ao detectar país por IP no Footer:', error);
-      }
-
-      // Fallback: Verifica se o idioma do navegador é português
-      const userLang = navigator.language || navigator.languages?.[0] || '';
-      const fromBrazil = userLang.startsWith('pt') || userLang.includes('BR');
-      console.log('Idioma detectado no navegador:', userLang, 'Brasil?', fromBrazil);
+    try {
+      // Usa a versão segura da detecção de localização
+      const { isBrazil: fromBrazil } = detectLocationSafe();
+      console.log('Localização detectada (modo seguro):', { fromBrazil });
+      
+      // Atualiza o estado com base na detecção
       setIsBrazil(fromBrazil);
       setLangSelection(fromBrazil ? 'pt' : 'en');
-    };
-
-    detectLocation();
+    } catch (error) {
+      // Fallback para Brasil em caso de erro
+      console.error('Erro ao detectar localização no Footer:', error);
+      setIsBrazil(true);
+      setLangSelection('pt');
+    }
   }, []);
 
+  // Informações de contato seguras
+  const safeContactInfo = getContactInfoSafe(isBrazil);
+  
   // Dados de contato com base na localização
   const contactInfo = {
     brazil: {
@@ -46,8 +39,8 @@ export default function Footer() {
       address: "Lebón Régis, SC - Brasil"
     },
     international: {
-      whatsapp: "(49) 9 9161-2478",
-      whatsappLink: "https://wa.me/5549991612478",
+      whatsapp: "+55 49 8886-2954",
+      whatsappLink: "https://wa.me/5549988862954",
       email: "vendas@ruidcar.com.br",
       address: "Lebón Régis, SC - Brazil"
     }
