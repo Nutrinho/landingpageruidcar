@@ -27,9 +27,9 @@ export default function InfluencersSection() {
       id: 2,
       name: "Guilherme da Tonimek",
       image: guilhermeImg,
-      role: "Mecânico e Influenciador",
+      role: "Especialista em Lanternagem e Influenciador",
       followers: "450K+",
-      description: "Especialista em diagnóstico automotivo e um dos principais nomes da mecânica no Brasil. Recomenda o RuidCar como ferramenta essencial para oficinas modernas.",
+      description: "Especialista em lanternagem que identificou a necessidade de um equipamento como o RuidCar para solucionar problemas de ruídos automotivos com maior precisão. Um dos principais nomes do setor no Brasil, recomenda a tecnologia como essencial para oficinas modernas que buscam eficiência.",
       socialLink: "https://www.youtube.com/@tonimek",
       socialLabel: "Canal no YouTube"
     }
