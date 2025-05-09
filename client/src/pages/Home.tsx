@@ -11,6 +11,7 @@ import Footer from "@/components/Footer";
 import InfluencersSection from "@/components/InfluencersSection";
 import PatentedProduct from "@/components/PatentedProduct";
 import TestimonialsGallery from "@/components/TestimonialsGallery";
+import CustomizationGallery from "@/components/CustomizationGallery";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <RoiCalculator />
         <MarketPricing />
         <TechnicalSpecs />
+        <CustomizationGallery />
         <InfluencersSection />
         <TestimonialsGallery />
         <SuccessCases />

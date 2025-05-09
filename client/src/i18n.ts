@@ -263,6 +263,18 @@ const resources = {
         buy: 'Compre',
         locate: 'Localize'
       },
+      
+      // Customização do equipamento
+      customization: {
+        title: 'Personalização RuidCar',
+        subtitle: 'Equipamentos personalizados para sua empresa em diversas cores',
+        options: 'Opções de cores',
+        description: 'O RuidCar pode ser personalizado na cor da sua empresa, criando identidade visual e tornando-o um diferencial em seu negócio.',
+        benefits: 'Benefícios da personalização',
+        benefit1: 'Identidade visual alinhada com sua marca',
+        benefit2: 'Destaque do equipamento em sua oficina',
+        benefit3: 'Acabamento de alta qualidade e resistência'
+      },
     },
   },
   
@@ -524,6 +536,18 @@ const resources = {
         buy: 'Buy Now',
         locate: 'Find Nearby'
       },
+      
+      // Equipment customization
+      customization: {
+        title: 'RuidCar Customization',
+        subtitle: 'Custom equipment for your business in various colors',
+        options: 'Color options',
+        description: 'RuidCar can be customized in your company color, creating a visual identity and making it a standout feature in your business.',
+        benefits: 'Customization benefits',
+        benefit1: 'Visual identity aligned with your brand',
+        benefit2: 'Equipment stands out in your workshop',
+        benefit3: 'High-quality and durable finish'
+      },
     },
   },
   
@@ -694,6 +718,18 @@ const resources = {
         subtitle: 'La solución definitiva para diagnóstico automotriz que revoluciona tu taller con precisión y tecnología de vanguardia.',
         buy: 'Comprar',
         locate: 'Localizar'
+      },
+      
+      // Personalización del equipo
+      customization: {
+        title: 'Personalización RuidCar',
+        subtitle: 'Equipos personalizados para su empresa en diversos colores',
+        options: 'Opciones de colores',
+        description: 'El RuidCar puede ser personalizado con el color de su empresa, creando identidad visual y destacándose en su negocio.',
+        benefits: 'Beneficios de la personalización',
+        benefit1: 'Identidad visual alineada con su marca',
+        benefit2: 'Destaque del equipo en su taller',
+        benefit3: 'Acabado de alta calidad y resistencia'
       }
     },
   },
