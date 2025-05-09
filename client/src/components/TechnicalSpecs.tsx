@@ -53,7 +53,7 @@ export default function TechnicalSpecs() {
   ];
   
   const advantagesData = [
-    "Diagnóstico ultrarrápido em apenas 5 a 15 min",
+    "Diagnóstico mais rápido que pode durar de 5 a 30 minutos, dependendo do caso. Obs: este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.",
     "Compatível com todos os modelos de veículos do mercado",
     "Diversas combinações para reproduzir até os barulhos mais difíceis de encontrar"
   ];
@@ -129,13 +129,16 @@ export default function TechnicalSpecs() {
                 </div>
                 <div className="bg-muted rounded-lg p-3 text-center">
                   <p className="text-sm text-muted-foreground">Diagnóstico</p>
-                  <p className="text-lg font-bold text-primary">5 a 10 min</p>
+                  <p className="text-lg font-bold text-primary">5 a 30 min*</p>
                 </div>
                 <div className="bg-muted rounded-lg p-3 text-center">
                   <p className="text-sm text-muted-foreground">Precisão</p>
                   <p className="text-lg font-bold text-primary">99%</p>
                 </div>
               </div>
+              <p className="text-xs text-muted-foreground mt-3 italic">
+                * Este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.
+              </p>
             </div>
           </motion.div>
           

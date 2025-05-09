@@ -59,7 +59,7 @@ export default function Footer() {
                 </Badge>
               </div>
               <p className="text-muted-foreground mb-6 text-lg max-w-md">
-                Tecnologia inovadora para diagnóstico preciso de ruídos automotivos, transformando o seu negócio.
+                Tecnologia inovadora para diagnósticos mais precisos de ruídos automotivos, transformando o seu negócio.
               </p>
             </div>
             

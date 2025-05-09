@@ -16,7 +16,7 @@ export default function PatentedProduct() {
     {
       icon: <Shield className="h-5 w-5 text-primary" />,
       title: "Tecnologia Patenteada",
-      description: "O RuidCar possui tecnologia exclusiva e patenteada para diagnóstico preciso de ruídos em veículos."
+      description: "O RuidCar possui tecnologia exclusiva e patenteada para diagnósticos mais precisos de ruídos em veículos."
     },
     {
       icon: <Zap className="h-5 w-5 text-primary" />,
@@ -45,7 +45,7 @@ export default function PatentedProduct() {
           </Badge>
           <h2 className="section-title">Equipamento Exclusivo para Diagnóstico</h2>
           <p className="section-subtitle">
-            O RuidCar é o único equipamento no mercado com tecnologia patenteada para diagnóstico preciso de ruídos em veículos
+            O RuidCar é o único equipamento no mercado com tecnologia patenteada para diagnósticos mais precisos de ruídos em veículos
           </p>
         </motion.div>
         
