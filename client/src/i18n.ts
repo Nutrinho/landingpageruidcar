@@ -222,6 +222,19 @@ const resources = {
         whatsappCTA: 'Falar no WhatsApp',
       },
       
+      // Seção de personalização
+      customization: {
+        title: 'Personalização RuidCar',
+        subtitle: 'Equipamentos personalizados para sua empresa em diversas cores',
+        options: 'Opções de cores',
+        description: 'O RuidCar pode ser personalizado na cor da sua empresa, criando identidade visual e tornando-o um diferencial em seu negócio.',
+        continental: '* Modelos especiais como o "RuidCar Continental" estão disponíveis para parceiros selecionados.',
+        benefits: 'Benefícios da personalização',
+        benefit1: 'Identidade visual alinhada com sua marca',
+        benefit2: 'Destaque do equipamento em sua oficina',
+        benefit3: 'Acabamento de alta qualidade e resistência'
+      },
+      
       // Footer
       footer: {
         rights: 'Todos os direitos reservados.',
@@ -264,17 +277,6 @@ const resources = {
         locate: 'Localize'
       },
       
-      // Customização do equipamento
-      customization: {
-        title: 'Personalização RuidCar',
-        subtitle: 'Equipamentos personalizados para sua empresa em diversas cores',
-        options: 'Opções de cores',
-        description: 'O RuidCar pode ser personalizado na cor da sua empresa, criando identidade visual e tornando-o um diferencial em seu negócio.',
-        benefits: 'Benefícios da personalização',
-        benefit1: 'Identidade visual alinhada com sua marca',
-        benefit2: 'Destaque do equipamento em sua oficina',
-        benefit3: 'Acabamento de alta qualidade e resistência'
-      },
     },
   },
   
@@ -726,6 +728,7 @@ const resources = {
         subtitle: 'Equipos personalizados para su empresa en diversos colores',
         options: 'Opciones de colores',
         description: 'El RuidCar puede ser personalizado con el color de su empresa, creando identidad visual y destacándose en su negocio.',
+        continental: '* Modelos especiales como el "RuidCar Continental" están disponibles para socios seleccionados.',
         benefits: 'Beneficios de la personalización',
         benefit1: 'Identidad visual alineada con su marca',
         benefit2: 'Destaque del equipo en su taller',
