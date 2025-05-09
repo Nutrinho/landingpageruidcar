@@ -6,28 +6,28 @@ import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
 
 // Importação das imagens
-import magentaImage from "../assets/colors/B54E00D8-D806-48A4-BB6A-4CB812AD5B5B.jpg";
-import redImage1 from "../assets/colors/1.jpg";
-import redImage2 from "../assets/colors/2.jpg";
-import greyImage from "../assets/colors/2eec2a62-17d6-4bc3-a35b-ae9fcf9251a7.jpg";
-import redImage3 from "../assets/colors/3.jpg";
-import supportImage from "../assets/colors/support_stands.jpg";
-import magentaImage2 from "../assets/colors/FEABDC31-14F6-4D7D-9493-BCCBB11882F6.jpg";
-import blackRedImage from "../assets/colors/8062a636-0a9a-4483-b7b3-0b7483d2fe8d.jpg";
-import orangeImage from "../assets/colors/930442FB-A0D2-4FF0-A6FC-53754CB3E1B5.jpg";
+import magentaImage from "@assets/colors/B54E00D8-D806-48A4-BB6A-4CB812AD5B5B.jpg";
+import redImage1 from "@assets/colors/1.jpg";
+import redImage2 from "@assets/colors/2.jpg";
+import greyImage from "@assets/colors/2eec2a62-17d6-4bc3-a35b-ae9fcf9251a7.jpg";
+import redImage3 from "@assets/colors/3.jpg";
+import supportImage from "@assets/colors/support_stands.jpg";
+import magentaImage2 from "@assets/colors/FEABDC31-14F6-4D7D-9493-BCCBB11882F6.jpg";
+import blackRedImage from "@assets/colors/8062a636-0a9a-4483-b7b3-0b7483d2fe8d.jpg";
+import orangeImage from "@assets/colors/930442FB-A0D2-4FF0-A6FC-53754CB3E1B5.jpg";
 
 // Novas imagens
-import orangeImage2 from "../assets/colors/continental_orange1.jpg";
-import orangeImage3 from "../assets/colors/continental_orange2.jpg";
-import whiteImage1 from "../assets/colors/white1.jpg";
-import whiteImage2 from "../assets/colors/white2.jpg";
-import blackAndWhiteImage1 from "../assets/colors/black_white1.jpg";
-import blackAndWhiteImage2 from "../assets/colors/black_white2.jpg";
-import magentaImage3 from "../assets/colors/magenta3.jpg";
-import redImage4 from "../assets/colors/red4.jpg";
-import redImage5 from "../assets/colors/red5.jpg";
-import panelImage from "../assets/colors/control_panel.jpg";
-import oscillatorsImage from "../assets/colors/oscillators.jpg";
+import orangeImage2 from "@assets/colors/continental_orange1.jpg";
+import orangeImage3 from "@assets/colors/continental_orange2.jpg";
+import whiteImage1 from "@assets/colors/white1.jpg";
+import whiteImage2 from "@assets/colors/white2.jpg";
+import blackAndWhiteImage1 from "@assets/colors/black_white1.jpg";
+import blackAndWhiteImage2 from "@assets/colors/black_white2.jpg";
+import magentaImage3 from "@assets/colors/magenta3.jpg";
+import redImage4 from "@assets/colors/red4.jpg";
+import redImage5 from "@assets/colors/red5.jpg";
+import panelImage from "@assets/colors/control_panel.jpg";
+import oscillatorsImage from "@assets/colors/oscillators.jpg";
 
 interface ColorOption {
   name: string;
