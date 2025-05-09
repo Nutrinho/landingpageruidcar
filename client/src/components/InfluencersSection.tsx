@@ -15,22 +15,22 @@ export default function InfluencersSection() {
   const influencers = [
     {
       id: 1,
-      name: "Guilherme da Tonimek",
-      image: guilhermeImg,
-      role: "Mecânico e Influenciador",
-      followers: "450K+",
-      description: "Especialista em diagnóstico automotivo e um dos principais nomes da mecânica no Brasil. Recomenda o RuidCar como ferramenta essencial para oficinas modernas.",
-      socialLink: "https://www.youtube.com/@tonimek",
-      socialLabel: "Canal no YouTube"
-    },
-    {
-      id: 2,
       name: "ADG da High Torque",
       image: adgImg,
       role: "Especialista em Motores",
       followers: "380K+",
       description: "Referência em preparação de motores e diagnóstico avançado. Utiliza o RuidCar como diferencial competitivo em sua oficina desde o lançamento.",
       socialLink: "https://www.youtube.com/@CanalHighTorque",
+      socialLabel: "Canal no YouTube"
+    },
+    {
+      id: 2,
+      name: "Guilherme da Tonimek",
+      image: guilhermeImg,
+      role: "Mecânico e Influenciador",
+      followers: "450K+",
+      description: "Especialista em diagnóstico automotivo e um dos principais nomes da mecânica no Brasil. Recomenda o RuidCar como ferramenta essencial para oficinas modernas.",
+      socialLink: "https://www.youtube.com/@tonimek",
       socialLabel: "Canal no YouTube"
     }
   ];
