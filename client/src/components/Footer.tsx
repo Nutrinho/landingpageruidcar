@@ -3,18 +3,38 @@ import { Link } from "wouter";
 import { Facebook, Instagram, Youtube, Phone, Mail, MapPin, Globe, ArrowRight, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { detectCountryByIP } from "@/lib/ipGeoLocation";
 
 export default function Footer() {
   const [isBrazil, setIsBrazil] = useState(true);
   const [langSelection, setLangSelection] = useState<'pt' | 'en'>('pt');
 
-  // Simular detecção de país com base no idioma do navegador
+  // Detecção de país combinando IP e idioma do navegador
   useEffect(() => {
-    // Verificar se o idioma do navegador é português
-    const userLang = navigator.language || navigator.languages?.[0] || '';
-    const fromBrazil = userLang.startsWith('pt') || userLang.includes('BR');
-    setIsBrazil(fromBrazil);
-    setLangSelection(fromBrazil ? 'pt' : 'en');
+    const detectLocation = async () => {
+      try {
+        // Tenta detectar o país usando IP (mais preciso)
+        const countryCode = await detectCountryByIP();
+        if (countryCode) {
+          const fromBrazil = countryCode === 'BR';
+          console.log('País detectado via IP:', countryCode, 'Brasil?', fromBrazil);
+          setIsBrazil(fromBrazil);
+          setLangSelection(fromBrazil ? 'pt' : 'en');
+          return;
+        }
+      } catch (error) {
+        console.error('Erro ao detectar país por IP no Footer:', error);
+      }
+
+      // Fallback: Verifica se o idioma do navegador é português
+      const userLang = navigator.language || navigator.languages?.[0] || '';
+      const fromBrazil = userLang.startsWith('pt') || userLang.includes('BR');
+      console.log('Idioma detectado no navegador:', userLang, 'Brasil?', fromBrazil);
+      setIsBrazil(fromBrazil);
+      setLangSelection(fromBrazil ? 'pt' : 'en');
+    };
+
+    detectLocation();
   }, []);
 
   // Dados de contato com base na localização
@@ -26,10 +46,10 @@ export default function Footer() {
       address: "Lebón Régis, SC - Brasil"
     },
     international: {
-      whatsapp: "+55 49 8886-2954",
-      whatsappLink: "https://wa.me/5549988862954",
+      whatsapp: "(49) 9 9161-2478",
+      whatsappLink: "https://wa.me/5549991612478",
       email: "vendas@ruidcar.com.br",
-      address: "Chapecó, SC - Brazil"
+      address: "Lebón Régis, SC - Brazil"
     }
   };
 
@@ -78,10 +98,11 @@ export default function Footer() {
                   <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
                     <Phone className="h-5 w-5 text-primary" />
                   </div>
-                  <span>WhatsApp: {info.whatsapp}</span>
+                  <span className="wpp-text">WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a></span>
                 </a>
                 
                 <a 
+                  id="email-tab" 
                   href={`mailto:${info.email}`} 
                   className="flex items-center text-muted-foreground hover:text-primary transition-colors group"
                 >

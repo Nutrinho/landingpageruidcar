@@ -10,6 +10,8 @@ import LandingPage from "@/pages/LandingPage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import PremiumLanding from "@/pages/PremiumLanding";
+import { useEffect } from "react";
+import { initIPGeoLocation } from "@/lib/ipGeoLocation";
 
 function Router() {
   return (
@@ -26,6 +28,21 @@ function Router() {
 }
 
 function App() {
+  // Inicializa a detecção de país por IP quando o app é carregado
+  useEffect(() => {
+    // Inicia a detecção de país por IP
+    initIPGeoLocation();
+    
+    // Adiciona um listener para quando o DOM for completamente carregado
+    window.addEventListener('load', () => {
+      // Reaplica a detecção de país após o carregamento completo
+      // Isso garante que todos os elementos do DOM estão disponíveis
+      setTimeout(() => {
+        initIPGeoLocation();
+      }, 1000); // Espera 1 segundo para garantir que tudo esteja renderizado
+    });
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>

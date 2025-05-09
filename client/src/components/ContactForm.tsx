@@ -329,7 +329,7 @@ export default function ContactForm() {
               <h3 className="text-xl font-semibold text-card-foreground mb-6">{t('contact.contactInfo')}</h3>
               
               <div className="space-y-6">
-                <div className="flex items-start">
+                <div id="email-tab" className="flex items-start">
                   <div className="flex-shrink-0">
                     <Mail className="h-6 w-6 text-primary" />
                   </div>
@@ -345,7 +345,9 @@ export default function ContactForm() {
                   </div>
                   <div className="ml-3">
                     <p className="text-sm font-medium text-foreground">WhatsApp</p>
-                    <p className="text-sm text-muted-foreground">{info.whatsapp}</p>
+                    <p className="text-sm text-muted-foreground wpp-text">
+                      WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a>
+                    </p>
                   </div>
                 </div>
                 
