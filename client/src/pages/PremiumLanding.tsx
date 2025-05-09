@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
 // Import the video and logo
-import backgroundVideo from '../assets/videos/ruidcar-bg.mp4';
+import backgroundVideo from '../assets/videos/BELCAR SEM AUDIO.mp4';
 import logoImage from '../assets/logo.png';
 
 export default function PremiumLanding() {
