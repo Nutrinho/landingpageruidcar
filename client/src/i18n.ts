@@ -22,7 +22,7 @@ const resources = {
       // Seção Hero
       hero: {
         title: 'RuidCar: A Tecnologia Patenteada que Dobra o Faturamento da Sua Oficina',
-        subtitle: 'Diagnósticos precisos em 5 minutos e um novo serviço altamente lucrativo para sua oficina',
+        subtitle: 'Diagnósticos mais precisos e um novo serviço altamente lucrativo para sua oficina',
         cta: {
           demo: 'Quero Faturar Mais',
           calculator: 'Calcule seu Potencial de Faturamento',
@@ -30,8 +30,8 @@ const resources = {
         results: {
           title: 'Resultados comprovados:',
           diagnose: {
-            label: 'Diagnósticos em apenas',
-            value: '5 minutos',
+            label: 'Diagnósticos em',
+            value: '5-30 minutos*',
             comparison: 'contra 2+ horas no método tradicional',
           },
           revenue: {
@@ -76,16 +76,16 @@ const resources = {
             description: 'Identifica com exatidão a origem dos ruídos, eliminando as suposições',
           },
           speed: {
-            title: 'Diagnósticos Rápidos',
-            description: 'Finalize diagnósticos em 5 minutos que normalmente levariam horas',
+            title: 'Diagnósticos Mais Rápidos',
+            description: 'Finalize diagnósticos em menos tempo que normalmente levariam horas pelo método tradicional',
           },
           easy: {
             title: 'Fácil de Usar',
             description: 'Interface intuitiva que não exige conhecimentos técnicos avançados',
           },
           reliable: {
-            title: 'Resultados Confiáveis',
-            description: '99% de precisão nos diagnósticos realizados',
+            title: 'Resultados Mais Confiáveis',
+            description: 'Maior precisão nos diagnósticos comparado ao método tradicional',
           },
           warranty: {
             title: '1 Ano de Garantia',
@@ -103,7 +103,7 @@ const resources = {
         title: 'Retorno sobre Investimento',
         description: 'Nossas oficinas parceiras recuperam o investimento rapidamente e expandem seus negócios com um serviço exclusivo de diagnóstico de ruídos.',
         benefits: {
-          time: 'Diagnósticos em <strong>5 minutos</strong> vs. 2+ horas no método tradicional',
+          time: 'Diagnósticos em <strong>5 a 30 minutos*</strong> vs. 2+ horas no método tradicional. Obs: este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.',
           revenue: 'Aumento médio de <strong>200%</strong> no faturamento de diagnósticos',
           conversion: 'Taxa de conversão de <strong>90%</strong> para serviços adicionais',
         },
@@ -283,7 +283,7 @@ const resources = {
       // Hero section
       hero: {
         title: 'RuidCar: The Patented Technology that Doubles Your Workshop Revenue',
-        subtitle: 'Precise diagnostics in 5 minutes and a new highly profitable service for your workshop',
+        subtitle: 'More precise diagnostics and a new highly profitable service for your workshop',
         cta: {
           demo: 'I Want to Earn More',
           calculator: 'Calculate Your Revenue Potential',
@@ -291,8 +291,8 @@ const resources = {
         results: {
           title: 'Proven results:',
           diagnose: {
-            label: 'Diagnostics in just',
-            value: '5 minutes',
+            label: 'Diagnostics in',
+            value: '5-30 minutes*',
             comparison: 'vs. 2+ hours with traditional methods',
           },
           revenue: {
@@ -337,8 +337,8 @@ const resources = {
             description: 'Accurately identifies the source of noises, eliminating guesswork',
           },
           speed: {
-            title: 'Quick Diagnostics',
-            description: 'Complete diagnostics in 5 minutes that would normally take hours',
+            title: 'Faster Diagnostics',
+            description: 'Complete diagnostics in less time compared to traditional methods that would normally take hours',
           },
           easy: {
             title: 'User-Friendly',
