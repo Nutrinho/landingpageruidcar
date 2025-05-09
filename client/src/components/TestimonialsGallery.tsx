@@ -9,6 +9,8 @@ import { Play, Video, Volume2, Star, Quote } from "lucide-react";
 import marquinhosVideo from "@assets/Deposimento maquinho JMX RJ.mov";
 import juninhoVideo from "@assets/Depoimento Juninho Concept SP.mp4";
 import erasmoAudio from "@assets/depoismento-erasmo.mp3";
+// Caminho relativo para o vídeo público
+const nelsonBoxExpressVideo = "/assets/Nelson da Box Express de Manaus AM.mp4";
 
 export default function TestimonialsGallery() {
   const sectionRef = useRef(null);
@@ -18,6 +20,19 @@ export default function TestimonialsGallery() {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const testimonials = [
+    {
+      id: "nelson",
+      type: "video",
+      title: "Nelson da Box Express",
+      subtitle: "Box Express - Manaus, AM",
+      media: nelsonBoxExpressVideo,
+      thumbnail: null,
+      quote: "O RuidCar trouxe grande agilidade para nossa oficina. Conseguimos localizar problemas de ruídos com muito mais eficiência, economizando tempo e garantindo maior satisfação dos clientes.",
+      stats: [
+        { label: "Diagnósticos mais rápidos", value: "85%" },
+        { label: "Clientes satisfeitos", value: "9.5/10" }
+      ]
+    },
     {
       id: "juninho",
       type: "video",
