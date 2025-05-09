@@ -23,6 +23,7 @@ import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import { detectUserLocation, getContactInfoForLocation } from '@/lib/locationDetector';
+import { detectCountryByIP, getWhatsAppInfoByCountry } from '@/lib/ipGeoLocation';
 
 // Esquema de validação do formulário
 const contactFormSchema = z.object({
@@ -48,32 +49,47 @@ export default function ContactForm() {
   
   // Detecta a localização do usuário usando nossa biblioteca especializada
   useEffect(() => {
-    if (typeof window !== 'undefined' && window.navigator) {
-      // Primeiro tenta usar o idioma do i18n
-      const currentLang = (i18n.language || '').toLowerCase();
-      console.log('Idioma atual i18n (ContactForm):', currentLang);
-      
-      // Se o idioma é português ou contém 'br', considera como Brasil
-      if (currentLang && (currentLang.startsWith('pt') || currentLang.includes('br'))) {
-        console.log('Brasileiro detectado via i18n:', true);
-        setIsBrazil(true);
-        return;
+    const detectLocation = async () => {
+      if (typeof window !== 'undefined' && window.navigator) {
+        // 1. Primeiro tenta usar o idioma do i18n
+        const currentLang = (i18n.language || '').toLowerCase();
+        console.log('Idioma atual i18n (ContactForm):', currentLang);
+        
+        if (currentLang && (currentLang.startsWith('pt') || currentLang.includes('br'))) {
+          console.log('Brasileiro detectado via i18n:', true);
+          setIsBrazil(true);
+          return;
+        }
+        
+        if (currentLang && currentLang.startsWith('es')) {
+          console.log('Idioma espanhol detectado via i18n - internacional:', true);
+          setIsBrazil(false);
+          return;
+        }
+        
+        // 2. Tenta através da detecção de IP (mais preciso)
+        try {
+          const countryCode = await detectCountryByIP();
+          console.log('IP Geolocation - Country Code:', countryCode);
+          
+          if (countryCode) {
+            const isBR = countryCode === 'BR';
+            console.log('Brasil detectado via IP:', isBR);
+            setIsBrazil(isBR);
+            return;
+          }
+        } catch (error) {
+          console.error('Erro na detecção por IP:', error);
+        }
+        
+        // 3. Fallback para detecção baseada no navegador
+        const locationInfo = detectUserLocation();
+        console.log('Informações de localização do navegador:', locationInfo);
+        setIsBrazil(locationInfo.fromBrazil);
       }
-      
-      // Se o idioma é espanhol, considera como internacional
-      if (currentLang && currentLang.startsWith('es')) {
-        console.log('Idioma espanhol detectado via i18n - internacional:', true);
-        setIsBrazil(false);
-        return;
-      }
-      
-      // Caso não tenha detectado pelo i18n, usa nossa biblioteca de detecção avançada
-      const locationInfo = detectUserLocation();
-      console.log('Informações de localização detectadas:', locationInfo);
-      
-      // Define se é do Brasil com base na detecção
-      setIsBrazil(locationInfo.fromBrazil);
-    }
+    };
+    
+    detectLocation();
   }, [i18n.language]);
   
   // Obter informações de contato baseadas na localização usando nossa biblioteca
