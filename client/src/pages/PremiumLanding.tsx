@@ -98,25 +98,6 @@ export default function PremiumLanding() {
           {t('premium.subtitle', 'A solução definitiva para diagnóstico automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.')}
         </motion.p>
         
-        {/* Video embed */}
-        <motion.div 
-          className="video-container"
-          variants={itemVariants}
-        >
-          <div className="premium-video-wrapper">
-            <iframe 
-              width="560" 
-              height="315" 
-              src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=1" 
-              title="YouTube video player" 
-              frameBorder="0" 
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-              referrerPolicy="strict-origin-when-cross-origin" 
-              allowFullScreen
-            ></iframe>
-          </div>
-        </motion.div>
-        
         <motion.div 
           className="buttons-container"
           variants={itemVariants}
