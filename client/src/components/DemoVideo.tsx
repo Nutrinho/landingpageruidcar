@@ -4,9 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Play, Award, Verified, Video } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-
-// Importar o vídeo da Volkswagen
-import vwDemoVideo from "@assets/Ruidcar homologada pela Volkswagen.mp4";
+import { CustomVideoPlayer } from './CustomVideoPlayer';
 
 interface DemoVideoProps {
   buttonVariant?: 'default' | 'compact';
@@ -15,6 +13,9 @@ interface DemoVideoProps {
 export default function DemoVideo({ buttonVariant = 'default' }: DemoVideoProps) {
   const { t } = useTranslation();
   const [isPlaying, setIsPlaying] = useState(false);
+
+  // ID do vídeo do YouTube (versão hospedada do vídeo da Volkswagen)
+  const youtubeVideoId = "PJ_TuEoxPY0";
 
   return (
     <Dialog>
@@ -55,13 +56,11 @@ export default function DemoVideo({ buttonVariant = 'default' }: DemoVideoProps)
             </div>
           </div>
           
-          <video 
-            src={vwDemoVideo} 
-            className="w-full h-full object-contain bg-black" 
-            controls
-            autoPlay={isPlaying}
-            onPlay={() => setIsPlaying(true)}
-            onPause={() => setIsPlaying(false)}
+          {/* Usar o player de YouTube em vez do vídeo MP4 */}
+          <CustomVideoPlayer 
+            videoId={youtubeVideoId}
+            title={t('demo.title')}
+            onClose={() => setIsPlaying(false)}
           />
         </div>
         
