@@ -3,6 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import GeoTestHelper from "@/components/GeoTestHelper";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import MapPage from "@/pages/MapPage";
@@ -12,6 +13,7 @@ import BlogPostPage from "@/pages/BlogPostPage";
 import PremiumLanding from "@/pages/PremiumLanding";
 import { useEffect } from "react";
 import { safeBootApplication } from "@/lib/safeBoot";
+import { initGeoDetection } from "@/lib/geoDetection";
 
 function Router() {
   return (
@@ -34,6 +36,10 @@ function App() {
       // Nosso novo método de boot seguro que funcionará em qualquer ambiente
       console.log("Inicializando sistema de boot seguro...");
       safeBootApplication();
+      
+      // Inicializa também o sistema baseado na implementação do geo.js
+      console.log("Inicializando sistema de geo.js...");
+      initGeoDetection();
     } catch (error) {
       // Este erro nunca deve acontecer, mas por segurança tratamos aqui
       console.error("Erro no sistema de boot seguro:", error);
@@ -46,6 +52,7 @@ function App() {
       <TooltipProvider>
         <Toaster />
         <Router />
+        <GeoTestHelper />
       </TooltipProvider>
     </QueryClientProvider>
   );

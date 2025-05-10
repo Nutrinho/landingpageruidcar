@@ -23,7 +23,7 @@ export const BRAZIL_WHATSAPP = {
 };
 
 export const INTERNATIONAL_WHATSAPP = {
-  number: "+55 49 8886-2954",
+  number: "+55 (49) 98886-2954", // Número formatado exatamente como no geo.js
   link: "https://wa.me/5549988862954",
   displayEmail: false
 };
