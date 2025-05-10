@@ -11,7 +11,7 @@ import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import PremiumLanding from "@/pages/PremiumLanding";
 import { useEffect } from "react";
-import { initIPGeoLocation } from "@/lib/ipGeoLocation";
+import { safeBootApplication } from "@/lib/safeBoot";
 
 function Router() {
   return (
@@ -28,19 +28,16 @@ function Router() {
 }
 
 function App() {
-  // Inicializa a detecção de país por IP quando o app é carregado
+  // Inicializa o boot seguro da aplicação
   useEffect(() => {
     try {
-      // Inicia a detecção de país por IP de forma mais segura
-      setTimeout(() => {
-        if (typeof window !== 'undefined') {
-          initIPGeoLocation().catch(err => {
-            console.error("Erro ao inicializar geolocalização IP:", err);
-          });
-        }
-      }, 1500); // Damos um tempo maior para o DOM carregar completamente
+      // Nosso novo método de boot seguro que funcionará em qualquer ambiente
+      console.log("Inicializando sistema de boot seguro...");
+      safeBootApplication();
     } catch (error) {
-      console.error("Erro no useEffect de geolocalização:", error);
+      // Este erro nunca deve acontecer, mas por segurança tratamos aqui
+      console.error("Erro no sistema de boot seguro:", error);
+      // Mesmo com erro, a aplicação continuará funcionando
     }
   }, []);
 
