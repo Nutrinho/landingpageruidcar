@@ -197,9 +197,9 @@ export default function TestimonialsGallery() {
                     <DialogContent className="sm:max-w-4xl bg-gray-900 border-gray-800">
                       <div className="aspect-video w-full">
                         <CustomVideoPlayer 
-                          videoId={testimonial.videoId} 
+                          videoId={testimonial.videoId || "dQw4w9WgXcQ"} 
                           title={testimonial.title}
-                          thumbnailUrl={testimonial.thumbnail}
+                          thumbnailUrl={testimonial.thumbnail || `https://i.ytimg.com/vi/${testimonial.videoId || "dQw4w9WgXcQ"}/maxresdefault.jpg`}
                         />
                       </div>
                       <div className="p-4">

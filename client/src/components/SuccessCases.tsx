@@ -28,8 +28,9 @@ export default function SuccessCases() {
       id: 1,
       name: "Maquinho JMX",
       location: "Rio de Janeiro, RJ",
-      mediaType: "video",
-      mediaUrl: "/assets/deposimento-maquinho.mp4",
+      mediaType: "youtube",
+      videoId: "PJ_TuEoxPY0", // ID do vídeo no YouTube
+      thumbnail: "https://i.ytimg.com/vi/PJ_TuEoxPY0/maxresdefault.jpg",
       testimonial: "O equipamento RuidCar é revolucionário para nossa oficina. Conseguimos diagnosticar problemas complexos em minutos, o que antes levava horas de trabalho.",
       statsJson: JSON.stringify([
         { label: "Aumento de faturamento", value: "195%" },
@@ -40,8 +41,9 @@ export default function SuccessCases() {
       id: 2,
       name: "Juninho Concept",
       location: "São Paulo, SP",
-      mediaType: "video",
-      mediaUrl: "/assets/deposimento-juninho.mp4",
+      mediaType: "youtube",
+      videoId: "gMwNsjspTVU", // ID do vídeo no YouTube
+      thumbnail: "https://i.ytimg.com/vi/gMwNsjspTVU/maxresdefault.jpg",
       testimonial: "O RuidCar se tornou indispensável no nosso dia a dia. Nos permitiu criar um serviço exclusivo de diagnóstico que os clientes valorizam muito.",
       statsJson: JSON.stringify([
         { label: "Valor por diagnóstico", value: "R$ 800,00" },
@@ -278,16 +280,21 @@ export default function SuccessCases() {
                     </div>
                   </div>
 
-                  {testimonial.mediaType === 'video' && testimonial.mediaUrl && (
+                  {testimonial.mediaType === 'youtube' && testimonial.videoId && (
                     <div className="mb-4 relative rounded-lg overflow-hidden bg-muted dark:bg-slate-800 aspect-video cursor-pointer" 
-                         onClick={() => toggleMedia(testimonial.mediaUrl || '')}>
-                      {activeMedia === testimonial.mediaUrl ? (
-                        <video 
-                          src={testimonial.mediaUrl} 
-                          className="w-full h-full object-cover" 
-                          controls 
-                          autoPlay 
-                        />
+                         onClick={() => toggleMedia(testimonial.videoId || '')}>
+                      {activeMedia === testimonial.videoId ? (
+                        <div className="w-full h-full">
+                          <iframe 
+                            width="100%" 
+                            height="100%" 
+                            src={`https://www.youtube.com/embed/${testimonial.videoId}?autoplay=1&rel=0`}
+                            title={testimonial.name}
+                            frameBorder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          ></iframe>
+                        </div>
                       ) : (
                         <>
                           <div className="absolute inset-0 flex items-center justify-center z-10">
@@ -295,9 +302,11 @@ export default function SuccessCases() {
                               <Play className="h-6 w-6 text-white" />
                             </div>
                           </div>
-                          <div className="w-full h-full bg-gray-800 flex items-center justify-center">
-                            <p className="text-white text-center p-4">Clique para ver o depoimento</p>
-                          </div>
+                          <img 
+                            src={testimonial.thumbnail || `https://i.ytimg.com/vi/${testimonial.videoId}/hqdefault.jpg`}
+                            alt={testimonial.name}
+                            className="w-full h-full object-cover"
+                          />
                         </>
                       )}
                     </div>
