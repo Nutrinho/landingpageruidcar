@@ -62,7 +62,7 @@ export default function PremiumLanding() {
           ref={youtubePlayerRef}
           width="100%" 
           height="100%" 
-          src="https://www.youtube.com/embed/IKkNPPm4zDU?controls=0&showinfo=0&rel=0&autoplay=1&loop=1&playlist=IKkNPPm4zDU&mute=1&playsinline=1&enablejsapi=1" 
+          src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=0&showinfo=0&rel=0&autoplay=1&loop=1&playlist=NZKot1QLwDM&mute=1&playsinline=1&enablejsapi=1" 
           title="Background Video"
           frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -97,6 +97,25 @@ export default function PremiumLanding() {
         >
           {t('premium.subtitle', 'A solução definitiva para diagnóstico automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.')}
         </motion.p>
+        
+        {/* Video embed */}
+        <motion.div 
+          className="video-container"
+          variants={itemVariants}
+        >
+          <div className="premium-video-wrapper">
+            <iframe 
+              width="560" 
+              height="315" 
+              src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=1" 
+              title="YouTube video player" 
+              frameBorder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              referrerPolicy="strict-origin-when-cross-origin" 
+              allowFullScreen
+            ></iframe>
+          </div>
+        </motion.div>
         
         <motion.div 
           className="buttons-container"

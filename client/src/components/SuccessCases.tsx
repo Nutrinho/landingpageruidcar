@@ -280,15 +280,15 @@ export default function SuccessCases() {
                     </div>
                   </div>
 
-                  {testimonial.mediaType === 'youtube' && testimonial.videoId && (
+                  {testimonial.mediaType === 'youtube' && (testimonial as any).videoId && (
                     <div className="mb-4 relative rounded-lg overflow-hidden bg-muted dark:bg-slate-800 aspect-video cursor-pointer" 
-                         onClick={() => toggleMedia(testimonial.videoId || '')}>
-                      {activeMedia === testimonial.videoId ? (
+                         onClick={() => toggleMedia((testimonial as any).videoId || '')}>
+                      {activeMedia === (testimonial as any).videoId ? (
                         <div className="w-full h-full">
                           <iframe 
                             width="100%" 
                             height="100%" 
-                            src={`https://www.youtube.com/embed/${testimonial.videoId}?autoplay=1&rel=0`}
+                            src={`https://www.youtube.com/embed/${(testimonial as any).videoId}?autoplay=1&rel=0`}
                             title={testimonial.name}
                             frameBorder="0"
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -303,7 +303,7 @@ export default function SuccessCases() {
                             </div>
                           </div>
                           <img 
-                            src={testimonial.thumbnail || `https://i.ytimg.com/vi/${testimonial.videoId}/hqdefault.jpg`}
+                            src={(testimonial as any).thumbnail || `https://i.ytimg.com/vi/${(testimonial as any).videoId}/hqdefault.jpg`}
                             alt={testimonial.name}
                             className="w-full h-full object-cover"
                           />
