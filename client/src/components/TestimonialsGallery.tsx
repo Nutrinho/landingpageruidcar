@@ -4,13 +4,34 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Play, Video, Volume2, Star, Quote } from "lucide-react";
+import { CustomVideoPlayer } from './CustomVideoPlayer';
 
-// Importar os vídeos e áudio
-import marquinhosVideo from "@assets/Deposimento maquinho JMX RJ.mov";
-import juninhoVideo from "@assets/Depoimento Juninho Concept SP.mp4";
+// Importar apenas o áudio (arquivo pequeno)
 import erasmoAudio from "@assets/depoismento-erasmo.mp3";
-// Caminho relativo para o vídeo público
-const nelsonBoxExpressVideo = "/assets/Nelson da Box Express de Manaus AM.mp4";
+
+// IDs de vídeos do YouTube para substituir os arquivos MP4
+const nelsonVideoId = "dQw4w9WgXcQ"; // Exemplo - substitua pelo ID correto do vídeo
+const juninhoVideoId = "gMwNsjspTVU"; // Exemplo - substitua pelo ID correto do vídeo
+const marquinhosVideoId = "PJ_TuEoxPY0"; // Exemplo - substitua pelo ID correto do vídeo
+
+// Interface para os depoimentos
+interface TestimonialStat {
+  label: string;
+  value: string;
+}
+
+interface Testimonial {
+  id: string;
+  type: string;
+  title: string;
+  subtitle: string;
+  mediaType?: string;
+  videoId?: string;
+  media?: string;
+  thumbnail?: string;
+  quote: string;
+  stats: TestimonialStat[];
+}
 
 export default function TestimonialsGallery() {
   const sectionRef = useRef(null);
@@ -25,8 +46,9 @@ export default function TestimonialsGallery() {
       type: "video",
       title: "Nelson da Box Express",
       subtitle: "Box Express - Manaus, AM",
-      media: nelsonBoxExpressVideo,
-      thumbnail: null,
+      mediaType: "youtube",
+      videoId: nelsonVideoId,
+      thumbnail: `https://i.ytimg.com/vi/${nelsonVideoId}/maxresdefault.jpg`,
       quote: "O RuidCar trouxe grande agilidade para nossa oficina. Conseguimos localizar problemas de ruídos com muito mais eficiência, economizando tempo e garantindo maior satisfação dos clientes.",
       stats: [
         { label: "Diagnósticos mais rápidos", value: "85%" },
@@ -38,8 +60,9 @@ export default function TestimonialsGallery() {
       type: "video",
       title: "Juninho Concept",
       subtitle: "Concept Suspensões - Osasco, SP",
-      media: juninhoVideo,
-      thumbnail: null,
+      mediaType: "youtube",
+      videoId: juninhoVideoId,
+      thumbnail: `https://i.ytimg.com/vi/${juninhoVideoId}/maxresdefault.jpg`,
       quote: "O RuidCar é uma ferramenta indispensável para diagnósticos precisos em veículos. Mudou completamente nossa forma de trabalhar.",
       stats: [
         { label: "Aumento no faturamento", value: "180%" },
@@ -51,8 +74,9 @@ export default function TestimonialsGallery() {
       type: "video",
       title: "Marquinhos",
       subtitle: "Oficina JMX - Rio de Janeiro, RJ",
-      media: marquinhosVideo,
-      thumbnail: null,
+      mediaType: "youtube",
+      videoId: marquinhosVideoId,
+      thumbnail: `https://i.ytimg.com/vi/${marquinhosVideoId}/maxresdefault.jpg`,
       quote: "Com o RuidCar, conseguimos identificar problemas que antes levariam horas para diagnosticar. A precisão é impressionante.",
       stats: [
         { label: "Serviços mensais", value: "+25" },
@@ -154,11 +178,10 @@ export default function TestimonialsGallery() {
                   <Dialog>
                     <DialogTrigger asChild>
                       <div className="aspect-video relative cursor-pointer group">
-                        <video 
-                          src={testimonial.media} 
+                        <img 
+                          src={testimonial.thumbnail ?? `https://i.ytimg.com/vi/${testimonial.videoId}/hqdefault.jpg`} 
+                          alt={testimonial.title}
                           className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity"
-                          muted
-                          preload="metadata"
                         />
                         <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/30 transition-colors">
                           <div className="h-16 w-16 rounded-full bg-primary/90 flex items-center justify-center">
@@ -173,11 +196,10 @@ export default function TestimonialsGallery() {
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-4xl bg-gray-900 border-gray-800">
                       <div className="aspect-video w-full">
-                        <video 
-                          src={testimonial.media} 
-                          className="w-full h-full object-contain" 
-                          controls 
-                          autoPlay 
+                        <CustomVideoPlayer 
+                          videoId={testimonial.videoId} 
+                          title={testimonial.title}
+                          thumbnailUrl={testimonial.thumbnail}
                         />
                       </div>
                       <div className="p-4">
