@@ -3,47 +3,30 @@ import '../styles/premium-landing.css';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-// Import the video and logo
-import backgroundVideo from '../assets/videos/BELCAR SEM AUDIO.mp4';
+// Import the logo
 import logoImage from '../assets/logo.png';
 
 export default function PremiumLanding() {
   const { t } = useTranslation();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [isVideoLoaded, setIsVideoLoaded] = useState(false);
+  const [isContentLoaded, setIsContentLoaded] = useState(false);
+  const youtubePlayerRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    const videoElement = videoRef.current;
+    // YouTube embed API
+    const loadYouTubeIframeAPI = () => {
+      // Display content immediately instead of waiting for video
+      setIsContentLoaded(true);
+      
+      // Load YouTube iframe API
+      if (!window.YT) {
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
+      }
+    };
     
-    if (videoElement) {
-      // Set up video properties when the component mounts
-      videoElement.muted = true;
-      videoElement.autoplay = true;
-      videoElement.loop = true;
-      videoElement.playsInline = true;
-      
-      // Handle video load event
-      const handleVideoLoad = () => {
-        setIsVideoLoaded(true);
-      };
-      
-      videoElement.addEventListener('loadeddata', handleVideoLoad);
-      
-      // Force play the video to handle autoplay restrictions
-      const playVideo = async () => {
-        try {
-          await videoElement.play();
-        } catch (error) {
-          console.error('Error playing video:', error);
-        }
-      };
-      
-      playVideo();
-      
-      return () => {
-        videoElement.removeEventListener('loadeddata', handleVideoLoad);
-      };
-    }
+    loadYouTubeIframeAPI();
   }, []);
 
   // Staggered animation variants
@@ -73,18 +56,19 @@ export default function PremiumLanding() {
 
   return (
     <div className="premium-container">
-      {/* Background video */}
-      <video 
-        ref={videoRef}
-        className="video-background"
-        playsInline
-        muted
-        loop
-        autoPlay
-      >
-        <source src={backgroundVideo} type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
+      {/* YouTube background video */}
+      <div className="youtube-background">
+        <iframe 
+          ref={youtubePlayerRef}
+          width="100%" 
+          height="100%" 
+          src="https://www.youtube.com/embed/IKkNPPm4zDU?controls=0&showinfo=0&rel=0&autoplay=1&loop=1&playlist=IKkNPPm4zDU&mute=1&playsinline=1&enablejsapi=1" 
+          title="Background Video"
+          frameBorder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+        ></iframe>
+      </div>
       
       {/* Overlay to enhance text visibility */}
       <div className="gradient-overlay"></div>
@@ -94,7 +78,7 @@ export default function PremiumLanding() {
         className="content-overlay"
         variants={containerVariants}
         initial="hidden"
-        animate={isVideoLoaded ? "visible" : "hidden"}
+        animate={isContentLoaded ? "visible" : "hidden"}
       >
         <motion.div 
           className="logo-container"
