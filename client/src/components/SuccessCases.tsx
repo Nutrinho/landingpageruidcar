@@ -26,6 +26,19 @@ export default function SuccessCases() {
   const fallbackCases = [
     {
       id: 1,
+      name: "Nelson da Box Express",
+      location: "Manaus, AM",
+      mediaType: "youtube",
+      videoId: "OG1NmuPoxuc", // Vídeo shorts do Nelson da Box Express
+      thumbnail: "https://i.ytimg.com/vi/OG1NmuPoxuc/maxresdefault.jpg",
+      testimonial: "O RuidCar trouxe grande agilidade para nossa oficina. Conseguimos localizar problemas de ruídos com muito mais eficiência, economizando tempo e garantindo maior satisfação dos clientes.",
+      statsJson: JSON.stringify([
+        { label: "Diagnósticos mais rápidos", value: "85%" },
+        { label: "Clientes satisfeitos", value: "9.5/10" }
+      ])
+    },
+    {
+      id: 2,
       name: "Maquinho JMX",
       location: "Rio de Janeiro, RJ",
       mediaType: "youtube",
@@ -38,7 +51,7 @@ export default function SuccessCases() {
       ])
     },
     {
-      id: 2,
+      id: 3,
       name: "Juninho Concept",
       location: "São Paulo, SP",
       mediaType: "youtube",
@@ -51,7 +64,7 @@ export default function SuccessCases() {
       ])
     },
     {
-      id: 3,
+      id: 4,
       name: "Erasmo - Especialista em Suspensão",
       location: "Belo Horizonte, MG",
       mediaType: "audio",
