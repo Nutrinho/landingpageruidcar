@@ -29,6 +29,8 @@ export function CustomVideoPlayer({
   title,
   onClose
 }: CustomVideoPlayerProps) {
+  // Verificar se é um vídeo do formato Shorts
+  const isShorts = videoId === "nmJUZj85qAE"; // ID do vídeo shorts do Juninho
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -101,7 +103,8 @@ export function CustomVideoPlayer({
   const initPlayer = () => {
     if (!playerElementRef.current) return;
     
-    const ytPlayer = new window.YT.Player(playerElementRef.current, {
+    // Configurações específicas para vídeos do formato Shorts
+    const playerConfig = {
       videoId: videoId,
       playerVars: {
         autoplay: 1,
@@ -125,7 +128,21 @@ export function CustomVideoPlayer({
         'onReady': onPlayerReady,
         'onStateChange': onPlayerStateChange
       }
-    });
+    };
+    
+    // Configurações específicas para vídeos do formato Shorts
+    if (isShorts) {
+      playerConfig.playerVars = {
+        ...playerConfig.playerVars,
+        loop: 1,
+        playsinline: 1,
+        controls: 1, // Permitir controles para Shorts
+        // Apenas opções suportadas pelo API do YouTube
+        fs: 1 // Permitir tela cheia para formato vertical
+      };
+    }
+    
+    const ytPlayer = new window.YT.Player(playerElementRef.current, playerConfig);
     
     setPlayer(ytPlayer);
   };
@@ -230,7 +247,7 @@ export function CustomVideoPlayer({
   return (
     <div 
       ref={playerContainerRef}
-      className="video-player-container relative w-full h-full aspect-video bg-black overflow-hidden"
+      className={`video-player-container relative w-full h-full ${isShorts ? 'aspect-[9/16] max-w-[400px] mx-auto' : 'aspect-video'} bg-black overflow-hidden`}
     >
       {/* Botão de fechar */}
       <button 

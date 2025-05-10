@@ -11,7 +11,7 @@ import erasmoAudio from "@assets/depoismento-erasmo.mp3";
 
 // IDs de vídeos do YouTube para substituir os arquivos MP4
 const nelsonVideoId = "dQw4w9WgXcQ"; // Exemplo - substitua pelo ID correto do vídeo
-const juninhoVideoId = "gMwNsjspTVU"; // Exemplo - substitua pelo ID correto do vídeo
+const juninhoVideoId = "nmJUZj85qAE"; // Vídeo shorts do Juninho Concept
 const marquinhosVideoId = "PJ_TuEoxPY0"; // Exemplo - substitua pelo ID correto do vídeo
 
 // Interface para os depoimentos
@@ -196,11 +196,28 @@ export default function TestimonialsGallery() {
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-4xl bg-gray-900 border-gray-800">
                       <div className="aspect-video w-full">
-                        <CustomVideoPlayer 
-                          videoId={testimonial.videoId || "dQw4w9WgXcQ"} 
-                          title={testimonial.title}
-                          thumbnailUrl={testimonial.thumbnail || `https://i.ytimg.com/vi/${testimonial.videoId || "dQw4w9WgXcQ"}/maxresdefault.jpg`}
-                        />
+                        {testimonial.videoId === "nmJUZj85qAE" ? (
+                          // Especial para vídeo Shorts (formato vertical)
+                          <div className="mx-auto" style={{maxWidth: "400px", height: "100%"}}>
+                            <iframe 
+                              width="100%" 
+                              height="100%" 
+                              src={`https://www.youtube.com/embed/${testimonial.videoId}?autoplay=1&rel=0&controls=1`}
+                              title={testimonial.title}
+                              frameBorder="0"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                              style={{aspectRatio: "9/16"}}
+                            ></iframe>
+                          </div>
+                        ) : (
+                          // CustomVideoPlayer para vídeos normais
+                          <CustomVideoPlayer 
+                            videoId={testimonial.videoId || "dQw4w9WgXcQ"} 
+                            title={testimonial.title}
+                            thumbnailUrl={testimonial.thumbnail || `https://i.ytimg.com/vi/${testimonial.videoId || "dQw4w9WgXcQ"}/maxresdefault.jpg`}
+                          />
+                        )}
                       </div>
                       <div className="p-4">
                         <h3 className="text-xl font-bold text-white">{testimonial.title}</h3>

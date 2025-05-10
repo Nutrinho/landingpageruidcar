@@ -42,8 +42,8 @@ export default function SuccessCases() {
       name: "Juninho Concept",
       location: "São Paulo, SP",
       mediaType: "youtube",
-      videoId: "gMwNsjspTVU", // ID do vídeo no YouTube
-      thumbnail: "https://i.ytimg.com/vi/gMwNsjspTVU/maxresdefault.jpg",
+      videoId: "nmJUZj85qAE", // Vídeo shorts do Juninho Concept
+      thumbnail: "https://i.ytimg.com/vi/nmJUZj85qAE/maxresdefault.jpg",
       testimonial: "O RuidCar se tornou indispensável no nosso dia a dia. Nos permitiu criar um serviço exclusivo de diagnóstico que os clientes valorizam muito.",
       statsJson: JSON.stringify([
         { label: "Valor por diagnóstico", value: "R$ 800,00" },
@@ -285,15 +285,32 @@ export default function SuccessCases() {
                          onClick={() => toggleMedia((testimonial as any).videoId || '')}>
                       {activeMedia === (testimonial as any).videoId ? (
                         <div className="w-full h-full">
-                          <iframe 
-                            width="100%" 
-                            height="100%" 
-                            src={`https://www.youtube.com/embed/${(testimonial as any).videoId}?autoplay=1&rel=0`}
-                            title={testimonial.name}
-                            frameBorder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowFullScreen
-                          ></iframe>
+                          {(testimonial as any).videoId === "nmJUZj85qAE" ? (
+                            // Formato especial para vídeos Shorts (formato vertical)
+                            <div className="mx-auto" style={{maxWidth: "400px", height: "100%"}}>
+                              <iframe 
+                                width="100%" 
+                                height="100%" 
+                                src={`https://www.youtube.com/embed/${(testimonial as any).videoId}?autoplay=1&rel=0&controls=1`}
+                                title={testimonial.name}
+                                frameBorder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowFullScreen
+                                style={{aspectRatio: "9/16"}}
+                              ></iframe>
+                            </div>
+                          ) : (
+                            // Formato normal para vídeos comuns (16:9)
+                            <iframe 
+                              width="100%" 
+                              height="100%" 
+                              src={`https://www.youtube.com/embed/${(testimonial as any).videoId}?autoplay=1&rel=0`}
+                              title={testimonial.name}
+                              frameBorder="0"
+                              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                              allowFullScreen
+                            ></iframe>
+                          )}
                         </div>
                       ) : (
                         <>
