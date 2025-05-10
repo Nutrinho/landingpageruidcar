@@ -4,6 +4,26 @@
  */
 
 /**
+ * Verifica se o modo de teste internacional está ativado via parâmetro na URL
+ * Para teste: adicionar ?country=international (ou ?country=int) na URL
+ */
+const isInternationalTestModeActive = (): boolean => {
+  try {
+    if (typeof window === 'undefined') return false;
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const countryParam = urlParams.get('country');
+    
+    return countryParam === 'international' || 
+           countryParam === 'int' || 
+           countryParam === 'external';
+  } catch (error) {
+    console.error('Erro ao verificar modo de teste internacional:', error);
+    return false;
+  }
+};
+
+/**
  * Uma função simplificada e segura que detecta a localização apenas pelo navegador
  * Não depende de chamadas de API externas que podem ser bloqueadas
  */
@@ -12,6 +32,12 @@ export const detectLocationSafe = (): { isBrazil: boolean } => {
   const defaultConfig = { isBrazil: true };
   
   try {
+    // Verifica se modo de teste internacional está ativado
+    if (isInternationalTestModeActive()) {
+      console.log('🌎 Modo de teste internacional ativado via URL');
+      return { isBrazil: false };
+    }
+    
     // Se não tivermos acesso ao navegador, retorna o padrão
     if (typeof window === 'undefined' || !window.navigator) {
       return defaultConfig;

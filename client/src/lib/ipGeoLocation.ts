@@ -29,11 +29,37 @@ export const INTERNATIONAL_WHATSAPP = {
 };
 
 /**
+ * Verifica se o modo de teste internacional está ativado via parâmetro na URL
+ * Para teste: adicionar ?country=international (ou ?country=int) na URL
+ */
+const isInternationalTestModeActive = (): boolean => {
+  try {
+    if (typeof window === 'undefined') return false;
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const countryParam = urlParams.get('country');
+    
+    return countryParam === 'international' || 
+           countryParam === 'int' || 
+           countryParam === 'external';
+  } catch (error) {
+    console.error('Erro ao verificar modo de teste internacional:', error);
+    return false;
+  }
+};
+
+/**
  * Detects the user's country based on their IP address using ipinfo.io
  * @returns Promise with country code (e.g., 'BR', 'US')
  */
 export const detectCountryByIP = async (): Promise<string | null> => {
   try {
+    // Verifica se o modo de teste internacional está ativado
+    if (isInternationalTestModeActive()) {
+      console.log("🌎 Modo de teste internacional ativado via URL param - simulando país: US");
+      return "US"; // Simula Estados Unidos
+    }
+    
     // Adicionamos um tempo limite maior para evitar problemas de rede
     const response = await axios.get<IPInfoResponse>('https://ipinfo.io?token=9473f46e9baeed', {
       timeout: 5000,

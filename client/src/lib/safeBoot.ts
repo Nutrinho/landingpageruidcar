@@ -8,12 +8,91 @@ import { BRAZIL_WHATSAPP, INTERNATIONAL_WHATSAPP } from './ipGeoLocation';
 import { detectLocationSafe } from './safeGeoLocation';
 
 /**
+ * Verifica se o modo de teste internacional está ativado via parâmetro na URL
+ * Para teste: adicionar ?country=international (ou ?country=int) na URL
+ */
+const isInternationalTestModeActive = (): boolean => {
+  try {
+    if (typeof window === 'undefined') return false;
+    
+    const urlParams = new URLSearchParams(window.location.search);
+    const countryParam = urlParams.get('country');
+    
+    return countryParam === 'international' || 
+           countryParam === 'int' || 
+           countryParam === 'external';
+  } catch (error) {
+    console.error('Erro ao verificar modo de teste internacional:', error);
+    return false;
+  }
+};
+
+/**
  * Alterna o WhatsApp e visibilidade de email com base na localização
  * Método extremamente seguro que nunca quebrará o aplicativo
  */
 export const safeBootApplication = () => {
   try {
     console.log('Iniciando boot seguro da aplicação...');
+    
+    // Verifica primeiro se estamos no modo de teste internacional
+    if (isInternationalTestModeActive()) {
+      console.log('🌎 Modo de teste internacional ativado via URL param no SafeBoot');
+      
+      // Configura como visitante internacional
+      const isBrazil = false;
+      console.log('Localização forçada para internacional via parâmetro URL');
+      
+      // Configurações de contato para internacional
+      const contactInfo = INTERNATIONAL_WHATSAPP;
+      
+      // Função para atualização segura do DOM que será executada em múltiplos momentos
+      const updateDOM = () => {
+        try {
+          console.log('Atualizando DOM com configuração internacional forçada...');
+          
+          // Atualizar links de WhatsApp
+          const waLinks = document.querySelectorAll('a[href*="wa.me/"]');
+          waLinks.forEach(link => {
+            try {
+              link.setAttribute('href', contactInfo.link);
+            } catch (e) {
+              // Ignora erros individuais
+            }
+          });
+          
+          // Atualizar textos de WhatsApp
+          const wppTexts = document.querySelectorAll('.wpp-text');
+          wppTexts.forEach(element => {
+            try {
+              element.innerHTML = `WhatsApp: <a id="wpp-link" href="${contactInfo.link}">${contactInfo.number}</a>`;
+            } catch (e) {
+              // Ignora erros individuais
+            }
+          });
+          
+          // Esconder ou mostrar emails baseado na localização
+          const emailTabs = document.querySelectorAll('#email-tab');
+          emailTabs.forEach(tab => {
+            try {
+              (tab as HTMLElement).style.display = isBrazil ? 'block' : 'none';
+            } catch (e) {
+              // Ignora erros individuais
+            }
+          });
+        } catch (e) {
+          console.error('Erro no safeBoot ao atualizar DOM:', e);
+        }
+      };
+      
+      // Executa atualizações em diferentes momentos
+      updateDOM();
+      setTimeout(updateDOM, 500);
+      setTimeout(updateDOM, 1500);
+      setTimeout(updateDOM, 3000);
+      
+      return;
+    }
     
     // Tentar detectar país com método resiliente
     let isBrazil = true;
