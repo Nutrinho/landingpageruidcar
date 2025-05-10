@@ -12,7 +12,7 @@ import erasmoAudio from "@assets/depoismento-erasmo.mp3";
 // IDs de vídeos do YouTube para substituir os arquivos MP4
 const nelsonVideoId = "OG1NmuPoxuc"; // Vídeo shorts do Nelson da Box Express
 const juninhoVideoId = "nmJUZj85qAE"; // Vídeo shorts do Juninho Concept
-const marquinhosVideoId = "PJ_TuEoxPY0"; // Exemplo - substitua pelo ID correto do vídeo
+const marquinhosVideoId = "rUZA3yT2occ"; // Vídeo shorts do Marquinho da JMX
 
 // Interface para os depoimentos
 interface TestimonialStat {

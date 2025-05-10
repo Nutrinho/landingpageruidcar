@@ -42,8 +42,8 @@ export default function SuccessCases() {
       name: "Maquinho JMX",
       location: "Rio de Janeiro, RJ",
       mediaType: "youtube",
-      videoId: "PJ_TuEoxPY0", // ID do vídeo no YouTube
-      thumbnail: "https://i.ytimg.com/vi/PJ_TuEoxPY0/maxresdefault.jpg",
+      videoId: "rUZA3yT2occ", // Vídeo shorts do Marquinho da JMX
+      thumbnail: "https://i.ytimg.com/vi/rUZA3yT2occ/maxresdefault.jpg",
       testimonial: "O equipamento RuidCar é revolucionário para nossa oficina. Conseguimos diagnosticar problemas complexos em minutos, o que antes levava horas de trabalho.",
       statsJson: JSON.stringify([
         { label: "Aumento de faturamento", value: "195%" },
