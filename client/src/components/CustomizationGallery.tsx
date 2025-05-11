@@ -1,9 +1,10 @@
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { ChevronLeft, ChevronRight, Paintbrush } from "lucide-react";
+import { ChevronLeft, ChevronRight, Paintbrush, X, ZoomIn, ZoomOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
+import { Dialog, DialogContent, DialogClose } from "@/components/ui/dialog";
 
 // Importação das imagens
 import magentaImage from "@assets/colors/B54E00D8-D806-48A4-BB6A-4CB812AD5B5B.jpg";
@@ -44,6 +45,7 @@ export default function CustomizationGallery() {
   const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
   const [activeColor, setActiveColor] = useState(0);
   const [activeImage, setActiveImage] = useState(0);
+  const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 
   const colorOptions: ColorOption[] = [
     {
@@ -124,6 +126,14 @@ export default function CustomizationGallery() {
     setActiveColor(index);
     setActiveImage(0); // Reset active image when changing color
   };
+  
+  const openGallery = () => {
+    setIsGalleryOpen(true);
+  };
+  
+  const closeGallery = () => {
+    setIsGalleryOpen(false);
+  };
 
   return (
     <section id="customization" className="py-16 bg-background" ref={sectionRef}>
@@ -149,11 +159,20 @@ export default function CustomizationGallery() {
           >
             {colorOptions[activeColor].examples.length > 0 && (
               <div className="relative pb-[75%]">
-                <img 
-                  src={colorOptions[activeColor].examples[activeImage].src}
-                  alt={colorOptions[activeColor].examples[activeImage].alt}
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+                <button 
+                  onClick={openGallery}
+                  className="absolute inset-0 w-full h-full group cursor-zoom-in"
+                  aria-label={t('customization.open_gallery', 'Abrir galeria de imagens')}
+                >
+                  <img 
+                    src={colorOptions[activeColor].examples[activeImage].src}
+                    alt={colorOptions[activeColor].examples[activeImage].alt}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <ZoomIn className="h-8 w-8 text-white" />
+                  </div>
+                </button>
                 <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
                   <p className="text-white font-semibold text-lg flex items-center">
                     <Paintbrush className="h-5 w-5 mr-2" />
@@ -264,6 +283,87 @@ export default function CustomizationGallery() {
           </motion.div>
         </div>
       </div>
+
+      {/* Galeria de Imagens em Popup */}
+      <Dialog open={isGalleryOpen} onOpenChange={setIsGalleryOpen}>
+        <DialogContent className="max-w-[95vw] max-h-[95vh] w-auto p-0 bg-black border-gray-800 overflow-hidden">
+          <div className="relative w-full h-full flex flex-col">
+            {/* Imagem grande */}
+            <div className="relative w-full flex-1 flex items-center justify-center bg-black overflow-hidden">
+              <img 
+                src={colorOptions[activeColor].examples[activeImage].src}
+                alt={colorOptions[activeColor].examples[activeImage].alt}
+                className="max-w-full max-h-[85vh] object-contain"
+              />
+              
+              {/* Botão fechar */}
+              <Button 
+                variant="outline" 
+                size="icon" 
+                onClick={closeGallery}
+                className="absolute top-2 right-2 h-8 w-8 rounded-full bg-black/50 hover:bg-black/80 text-white border-gray-700"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+              
+              {/* Navegação */}
+              {colorOptions[activeColor].examples.length > 1 && (
+                <>
+                  <div className="absolute left-2 top-1/2 transform -translate-y-1/2">
+                    <Button 
+                      variant="outline" 
+                      size="icon" 
+                      className="h-10 w-10 rounded-full bg-black/50 hover:bg-black/80 text-white border-gray-700"
+                      onClick={prevImage}
+                    >
+                      <ChevronLeft className="h-6 w-6" />
+                    </Button>
+                  </div>
+                  
+                  <div className="absolute right-2 top-1/2 transform -translate-y-1/2">
+                    <Button 
+                      variant="outline" 
+                      size="icon" 
+                      className="h-10 w-10 rounded-full bg-black/50 hover:bg-black/80 text-white border-gray-700"
+                      onClick={nextImage}
+                    >
+                      <ChevronRight className="h-6 w-6" />
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+            
+            {/* Miniaturas e legenda */}
+            <div className="p-4 bg-black text-white">
+              <p className="text-white text-center mb-2">
+                {colorOptions[activeColor].examples[activeImage].alt}
+              </p>
+              
+              {colorOptions[activeColor].examples.length > 1 && (
+                <div className="flex justify-center gap-2 mt-2 overflow-x-auto py-2">
+                  {colorOptions[activeColor].examples.map((example, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setActiveImage(index)}
+                      className={cn(
+                        "h-16 w-16 flex-shrink-0 rounded overflow-hidden border-2 transition-all",
+                        activeImage === index ? "border-primary" : "border-transparent opacity-60 hover:opacity-100"
+                      )}
+                    >
+                      <img 
+                        src={example.src} 
+                        alt={`Miniatura ${index + 1}`}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
