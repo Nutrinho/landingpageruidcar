@@ -11,9 +11,9 @@ interface VideoSalesLetterProps {
 }
 
 export default function VideoSalesLetter({ 
-  videoId = "gMwNsjspTVU", // ID do vídeo do YouTube
-  thumbnailUrl = "https://i.ytimg.com/vi/gMwNsjspTVU/maxresdefault.jpg", // Thumbnail do YouTube
-  title = "Descubra como o RuidCar pode transformar sua oficina"
+  videoId = "mui5tsyfXiE", // ID do vídeo do YouTube
+  thumbnailUrl = "https://i.ytimg.com/vi/mui5tsyfXiE/maxresdefault.jpg", // Thumbnail do YouTube
+  title = "Descubra como o RuidCar revoluciona diagnósticos automotivos"
 }: VideoSalesLetterProps) {
   const { t } = useTranslation();
   const [isPlaying, setIsPlaying] = useState(false);
