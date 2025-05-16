@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import '../styles/premium-landing.css';
+import { useEffect, useState } from 'react';
+import '../styles/premium-landing.css'; // Estilos específicos para a página premium
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
@@ -10,7 +10,6 @@ export default function PremiumLanding() {
   const { t } = useTranslation();
   const [isContentLoaded, setIsContentLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const youtubePlayerRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     // Check if device is mobile
@@ -23,18 +22,6 @@ export default function PremiumLanding() {
     
     // Display content immediately
     setIsContentLoaded(true);
-    
-    // Load YouTube iframe API
-    const loadYouTubeIframeAPI = () => {
-      if (!window.YT) {
-        const tag = document.createElement('script');
-        tag.src = 'https://www.youtube.com/iframe_api';
-        const firstScriptTag = document.getElementsByTagName('script')[0];
-        firstScriptTag.parentNode?.insertBefore(tag, firstScriptTag);
-      }
-    };
-    
-    loadYouTubeIframeAPI();
     
     // Add event listener to handle window resizing
     const handleResize = () => {
@@ -72,20 +59,22 @@ export default function PremiumLanding() {
 
   return (
     <div className="premium-container">
-      {/* YouTube background video com diferentes configurações para mobile e desktop */}
-      <div className="youtube-background">
-        {/* Usado o mesmo iframe para ambos dispositivos, mas com CSS específico 
-        para móveis aplicado via media queries */}
-        <iframe 
-          ref={youtubePlayerRef}
-          width="100%" 
-          height="100%" 
-          src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=0&showinfo=0&rel=0&autoplay=1&mute=1&loop=1&playlist=NZKot1QLwDM&playsinline=1&enablejsapi=1&modestbranding=1" 
-          title="Background Video"
-          frameBorder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        ></iframe>
+      {/* Video background para melhor compatibilidade com dispositivos móveis */}
+      <div className="video-background">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="w-full h-full object-cover"
+          style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+        >
+          <source 
+            src="/src/assets/videos/ruidcar-bg.mp4" 
+            type="video/mp4"
+          />
+        </video>
       </div>
       
       {/* Overlay to enhance text visibility */}
