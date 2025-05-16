@@ -48,6 +48,9 @@
 @media (max-width: 768px) {
   .video-background video {
     min-height: 100vh;
+    height: 100vh !important; /* Forçar altura */
+    width: auto !important; /* Permitir que a largura se ajuste */
+    position: fixed !important; /* Fixar mesmo em overflow */
   }
 }
 

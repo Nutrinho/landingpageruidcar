@@ -3,8 +3,9 @@ import '../styles/premium-landing.css'; // Estilos específicos para a página p
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 
-// Import the logo
+// Import assets
 import logoImage from '../assets/logo.png';
+import backgroundVideo from '../assets/videos/ruidcar-bg.mp4';
 
 export default function PremiumLanding() {
   const { t } = useTranslation();
@@ -67,14 +68,10 @@ export default function PremiumLanding() {
           loop
           playsInline
           preload="auto"
+          src={backgroundVideo}
           className="w-full h-full object-cover"
           style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-        >
-          <source 
-            src="/src/assets/videos/ruidcar-bg.mp4" 
-            type="video/mp4"
-          />
-        </video>
+        ></video>
       </div>
       
       {/* Overlay to enhance text visibility */}
