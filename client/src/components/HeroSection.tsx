@@ -11,7 +11,7 @@ import ruidcarImg from "@assets/ruidcar_sec1.png";
 
 export default function HeroSection() {
   const { t } = useTranslation();
-  
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -21,7 +21,7 @@ export default function HeroSection() {
       }
     }
   };
-  
+
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
     visible: {
@@ -46,7 +46,7 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-      
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho principal */}
         <div className="text-center mb-10">
@@ -58,7 +58,7 @@ export default function HeroSection() {
           >
             <span className="text-primary">RUIDCAR:</span> {t('hero.title').split(':')[1]}
           </motion.h1>
-          
+
           <motion.h2 
             className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
@@ -68,7 +68,7 @@ export default function HeroSection() {
             {t('hero.subtitle')}
           </motion.h2>
         </div>
-        
+
         {/* VSL e benefícios */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Vídeo Principal (VSL) */}
@@ -81,20 +81,20 @@ export default function HeroSection() {
               <VideoSalesLetter 
                 title={t('vsl.title')}
               />
-              
+
               {/* Badge "Homologado" */}
               <div className="mt-3 flex items-center justify-start gap-4">
                 <div className="bg-accent text-accent-foreground/90 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
                   <Award className="w-4 h-4 mr-1 text-primary" />
                   {t('vsl.badges.volkswagen')}
                 </div>
-                
+
                 <div className="bg-accent text-accent-foreground/90 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
                   <CheckCircle className="w-4 h-4 mr-1 text-primary" />
                   {t('vsl.badges.workshops')}
                 </div>
               </div>
-              
+
               {/* CTA Principal */}
               <motion.div 
                 className="mt-6"
@@ -113,7 +113,7 @@ export default function HeroSection() {
               </motion.div>
             </motion.div>
           </div>
-          
+
           {/* Benefícios e métricas */}
           <div className="lg:col-span-4">
             <motion.div 
@@ -128,7 +128,7 @@ export default function HeroSection() {
               >
                 {t('hero.results.title')}
               </motion.h3>
-              
+
               <motion.div 
                 className="space-y-4"
                 variants={itemVariants}
@@ -138,24 +138,24 @@ export default function HeroSection() {
                   <p className="text-3xl font-bold text-primary">{t('hero.results.diagnose.value')}</p>
                   <p className="text-xs text-muted-foreground">{t('hero.results.diagnose.comparison')}</p>
                 </div>
-                
+
                 <div className="border-l-4 border-primary pl-4 py-1">
                   <p className="text-sm text-muted-foreground">{t('hero.results.revenue.label')}</p>
                   <p className="text-3xl font-bold text-primary">{t('hero.results.revenue.value')}</p>
                   <p className="text-xs text-muted-foreground">{t('hero.results.revenue.description')}</p>
                 </div>
-                
+
                 <div className="border-l-4 border-primary pl-4 py-1">
                   <p className="text-sm text-muted-foreground">{t('hero.results.conversion.label')}</p>
                   <p className="text-3xl font-bold text-primary">{t('hero.results.conversion.value')}</p>
                   <p className="text-xs text-muted-foreground">{t('hero.results.conversion.description')}</p>
                 </div>
-                
+
                 <div className="text-xs text-muted-foreground/80 mt-2 italic">
                   * Este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.
                 </div>
               </motion.div>
-              
+
               <motion.div
                 variants={itemVariants}
               >
@@ -169,7 +169,7 @@ export default function HeroSection() {
                 </StarBorder>
               </motion.div>
             </motion.div>
-            
+
             {/* Botão de demonstração técnica */}
             <div className="mt-4">
               <DemoVideo buttonVariant="compact" />
@@ -177,6 +177,23 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
+      
+      <div className="video-background">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="w-full h-full object-cover"
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          >
+            <source 
+              src="/assets/videos/ruidcar-bg.mp4" 
+              type="video/mp4"
+            />
+          </video>
+        </div>
     </section>
   );
 }
