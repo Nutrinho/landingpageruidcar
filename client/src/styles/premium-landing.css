@@ -51,7 +51,33 @@
     height: 100vh !important; /* Forçar altura */
     width: auto !important; /* Permitir que a largura se ajuste */
     position: fixed !important; /* Fixar mesmo em overflow */
+    z-index: -1 !important;
+    -webkit-transform: translateZ(0) !important;
+    transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
+    perspective: 1000px !important;
+    will-change: transform !important;
   }
+  
+  /* Substituto para iOS quando o vídeo não reproduzir automaticamente */
+  .video-background::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, #111, #333, #111);
+    opacity: 0;
+    z-index: -2;
+    animation: gradientBg 8s ease infinite;
+  }
+}
+
+@keyframes gradientBg {
+  0% { background-position: 0% 50%; opacity: 0.7; }
+  50% { background-position: 100% 50%; opacity: 0.5; }
+  100% { background-position: 0% 50%; opacity: 0.7; }
 }
 
 /* Estilos para o background com YouTube */

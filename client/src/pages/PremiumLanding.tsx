@@ -11,7 +11,9 @@ export default function PremiumLanding() {
   const { t } = useTranslation();
   const [isContentLoaded, setIsContentLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
 
+  // Effect para controle do dispositivo móvel
   useEffect(() => {
     // Check if device is mobile
     const checkMobile = () => {
@@ -30,8 +32,56 @@ export default function PremiumLanding() {
     };
     
     window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
   }, []);
+  
+  // Effect específico para controle de vídeo
+  useEffect(() => {
+    if (!videoElement) return;
+    
+    // Forçar play no vídeo
+    const playVideo = () => {
+      if (videoElement) {
+        const playPromise = videoElement.play();
+        
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            console.log('Vídeo iniciado com sucesso');
+          }).catch(error => {
+            console.log('Reprodução automática impedida:', error);
+            
+            // Adicionar evento para iniciar o vídeo ao toque na tela
+            const playVideoOnInteraction = () => {
+              videoElement.play()
+                .then(() => console.log('Vídeo iniciado por interação'))
+                .catch(e => console.log('Falha ao iniciar vídeo:', e));
+              
+              // Remover ouvintes após a primeira interação
+              document.removeEventListener('touchstart', playVideoOnInteraction);
+              document.removeEventListener('click', playVideoOnInteraction);
+            };
+            
+            document.addEventListener('touchstart', playVideoOnInteraction);
+            document.addEventListener('click', playVideoOnInteraction);
+          });
+        }
+      }
+    };
+    
+    // Tentar reproduzir várias vezes para garantir a execução
+    playVideo();
+    const timer1 = setTimeout(playVideo, 500);
+    const timer2 = setTimeout(playVideo, 1000);
+    const timer3 = setTimeout(playVideo, 2000);
+    
+    return () => {
+      clearTimeout(timer1);
+      clearTimeout(timer2);
+      clearTimeout(timer3);
+    };
+  }, [videoElement]);
 
   // Staggered animation variants
   const containerVariants = {
@@ -63,14 +113,19 @@ export default function PremiumLanding() {
       {/* Video background para melhor compatibilidade com dispositivos móveis */}
       <div className="video-background">
         <video
-          autoPlay
-          muted
-          loop
-          playsInline
+          ref={el => setVideoElement(el)}
+          autoPlay={true}
+          muted={true}
+          loop={true}
+          playsInline={true}
           preload="auto"
           src={backgroundVideo}
           className="w-full h-full object-cover"
           style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          x-webkit-airplay="allow"
+          x5-playsinline="true"
+          webkit-playsinline="true"
+          data-wf-ignore="true"
         ></video>
       </div>
       
