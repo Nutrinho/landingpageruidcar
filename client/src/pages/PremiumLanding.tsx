@@ -126,7 +126,7 @@ export default function PremiumLanding() {
           </motion.a>
           
           <motion.a 
-            href="https://localize.ruidcar.com.br" 
+            href="https://www.google.com/maps/d/edit?mid=1ToleaEmY5K-ccDkxsWb7N_U-H9HUDJI&usp=sharing" 
             target="_blank" 
             rel="noopener noreferrer"
             className="premium-button button-locate"
