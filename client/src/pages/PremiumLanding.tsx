@@ -80,6 +80,20 @@ export default function PremiumLanding() {
         initial="hidden"
         animate={isContentLoaded ? "visible" : "hidden"}
       >
+        <motion.p 
+          className="bible-quote"
+          variants={itemVariants}
+        >
+          "Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes."
+        </motion.p>
+        
+        <motion.p 
+          className="bible-reference"
+          variants={itemVariants}
+        >
+          Jeremias 33:3
+        </motion.p>
+        
         <motion.div 
           className="logo-container"
           variants={itemVariants}
@@ -96,20 +110,6 @@ export default function PremiumLanding() {
           variants={itemVariants}
         >
           {t('premium.subtitle', 'A solução definitiva para diagnóstico automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.')}
-        </motion.p>
-
-        <motion.p 
-          className="bible-quote"
-          variants={itemVariants}
-        >
-          "Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes."
-        </motion.p>
-        
-        <motion.p 
-          className="bible-reference"
-          variants={itemVariants}
-        >
-          Jeremias 33:3
         </motion.p>
         
         <motion.div 
