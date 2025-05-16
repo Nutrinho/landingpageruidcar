@@ -63,6 +63,24 @@
   filter: brightness(0.7); /* Escurece um pouco o vídeo para melhorar contraste com o texto */
 }
 
+/* Garante tratamento adequado do YouTube em dispositivos móveis */
+@media (max-width: 768px) {
+  .youtube-background iframe {
+    width: 300%;
+    height: 100vh;
+  }
+  
+  /* Escurece mais o overlay em dispositivos móveis para melhorar visibilidade */
+  .gradient-overlay {
+    background: linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.7) 0%,
+      rgba(0, 0, 0, 0.6) 50%,
+      rgba(0, 0, 0, 0.7) 100%
+    );
+  }
+}
+
 @media (min-aspect-ratio: 16/9) {
   .youtube-background iframe {
     /* Altura mais alta para cobrir a tela */

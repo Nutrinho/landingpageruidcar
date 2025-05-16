@@ -9,15 +9,23 @@ import logoImage from '../assets/logo.png';
 export default function PremiumLanding() {
   const { t } = useTranslation();
   const [isContentLoaded, setIsContentLoaded] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const youtubePlayerRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    // YouTube embed API
+    // Check if device is mobile
+    const checkMobile = () => {
+      const userAgent = navigator.userAgent.toLowerCase();
+      return /android|webos|iphone|ipad|ipod|blackberry|windows phone/i.test(userAgent);
+    };
+    
+    setIsMobile(checkMobile());
+    
+    // Display content immediately
+    setIsContentLoaded(true);
+    
+    // Load YouTube iframe API
     const loadYouTubeIframeAPI = () => {
-      // Display content immediately instead of waiting for video
-      setIsContentLoaded(true);
-      
-      // Load YouTube iframe API
       if (!window.YT) {
         const tag = document.createElement('script');
         tag.src = 'https://www.youtube.com/iframe_api';
@@ -27,6 +35,14 @@ export default function PremiumLanding() {
     };
     
     loadYouTubeIframeAPI();
+    
+    // Add event listener to handle window resizing
+    const handleResize = () => {
+      setIsMobile(checkMobile());
+    };
+    
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
   }, []);
 
   // Staggered animation variants
@@ -56,13 +72,15 @@ export default function PremiumLanding() {
 
   return (
     <div className="premium-container">
-      {/* YouTube background video */}
+      {/* YouTube background video com diferentes configurações para mobile e desktop */}
       <div className="youtube-background">
+        {/* Usado o mesmo iframe para ambos dispositivos, mas com CSS específico 
+        para móveis aplicado via media queries */}
         <iframe 
           ref={youtubePlayerRef}
           width="100%" 
           height="100%" 
-          src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=0&showinfo=0&rel=0&autoplay=1&loop=1&playlist=NZKot1QLwDM&mute=1&playsinline=1&enablejsapi=1" 
+          src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=0&showinfo=0&rel=0&autoplay=1&mute=1&loop=1&playlist=NZKot1QLwDM&playsinline=1&enablejsapi=1&modestbranding=1" 
           title="Background Video"
           frameBorder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
