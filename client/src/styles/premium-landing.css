@@ -83,30 +83,43 @@
   100% { transform: scale(1); opacity: 1; }
 }
 
-/* Correção para garantir que o vídeo sempre funcione em dispositivos móveis */
+/* Estilo para a imagem de fundo em mobile */
+.image-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  background-color: #000;
+}
+
+.image-background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8; /* Escurecer ligeiramente a imagem para melhorar legibilidade do texto */
+  filter: brightness(0.7) contrast(1.1); /* Ajustar contraste */
+}
+
+/* Media query para dispositivos móveis */
 @media (max-width: 768px) {
-  .video-background video {
-    min-height: 100vh;
-    height: 100vh !important; /* Forçar altura */
-    width: auto !important; /* Permitir que a largura se ajuste */
-    position: fixed !important; /* Fixar mesmo em overflow */
-    z-index: -1 !important;
-    object-fit: cover !important;
+  /* Ajustes específicos para dispositivos móveis */
+  .image-background img {
+    object-position: center; /* Centralizar imagem */
   }
   
-  /* Fundo gradiente para quando o vídeo não estiver rodando */
-  .video-background::before {
+  /* Fundo gradiente para melhorar contraste */
+  .image-background::after {
     content: "";
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(120deg, #111, #333, #111);
-    opacity: 0.8;
-    z-index: -2;
-    background-size: 200% 200%;
-    animation: gradientBg 8s ease infinite;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.5) 100%);
+    z-index: 1;
   }
 }
 

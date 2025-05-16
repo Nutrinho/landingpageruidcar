@@ -5,21 +5,23 @@ import { useTranslation } from 'react-i18next';
 
 // Import assets
 import logoImage from '../assets/logo.png';
-import backgroundVideo from '../assets/videos/ruidcar-bg.mp4';
+import backgroundMobileImage from '../assets/images/ruidcar-background-mobile.jpg';
 
 export default function PremiumLanding() {
   const { t } = useTranslation();
   const [isContentLoaded, setIsContentLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
-  const [videoStarted, setVideoStarted] = useState(false);
 
-  // Effect para controle do dispositivo móvel
+  // Effect para controle do dispositivo móvel e detecção de tamanho de tela
   useEffect(() => {
-    // Check if device is mobile
+    // Verifica se é um dispositivo móvel
     const checkMobile = () => {
       const userAgent = navigator.userAgent.toLowerCase();
-      return /android|webos|iphone|ipad|ipod|blackberry|windows phone/i.test(userAgent);
+      const isMobileDevice = /android|webos|iphone|ipad|ipod|blackberry|windows phone/i.test(userAgent);
+      const isSmallScreen = window.innerWidth < 768;
+      
+      // Considerar como mobile se for um dispositivo móvel OU se a tela for pequena
+      return isMobileDevice || isSmallScreen;
     };
     
     setIsMobile(checkMobile());
@@ -27,35 +29,22 @@ export default function PremiumLanding() {
     // Display content immediately
     setIsContentLoaded(true);
     
-    // Add event listener to handle window resizing
+    // Listener para redimensionamento de janela
     const handleResize = () => {
       setIsMobile(checkMobile());
     };
     
+    // Inicializar detecção e configurar listener
     window.addEventListener('resize', handleResize);
+    
+    // Cleanup listener
     return () => {
       window.removeEventListener('resize', handleResize);
     };
   }, []);
   
-  // Função para iniciar o vídeo manualmente
-  const handleStartVideo = () => {
-    if (videoElement) {
-      videoElement.play()
-        .then(() => {
-          console.log('Vídeo iniciado manualmente com sucesso');
-          setVideoStarted(true);
-        })
-        .catch(e => {
-          console.log('Falha ao iniciar vídeo manualmente:', e);
-          // Se falhar, pelo menos escondemos a camada de clique
-          setVideoStarted(true);
-        });
-    } else {
-      // Mesmo sem vídeo, permitimos o acesso ao conteúdo
-      setVideoStarted(true);
-    }
-  };
+  // A função de iniciar o vídeo manualmente foi removida
+  // pois agora estamos usando YouTube para desktop e imagem para mobile
 
   // Staggered animation variants
   const containerVariants = {
@@ -85,35 +74,32 @@ export default function PremiumLanding() {
   return (
     <div className="premium-container">
       {/* Video background para melhor compatibilidade com dispositivos móveis */}
-      <div className="video-background">
-        <video
-          ref={el => setVideoElement(el)}
-          autoPlay={false}
-          muted={true}
-          loop={true}
-          playsInline={true}
-          preload="auto"
-          src={backgroundVideo}
-          className="w-full h-full object-cover"
-          style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-        ></video>
-        
-        {/* Overlay com botão de play para dispositivos móveis */}
-        {!videoStarted && (
-          <div 
-            className="video-start-overlay"
-            onClick={handleStartVideo}
-          >
-            <div className="video-start-button">
-              <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polygon points="10 8 16 12 10 16 10 8"></polygon>
-              </svg>
-              <p className="video-start-text">Toque para prosseguir →</p>
-            </div>
-          </div>
-        )}
-      </div>
+      {/* Background para desktop (vídeo YouTube) */}
+      {!isMobile && (
+        <div className="youtube-background">
+          <iframe 
+            width="100%" 
+            height="100%" 
+            src="https://www.youtube.com/embed/NZKot1QLwDM?si=FHhsB_TWa3dDqNqO&controls=0&showinfo=0&rel=0&autoplay=1&mute=1&loop=1&playlist=NZKot1QLwDM&playsinline=1&enablejsapi=1&modestbranding=1" 
+            title="Background Video"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </div>
+      )}
+      
+      {/* Background para mobile (imagem estática) */}
+      {isMobile && (
+        <div className="image-background">
+          <img 
+            src={backgroundMobileImage}
+            alt="RuidCar Equipment"
+            className="w-full h-full object-cover"
+            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
+          />
+        </div>
+      )}
       
       {/* Overlay to enhance text visibility */}
       <div className="gradient-overlay"></div>
