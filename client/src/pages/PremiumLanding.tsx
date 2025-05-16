@@ -88,7 +88,7 @@ export default function PremiumLanding() {
       <div className="video-background">
         <video
           ref={el => setVideoElement(el)}
-          autoPlay={true}
+          autoPlay={false}
           muted={true}
           loop={true}
           playsInline={true}
@@ -96,11 +96,23 @@ export default function PremiumLanding() {
           src={backgroundVideo}
           className="w-full h-full object-cover"
           style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-          x-webkit-airplay="allow"
-          x5-playsinline="true"
-          webkit-playsinline="true"
-          data-wf-ignore="true"
         ></video>
+        
+        {/* Overlay com botão de play para dispositivos móveis */}
+        {!videoStarted && (
+          <div 
+            className="video-start-overlay"
+            onClick={handleStartVideo}
+          >
+            <div className="video-start-button">
+              <svg viewBox="0 0 24 24" width="64" height="64" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+              </svg>
+              <p className="video-start-text">Toque para prosseguir →</p>
+            </div>
+          </div>
+        )}
       </div>
       
       {/* Overlay to enhance text visibility */}

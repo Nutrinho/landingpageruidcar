@@ -44,6 +44,45 @@
   }
 }
 
+/* Interface de toque para iniciar vídeo */
+.video-start-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  z-index: 10;
+  cursor: pointer;
+}
+
+.video-start-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #FF6600;
+  text-shadow: 0 0 10px rgba(255, 102, 0, 0.5);
+  animation: pulse 2s infinite;
+}
+
+.video-start-text {
+  margin-top: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 /* Correção para garantir que o vídeo sempre funcione em dispositivos móveis */
 @media (max-width: 768px) {
   .video-background video {
@@ -52,14 +91,10 @@
     width: auto !important; /* Permitir que a largura se ajuste */
     position: fixed !important; /* Fixar mesmo em overflow */
     z-index: -1 !important;
-    -webkit-transform: translateZ(0) !important;
-    transform: translateZ(0) !important;
-    backface-visibility: hidden !important;
-    perspective: 1000px !important;
-    will-change: transform !important;
+    object-fit: cover !important;
   }
   
-  /* Substituto para iOS quando o vídeo não reproduzir automaticamente */
+  /* Fundo gradiente para quando o vídeo não estiver rodando */
   .video-background::before {
     content: "";
     position: absolute;
@@ -68,8 +103,9 @@
     width: 100%;
     height: 100%;
     background: linear-gradient(120deg, #111, #333, #111);
-    opacity: 0;
+    opacity: 0.8;
     z-index: -2;
+    background-size: 200% 200%;
     animation: gradientBg 8s ease infinite;
   }
 }
