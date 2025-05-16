@@ -12,6 +12,7 @@ export default function PremiumLanding() {
   const [isContentLoaded, setIsContentLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const [videoStarted, setVideoStarted] = useState(false);
 
   // Effect para controle do dispositivo móvel
   useEffect(() => {
@@ -37,51 +38,24 @@ export default function PremiumLanding() {
     };
   }, []);
   
-  // Effect específico para controle de vídeo
-  useEffect(() => {
-    if (!videoElement) return;
-    
-    // Forçar play no vídeo
-    const playVideo = () => {
-      if (videoElement) {
-        const playPromise = videoElement.play();
-        
-        if (playPromise !== undefined) {
-          playPromise.then(() => {
-            console.log('Vídeo iniciado com sucesso');
-          }).catch(error => {
-            console.log('Reprodução automática impedida:', error);
-            
-            // Adicionar evento para iniciar o vídeo ao toque na tela
-            const playVideoOnInteraction = () => {
-              videoElement.play()
-                .then(() => console.log('Vídeo iniciado por interação'))
-                .catch(e => console.log('Falha ao iniciar vídeo:', e));
-              
-              // Remover ouvintes após a primeira interação
-              document.removeEventListener('touchstart', playVideoOnInteraction);
-              document.removeEventListener('click', playVideoOnInteraction);
-            };
-            
-            document.addEventListener('touchstart', playVideoOnInteraction);
-            document.addEventListener('click', playVideoOnInteraction);
-          });
-        }
-      }
-    };
-    
-    // Tentar reproduzir várias vezes para garantir a execução
-    playVideo();
-    const timer1 = setTimeout(playVideo, 500);
-    const timer2 = setTimeout(playVideo, 1000);
-    const timer3 = setTimeout(playVideo, 2000);
-    
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      clearTimeout(timer3);
-    };
-  }, [videoElement]);
+  // Função para iniciar o vídeo manualmente
+  const handleStartVideo = () => {
+    if (videoElement) {
+      videoElement.play()
+        .then(() => {
+          console.log('Vídeo iniciado manualmente com sucesso');
+          setVideoStarted(true);
+        })
+        .catch(e => {
+          console.log('Falha ao iniciar vídeo manualmente:', e);
+          // Se falhar, pelo menos escondemos a camada de clique
+          setVideoStarted(true);
+        });
+    } else {
+      // Mesmo sem vídeo, permitimos o acesso ao conteúdo
+      setVideoStarted(true);
+    }
+  };
 
   // Staggered animation variants
   const containerVariants = {
