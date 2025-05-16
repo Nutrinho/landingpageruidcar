@@ -81,7 +81,7 @@ export default function PremiumLanding() {
         animate={isContentLoaded ? "visible" : "hidden"}
       >
         <motion.p 
-          className="bible-quote"
+          className="bible-quote text-lg"
           variants={itemVariants}
         >
           "Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes."
