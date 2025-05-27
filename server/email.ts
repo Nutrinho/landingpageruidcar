@@ -68,8 +68,8 @@ function createEmailTransporter() {
   const transporter = nodemailer.createTransport({
     service: 'gmail',  // Use o serviço pré-configurado do Gmail
     auth: {
-      user: process.env.EMAIL_USER || 'seu-email@gmail.com', // Email remetente
-      pass: process.env.EMAIL_PASSWORD || 'sua-senha-ou-app-password', // Senha ou senha de app
+      user: process.env.GMAIL_USER || 'seu-email@gmail.com', // Email remetente
+      pass: process.env.GMAIL_PASS || 'sua-senha-ou-app-password', // Senha ou senha de app
     },
     secure: true, // Usa TLS
   });
@@ -85,8 +85,8 @@ function createEmailTransporter() {
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
     // Verificar se temos as credenciais configuradas
-    if (!process.env.EMAIL_USER || !process.env.EMAIL_PASSWORD) {
-      console.log('⚠️ Credenciais de email não configuradas. Configure EMAIL_USER e EMAIL_PASSWORD nas variáveis de ambiente do Replit.');
+    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
+      console.log('⚠️ Credenciais de email não configuradas. Configure GMAIL_USER e GMAIL_PASS nas variáveis de ambiente do Replit.');
       console.log('📧 Simulando envio de email:');
       console.log('- Para:', params.to);
       console.log('- Assunto:', params.subject);
