@@ -280,17 +280,17 @@ export default function ContactForm() {
                     </div>
                     
                     <div>
-                      <Label htmlFor="business-type">{t('contact.form.businessType')}</Label>
+                      <Label htmlFor="business-type">Tipo de estabelecimento</Label>
                       <Select onValueChange={(value) => setValue("businessType", value)}>
                         <SelectTrigger className={errors.businessType ? "border-red-500" : ""}>
-                          <SelectValue placeholder={t('contact.form.selectBusinessType')} />
+                          <SelectValue placeholder="Selecione o tipo de estabelecimento" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="autolavado">{t('contact.form.autolavado')}</SelectItem>
-                          <SelectItem value="officina">{t('contact.form.officina')}</SelectItem>
-                          <SelectItem value="galeria">{t('contact.form.galeria')}</SelectItem>
-                          <SelectItem value="renta">{t('contact.form.renta')}</SelectItem>
-                          <SelectItem value="otro">{t('contact.form.otro')}</SelectItem>
+                          <SelectItem value="autolavado">Lava-jato</SelectItem>
+                          <SelectItem value="officina">Oficina Mecânica</SelectItem>
+                          <SelectItem value="galeria">Galeria de Carros</SelectItem>
+                          <SelectItem value="renta">Locadora de Veículos</SelectItem>
+                          <SelectItem value="otro">Outro</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
