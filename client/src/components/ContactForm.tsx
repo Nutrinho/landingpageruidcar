@@ -286,11 +286,12 @@ export default function ContactForm() {
                           <SelectValue placeholder="Selecione o tipo de estabelecimento" />
                         </SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="autolavado">Lava-jato</SelectItem>
-                          <SelectItem value="officina">Oficina Mecânica</SelectItem>
-                          <SelectItem value="galeria">Galeria de Carros</SelectItem>
-                          <SelectItem value="renta">Locadora de Veículos</SelectItem>
-                          <SelectItem value="otro">Outro</SelectItem>
+                          <SelectItem value="montadora">Montadora</SelectItem>
+                          <SelectItem value="autocenter">Auto Center</SelectItem>
+                          <SelectItem value="oficina">Oficina Mecânica</SelectItem>
+                          <SelectItem value="blindadora">Blindadora</SelectItem>
+                          <SelectItem value="autopecas">Auto Peças</SelectItem>
+                          <SelectItem value="outros">Outros</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
