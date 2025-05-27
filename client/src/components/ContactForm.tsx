@@ -45,6 +45,7 @@ export default function ContactForm() {
   const { toast } = useToast();
   const { i18n, t } = useTranslation();
   const [isBrazil, setIsBrazil] = useState(true);
+  const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   
   // Detecta a localização do usuário usando método seguro para produção
   useEffect(() => {
@@ -138,10 +139,7 @@ export default function ContactForm() {
       return response;
     },
     onSuccess: () => {
-      toast({
-        title: "Mensagem enviada com sucesso!",
-        description: "Entraremos em contato em breve.",
-      });
+      setShowSuccessMessage(true);
       reset();
     },
     onError: (error) => {
@@ -197,71 +195,79 @@ export default function ContactForm() {
         >
           <div className="grid grid-cols-1 lg:grid-cols-2">
             <div className="p-6 lg:p-8">
-              <h3 className="text-xl font-semibold text-card-foreground mb-6">{t('contact.requestInfo')}</h3>
-              
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="full-name">{t('contact.form.fullName')}</Label>
-                    <Input 
-                      id="full-name"
-                      {...register("fullName", { required: true })}
-                      className={errors.fullName ? "border-red-500" : ""}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="company">{t('contact.form.company')}</Label>
-                    <Input 
-                      id="company"
-                      {...register("company", { required: true })}
-                      className={errors.company ? "border-red-500" : ""}
-                    />
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="email">{t('contact.form.email')}</Label>
-                    <Input 
-                      id="email"
-                      type="email"
-                      {...register("email", { 
-                        required: true,
-                        pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i 
-                      })}
-                      className={errors.email ? "border-red-500" : ""}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="whatsapp">{t('contact.form.whatsapp')}</Label>
-                    <div className={errors.whatsapp ? "border-red-500 rounded phone-input-container" : "phone-input-container"}>
-                      <PhoneInput
-                        country={'br'}
-                        inputProps={{
-                          id: 'whatsapp',
-                          name: 'whatsapp',
-                          required: true,
-                          placeholder: t('contact.form.whatsappPlaceholder')
-                        }}
-                        onChange={(value, countryData) => {
-                          setValue('whatsapp', value);
-                          setValue('country', (countryData as CountryData)?.countryCode || 'br');
-                        }}
-                        countryCodeEditable={false}
-                        enableSearch={true}
-                        disableSearchIcon={false}
-                        autoFormat={true}
-                        disableCountryCode={false}
-                        searchPlaceholder={t('contact.form.searchCountry')}
-                        searchNotFound={t('contact.form.countryNotFound')}
-                        preferredCountries={['br', 'us', 'es', 'pt', 'ar', 'co', 'mx']}
-                        inputClass="w-full"
-                        containerClass="w-full"
-                        dropdownClass="country-dropdown"
-                      />
+              {!showSuccessMessage ? (
+                <>
+                  <h3 className="text-xl font-semibold text-card-foreground mb-6">{t('contact.requestInfo')}</h3>
+                  
+                  <motion.form 
+                    onSubmit={handleSubmit(onSubmit)} 
+                    className="space-y-4"
+                    initial={{ opacity: 1, scale: 1 }}
+                    animate={showSuccessMessage ? { opacity: 0, scale: 0.95 } : { opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.3 }}
+                  >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <Label htmlFor="full-name">{t('contact.form.fullName')}</Label>
+                        <Input 
+                          id="full-name"
+                          {...register("fullName", { required: true })}
+                          className={errors.fullName ? "border-red-500" : ""}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="company">{t('contact.form.company')}</Label>
+                        <Input 
+                          id="company"
+                          {...register("company", { required: true })}
+                          className={errors.company ? "border-red-500" : ""}
+                        />
+                      </div>
                     </div>
-                  </div>
-                </div>
+                    
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <Label htmlFor="email">{t('contact.form.email')}</Label>
+                        <Input 
+                          id="email"
+                          type="email"
+                          {...register("email", { 
+                            required: true,
+                            pattern: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i 
+                          })}
+                          className={errors.email ? "border-red-500" : ""}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="whatsapp">{t('contact.form.whatsapp')}</Label>
+                        <div className={errors.whatsapp ? "border-red-500 rounded phone-input-container" : "phone-input-container"}>
+                          <PhoneInput
+                            country={'br'}
+                            inputProps={{
+                              id: 'whatsapp',
+                              name: 'whatsapp',
+                              required: true,
+                              placeholder: t('contact.form.whatsappPlaceholder')
+                            }}
+                            onChange={(value, countryData) => {
+                              setValue('whatsapp', value);
+                              setValue('country', (countryData as CountryData)?.countryCode || 'br');
+                            }}
+                            countryCodeEditable={false}
+                            enableSearch={true}
+                            disableSearchIcon={false}
+                            autoFormat={true}
+                            disableCountryCode={false}
+                            searchPlaceholder={t('contact.form.searchCountry')}
+                            searchNotFound={t('contact.form.countryNotFound')}
+                            preferredCountries={['br', 'us', 'es', 'pt', 'ar', 'co', 'mx']}
+                            inputClass="w-full"
+                            containerClass="w-full"
+                            dropdownClass="country-dropdown"
+                          />
+                        </div>
+                      </div>
+                    </div>
                 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
@@ -312,10 +318,38 @@ export default function ContactForm() {
                   />
                 </div>
                 
-                <Button type="submit" className="w-full" disabled={contactMutation.isPending}>
-                  {contactMutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}
-                </Button>
-              </form>
+                    <Button type="submit" className="w-full" disabled={contactMutation.isPending}>
+                      {contactMutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}
+                    </Button>
+                  </motion.form>
+                </>
+              ) : (
+                <motion.div
+                  className="flex flex-col items-center justify-center text-center py-12 px-4"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="bg-green-100 rounded-full p-4 mb-6">
+                    <svg className="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h3 className="text-xl font-semibold text-card-foreground mb-4">
+                    Mensagem enviada com sucesso!
+                  </h3>
+                  <p className="text-muted-foreground text-lg leading-relaxed mb-6">
+                    Recebemos suas informações! Em breve, alguém da nossa equipe entrará em contato com você pelo WhatsApp.
+                  </p>
+                  <Button 
+                    onClick={() => setShowSuccessMessage(false)} 
+                    variant="outline"
+                    className="mt-4"
+                  >
+                    Enviar nova mensagem
+                  </Button>
+                </motion.div>
+              )}
             </div>
             
             <div className="bg-accent/50 p-6 lg:p-8">
