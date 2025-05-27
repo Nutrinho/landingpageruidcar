@@ -26,15 +26,15 @@ import { detectLocationSafe, getContactInfoSafe } from '@/lib/safeGeoLocation';
 
 // Esquema de validação do formulário
 const contactFormSchema = z.object({
-  fullName: z.string().min(3, "Nome deve ter pelo menos 3 caracteres"),
-  company: z.string().min(1, "Nome da empresa é obrigatório"),
+  fullName: z.string().min(2, "Nome deve ter pelo menos 2 caracteres"),
+  company: z.string().min(2, "Empresa deve ter pelo menos 2 caracteres"),
   email: z.string().email("Email inválido"),
-  whatsapp: z.string().min(8, "WhatsApp deve ter pelo menos 8 dígitos"),
+  whatsapp: z.string().min(10, "WhatsApp deve ter pelo menos 10 dígitos"),
   city: z.string().min(2, "Cidade é obrigatória"),
   state: z.string().min(2, "Estado é obrigatório"),
-  country: z.string().optional(),
-  businessType: z.string(),
-  message: z.string().min(1, "Mensagem é obrigatória").min(10, "Mensagem deve ter pelo menos 10 caracteres")
+  country: z.string().min(2, "País é obrigatório"),
+  businessType: z.string().min(1, "Tipo de empresa é obrigatório"),
+  message: z.string().min(10, "Mensagem deve ter pelo menos 10 caracteres"),
 });
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
@@ -78,46 +78,32 @@ export default function ContactForm() {
     }
   }, [i18n.language]);
   
-  // Obter informações de contato seguras baseadas na localização
-  const contactInfo = getContactInfoSafe(isBrazil);
+  // Obter informações de contato seguras
+  const info = getContactInfoSafe(isBrazil);
   
-  // Compatibilidade com a interface antiga
-  const info = {
-    whatsapp: contactInfo.whatsapp,
-    whatsappLink: contactInfo.whatsappLink,
-    email: contactInfo.email,
-    address: "Lebón Régis, SC - " + (isBrazil ? "Brasil" : "Brazil")
-  };
-
-  // Mutation para salvar mensagem de contato
+  // Configuração da mutation para envio do formulário
   const contactMutation = useMutation({
-    mutationFn: async (data: ContactFormData) => {
-      // Primeiro salvamos na nossa base de dados interna
+    mutationFn: async (formData: ContactFormData) => {
       const response = await apiRequest('/api/contact', {
         method: 'POST',
-        body: JSON.stringify(data),
+        body: JSON.stringify(formData),
       });
       
-      // Em seguida, também enviamos para o Coda
+      // Tentar enviar para o Coda também
       try {
-        // Mapeando os campos para o formato esperado pelo Coda
-        // Usamos nomes em português para manter compatibilidade com a tabela do Coda
         const codaData = {
-          nome: data.fullName,
-          empresa: data.company,
-          email: data.email,
-          whatsapp: data.whatsapp,
-          cidade: data.city,
-          estado: data.state,
-          tipoEmpresa: data.businessType === 'officina' ? 'Oficina Mecânica' :
-                       data.businessType === 'blindadora' ? 'Blindadora' :
-                       data.businessType === 'auto-center' ? 'Auto Center' : 'Outro',
-          mensagem: data.message,
-          origem: 'Site RuidCar - Formulário de Contato',
-          dataEnvio: new Date().toLocaleString('pt-BR')
+          nome: formData.fullName,
+          empresa: formData.company,
+          email: formData.email,
+          whatsapp: formData.whatsapp,
+          cidade: formData.city,
+          estado: formData.state,
+          tipoEmpresa: formData.businessType,
+          mensagem: formData.message,
+          dataEnvio: new Date().toLocaleString('pt-BR'),
+          origem: 'Site RuidCar - Formulário de Contato'
         };
         
-        // Chamada à API do Coda
         const codaResponse = await fetch('/api/coda-send', {
           method: 'POST',
           headers: {
@@ -163,9 +149,9 @@ export default function ContactForm() {
       city: "",
       state: "",
       country: "br",
-      businessType: "officina",
-      message: ""
-    }
+      businessType: "",
+      message: "",
+    },
   });
 
   const onSubmit = (data: ContactFormData) => {
@@ -173,20 +159,25 @@ export default function ContactForm() {
   };
 
   return (
-    <section id="contact" className="py-16 bg-muted" ref={sectionRef}>
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section 
+      ref={sectionRef}
+      className="relative py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-background via-background to-accent/20"
+    >
+      <div className="max-w-6xl mx-auto">
         <motion.div 
           className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title">{t('contact.title')}</h2>
-          <p className="section-subtitle">
+          <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
+            {t('contact.title')}
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             {t('contact.subtitle')}
           </p>
         </motion.div>
-        
+
         <motion.div 
           className="bg-card rounded-xl shadow-lg overflow-hidden"
           initial={{ opacity: 0, y: 30 }}
@@ -268,56 +259,52 @@ export default function ContactForm() {
                         </div>
                       </div>
                     </div>
-                
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div>
-                    <Label htmlFor="city">{t('contact.form.city', 'Cidade')}</Label>
-                    <Input 
-                      id="city"
-                      {...register("city", { required: true })}
-                      className={errors.city ? "border-red-500" : ""}
-                      placeholder={t('contact.form.cityPlaceholder', 'Ex: São Paulo')}
-                    />
-                  </div>
-                  <div>
-                    <Label htmlFor="state">{t('contact.form.state', 'Estado')}</Label>
-                    <Input 
-                      id="state"
-                      {...register("state", { required: true })}
-                      className={errors.state ? "border-red-500" : ""}
-                      placeholder={t('contact.form.statePlaceholder', 'Ex: SP')}
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <Label htmlFor="business-type">{t('contact.form.businessType')}</Label>
-                  <Select
-                    defaultValue="officina"
-                    onValueChange={(value) => register("businessType").onChange({ target: { value } })}
-                  >
-                    <SelectTrigger id="business-type">
-                      <SelectValue placeholder={t('contact.form.businessTypePlaceholder')} />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="officina">{t('contact.form.businessTypes.workshop')}</SelectItem>
-                      <SelectItem value="blindadora">{t('contact.form.businessTypes.armoringShop')}</SelectItem>
-                      <SelectItem value="auto-center">{t('contact.form.businessTypes.autoCenter')}</SelectItem>
-                      <SelectItem value="other">{t('contact.form.businessTypes.other')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                
-                <div>
-                  <Label htmlFor="message">{t('contact.form.message')}</Label>
-                  <Textarea 
-                    id="message"
-                    rows={4}
-                    {...register("message", { required: true })}
-                    className={errors.message ? "border-red-500" : ""}
-                  />
-                </div>
-                
+                    
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <Label htmlFor="city">{t('contact.form.city', 'Cidade')}</Label>
+                        <Input 
+                          id="city"
+                          {...register("city", { required: true })}
+                          className={errors.city ? "border-red-500" : ""}
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="state">{t('contact.form.state', 'Estado')}</Label>
+                        <Input 
+                          id="state"
+                          {...register("state", { required: true })}
+                          className={errors.state ? "border-red-500" : ""}
+                        />
+                      </div>
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="business-type">{t('contact.form.businessType')}</Label>
+                      <Select onValueChange={(value) => setValue("businessType", value)}>
+                        <SelectTrigger className={errors.businessType ? "border-red-500" : ""}>
+                          <SelectValue placeholder={t('contact.form.selectBusinessType')} />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="autolavado">{t('contact.form.autolavado')}</SelectItem>
+                          <SelectItem value="officina">{t('contact.form.officina')}</SelectItem>
+                          <SelectItem value="galeria">{t('contact.form.galeria')}</SelectItem>
+                          <SelectItem value="renta">{t('contact.form.renta')}</SelectItem>
+                          <SelectItem value="otro">{t('contact.form.otro')}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                    
+                    <div>
+                      <Label htmlFor="message">{t('contact.form.message')}</Label>
+                      <Textarea 
+                        id="message"
+                        rows={4}
+                        {...register("message", { required: true })}
+                        className={errors.message ? "border-red-500" : ""}
+                      />
+                    </div>
+                    
                     <Button type="submit" className="w-full" disabled={contactMutation.isPending}>
                       {contactMutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}
                     </Button>
@@ -387,19 +374,16 @@ export default function ContactForm() {
                     <p className="text-sm text-muted-foreground">{info.address}</p>
                   </div>
                 </div>
-              </div>
-              
-              <div className="mt-8">
-                <h4 className="text-lg font-medium text-foreground mb-4">{t('contact.callToAction')}</h4>
-                <p className="text-muted-foreground mb-4">
-                  {t('contact.demoText')}
-                </p>
-                <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white" asChild>
-                  <a href={info.whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
-                    <MessageSquare className="h-5 w-5 mr-2" />
-                    {t('contact.whatsappCTA')}
-                  </a>
-                </Button>
+                
+                <div className="flex items-start">
+                  <div className="flex-shrink-0">
+                    <Phone className="h-6 w-6 text-primary" />
+                  </div>
+                  <div className="ml-3">
+                    <p className="text-sm font-medium text-foreground">{t('contact.form.phone', 'Telefone')}</p>
+                    <p className="text-sm text-muted-foreground">{info.phone}</p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
