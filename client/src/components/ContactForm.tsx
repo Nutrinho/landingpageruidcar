@@ -250,8 +250,8 @@ export default function ContactForm() {
                         countryCodeEditable={false}
                         enableSearch={true}
                         disableSearchIcon={false}
-                        autoFormat={false}
-                        disableCountryCode={true}
+                        autoFormat={true}
+                        disableCountryCode={false}
                         searchPlaceholder={t('contact.form.searchCountry')}
                         searchNotFound={t('contact.form.countryNotFound')}
                         preferredCountries={['br', 'us', 'es', 'pt', 'ar', 'co', 'mx']}
