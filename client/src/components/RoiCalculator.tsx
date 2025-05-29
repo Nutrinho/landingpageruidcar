@@ -423,7 +423,7 @@ export default function RoiCalculator() {
                             className="w-full h-7 text-[10px] font-medium bg-card border border-orange-500 text-orange-500 dark:border-orange-400 dark:text-orange-400" 
                             asChild
                           >
-                            <a href="#contact">
+                            <a href="/home#contact">
                               Falar com consultor
                             </a>
                           </Button>

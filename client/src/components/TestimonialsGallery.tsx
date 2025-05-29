@@ -345,7 +345,7 @@ export default function TestimonialsGallery() {
             Junte-se aos centenas de profissionais que transformaram seus negócios com o RuidCar
           </p>
           <Button size="lg" className="bg-white text-primary hover:bg-gray-100" asChild>
-            <a href="#contact">
+            <a href="/home#contact">
               Solicitar Demonstração
             </a>
           </Button>

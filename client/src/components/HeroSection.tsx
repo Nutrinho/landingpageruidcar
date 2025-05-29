@@ -104,7 +104,7 @@ export default function HeroSection() {
               >
                 <StarBorder 
                   as="a" 
-                  href="#contact"
+                  href="/home#contact"
                   className="w-full text-lg font-medium"
                   variant="premium"
                 >

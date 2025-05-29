@@ -36,7 +36,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-6">
             <NavLinks className="text-foreground hover:text-primary font-medium transition-colors" />
             <Button asChild>
-              <a href="#contact">{t('nav.contact')}</a>
+              <a href="/home#contact">{t('nav.contact')}</a>
             </Button>
             <div className="ml-2 flex items-center space-x-3">
               <ThemeToggle />
@@ -119,7 +119,7 @@ export default function Navbar() {
               </a>
             </Link>
 
-            <a href="#contact" className="block px-3 py-2 bg-primary text-primary-foreground rounded-md">
+            <a href="/home#contact" className="block px-3 py-2 bg-primary text-primary-foreground rounded-md">
               {t('nav.contact')}
             </a>
           </div>

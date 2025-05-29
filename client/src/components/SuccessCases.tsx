@@ -430,7 +430,7 @@ export default function SuccessCases() {
                         className="border-white border-2 bg-white/20 text-white font-medium hover:bg-white hover:text-blue-600 dark:hover:text-blue-800 group"
                         asChild
                       >
-                        <a href="#contact">
+                        <a href="/home#contact">
                           <span>Fale com nossa equipe</span>
                           <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
                         </a>
