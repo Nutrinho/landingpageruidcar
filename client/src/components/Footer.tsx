@@ -213,7 +213,7 @@ export default function Footer() {
                   : 'Want to become a RuidCar reseller?'}
               </p>
               <Button size="sm" className="mt-3 w-full" asChild>
-                <a href="#contact">
+                <a href="/home#contact">
                   {langSelection === 'pt' ? 'Entre em contato' : 'Contact us'}
                 </a>
               </Button>

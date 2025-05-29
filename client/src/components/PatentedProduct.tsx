@@ -97,7 +97,7 @@ export default function PatentedProduct() {
             
             <div className="flex flex-col sm:flex-row gap-4 mt-8">
               <Button size="lg" asChild>
-                <a href="#contact">
+                <a href="/home#contact">
                   Solicitar mais informações
                 </a>
               </Button>
