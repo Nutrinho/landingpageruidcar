@@ -104,7 +104,11 @@ export default function IcaraPage() {
           </p>
           
           {/* CTA Button */}
-          <Link href="/agendar">
+          <a 
+            href="https://wa.me/5548991567879?text=Ol%C3%A1%2C%20vim%20pela%20RUIDCAR."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
             <Button 
               size="lg" 
               className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-lg shadow-lg hover:shadow-xl transition-all duration-300"
@@ -112,7 +116,7 @@ export default function IcaraPage() {
               <Calendar className="w-5 h-5 mr-2" />
               Agendar Diagnóstico
             </Button>
-          </Link>
+          </a>
         </motion.div>
 
         {/* Benefits Section */}
@@ -169,7 +173,11 @@ export default function IcaraPage() {
             
             {/* Secondary CTA */}
             <div className="mt-8">
-              <Link href="/agendar">
+              <a 
+                href="https://wa.me/5548991567879?text=Ol%C3%A1%2C%20vim%20pela%20RUIDCAR."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button 
                   variant="outline" 
                   size="lg"
@@ -177,7 +185,7 @@ export default function IcaraPage() {
                 >
                   Agende Agora Mesmo
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </motion.div>
