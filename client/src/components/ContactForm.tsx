@@ -23,6 +23,7 @@ import { Mail, Phone, MapPin, MessageSquare } from "lucide-react";
 import PhoneInput from 'react-phone-input-2';
 import 'react-phone-input-2/lib/style.css';
 import { detectLocationSafe, getContactInfoSafe } from '@/lib/safeGeoLocation';
+import { trackContactEvent } from '@/lib/fbPixel';
 
 // Esquema de validação do formulário
 const contactFormSchema = z.object({
@@ -127,6 +128,8 @@ export default function ContactForm() {
     onSuccess: () => {
       setShowSuccessMessage(true);
       reset();
+      // Track contact event for Facebook Pixel
+      trackContactEvent('form', 'contact-form');
     },
     onError: (error) => {
       toast({
