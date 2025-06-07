@@ -5,6 +5,7 @@ import { Link } from 'wouter';
 import { Calendar, MapPin, Car, CheckCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { trackContactEvent, trackLeadEvent } from '@/lib/fbPixel';
 
 export default function IcaraPage() {
   const { t } = useTranslation();
@@ -27,7 +28,15 @@ export default function IcaraPage() {
     }
 
     setIsLoaded(true);
+    
+    // Track page visit as a lead event
+    trackLeadEvent('icara-page');
   }, []);
+
+  const handleWhatsAppClick = () => {
+    // Track contact event when user clicks WhatsApp
+    trackContactEvent('whatsapp', 'icara-page');
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -108,6 +117,7 @@ export default function IcaraPage() {
             href="https://wa.me/5548991567879?text=Ol%C3%A1%2C%20vim%20pela%20RUIDCAR."
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleWhatsAppClick}
           >
             <Button 
               size="lg" 
@@ -177,6 +187,7 @@ export default function IcaraPage() {
                 href="https://wa.me/5548991567879?text=Ol%C3%A1%2C%20vim%20pela%20RUIDCAR."
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsAppClick}
               >
                 <Button 
                   variant="outline" 
