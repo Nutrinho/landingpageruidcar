@@ -11,6 +11,8 @@ import LandingPage from "@/pages/LandingPage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import PremiumLanding from "@/pages/PremiumLanding";
+import IcaraPage from "@/pages/IcaraPage";
+import AgendarPage from "@/pages/AgendarPage";
 import { useEffect } from "react";
 import { safeBootApplication } from "@/lib/safeBoot";
 import { initDirectGeoScript } from "@/lib/directGeoScript";
@@ -24,6 +26,8 @@ function Router() {
       <Route path="/map" component={MapPage}/>
       <Route path="/blog" component={BlogPage}/>
       <Route path="/blog/:slug" component={BlogPostPage}/>
+      <Route path="/icara" component={IcaraPage}/>
+      <Route path="/agendar" component={AgendarPage}/>
       <Route component={NotFound} />
     </Switch>
   );
