@@ -153,7 +153,7 @@ export default function PremiumLanding() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
           >
-            {t('premium.buy', 'Compre')}
+            {t('premium.buy', 'Quero Investir')}
           </motion.a>
           
           <motion.a 
