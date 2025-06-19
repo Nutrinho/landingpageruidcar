@@ -164,7 +164,7 @@ export default function PremiumLanding() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
           >
-            {t('premium.locate', 'Localize')}
+            {t('premium.locate', 'Localização RUIDCAR próximas')}
           </motion.a>
         </motion.div>
       </motion.div>
