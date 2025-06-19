@@ -163,6 +163,7 @@ export default function ContactForm() {
 
   return (
     <section 
+      id="contact"
       ref={sectionRef}
       className="relative py-16 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-background via-background to-accent/20"
     >

@@ -36,9 +36,18 @@ export default function Navbar() {
           <div className="hidden md:flex items-center space-x-6">
             <NavLinks className="text-foreground hover:text-primary font-medium transition-colors" />
             <Button asChild>
-              <Link href="/#contact">
-                <a>{t('nav.contact')}</a>
-              </Link>
+              <a 
+                href="#contact" 
+                onClick={(e) => {
+                  e.preventDefault();
+                  const contactSection = document.getElementById('contact');
+                  if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+              >
+                {t('nav.contact')}
+              </a>
             </Button>
             <div className="ml-2 flex items-center space-x-3">
               <ThemeToggle />
@@ -121,11 +130,22 @@ export default function Navbar() {
               </a>
             </Link>
 
-            <Link href="/#contact">
-              <a className="block px-3 py-2 bg-primary text-primary-foreground rounded-md">
-                {t('nav.contact')}
-              </a>
-            </Link>
+            <a 
+              href="#contact" 
+              className="block px-3 py-2 bg-primary text-primary-foreground rounded-md"
+              onClick={(e) => {
+                e.preventDefault();
+                setIsMenuOpen(false);
+                setTimeout(() => {
+                  const contactSection = document.getElementById('contact');
+                  if (contactSection) {
+                    contactSection.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }, 100);
+              }}
+            >
+              {t('nav.contact')}
+            </a>
           </div>
         </motion.div>
       )}
