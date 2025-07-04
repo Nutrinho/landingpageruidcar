@@ -1,10 +1,35 @@
 
 import { motion } from "framer-motion";
-import { Wrench, MessageCircle } from "lucide-react";
+import { Wrench, MessageCircle, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 import logoImage from "@assets/logo.png";
 
 export default function MaintenancePage() {
+  // Timer de 12 horas (43200 segundos)
+  const [timeLeft, setTimeLeft] = useState(12 * 60 * 60);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTimeLeft(prevTime => {
+        if (prevTime <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
+        return prevTime - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTime = (seconds: number) => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -77,13 +102,25 @@ export default function MaintenancePage() {
 
         <motion.div
           variants={itemVariants}
+          className="bg-blue-50 rounded-lg p-4 mb-6 border border-blue-200"
+        >
+          <div className="flex items-center justify-center mb-2">
+            <Clock className="h-5 w-5 text-blue-600 mr-2" />
+            <p className="text-sm font-medium text-blue-700">
+              Tempo estimado para retorno:
+            </p>
+          </div>
+          <p className="text-2xl font-bold text-blue-900 font-mono">
+            {formatTime(timeLeft)}
+          </p>
+        </motion.div>
+
+        <motion.div
+          variants={itemVariants}
           className="bg-gray-50 rounded-lg p-4 mb-6"
         >
           <p className="text-sm text-gray-700 mb-2">
             Para dúvidas, entre em contato:
-          </p>
-          <p className="font-semibold text-gray-900">
-            WhatsApp: +55 49 98886-2954
           </p>
         </motion.div>
 
