@@ -6,12 +6,13 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
-import MapPage from "@/pages/MapPage";
-import LandingPage from "@/pages/LandingPage";
+import MaintenancePage from "@/pages/MaintenancePage";
 import BlogPage from "@/pages/BlogPage";
 import BlogPostPage from "@/pages/BlogPostPage";
 import PremiumLanding from "@/pages/PremiumLanding";
+import LandingPage from "@/pages/LandingPage";
 import IcaraPage from "@/pages/IcaraPage";
+import MapPage from "@/pages/MapPage";
 import AgendarPage from "@/pages/AgendarPage";
 import { useEffect } from "react";
 import { safeBootApplication } from "@/lib/safeBoot";
@@ -21,7 +22,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={PremiumLanding}/> {/* Changed to PremiumLanding */}
-      <Route path="/home" component={Home}/>
+      <Route path="/home" component={MaintenancePage}/>
       <Route path="/landing" component={LandingPage}/> {/* Original landing page moved to /landing */}
       <Route path="/map" component={MapPage}/>
       <Route path="/blog" component={BlogPage}/>
@@ -40,7 +41,7 @@ function App() {
       // Nosso novo método de boot seguro que funcionará em qualquer ambiente
       console.log("Inicializando sistema de boot seguro...");
       safeBootApplication();
-      
+
       // Inicializa a implementação direta do geo.js original
       console.log("Inicializando implementação direta do geo.js original...");
       initDirectGeoScript();
