@@ -22,7 +22,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={PremiumLanding}/> {/* Changed to PremiumLanding */}
-      <Route path="/home" component={MaintenancePage}/>
+      <Route path="/home" component={Home}/>
       <Route path="/landing" component={LandingPage}/> {/* Original landing page moved to /landing */}
       <Route path="/map" component={MapPage}/>
       <Route path="/blog" component={BlogPage}/>
