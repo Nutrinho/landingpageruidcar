@@ -378,9 +378,15 @@ export default function ContactForm() {
                   </div>
                   <div className="ml-3 w-full">
                     <p className="text-sm font-medium text-foreground">WhatsApp</p>
-                    <p className="text-sm text-muted-foreground wpp-text">
-                      WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a>
-                    </p>
+                    <a 
+                      id="wpp-link" 
+                      href={info.whatsappLink} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-block bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors duration-200 text-sm font-medium mt-2"
+                    >
+                      Entrar em contato
+                    </a>
                     {showContactError && (
                       <motion.div
                         initial={{ opacity: 0, y: -10 }}

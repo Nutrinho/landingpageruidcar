@@ -97,16 +97,20 @@ export default function Footer() {
               
               <div className="space-y-3">
                 <div className="relative">
-                  <a 
-                    href={info.whatsappLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center text-muted-foreground hover:text-primary transition-colors group"
-                  >
+                  <div className="flex items-center text-muted-foreground group">
                     <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
                       <Phone className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="wpp-text">WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a></span>
+                    <span>WhatsApp</span>
+                  </div>
+                  <a 
+                    id="wpp-link"
+                    href={info.whatsappLink} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm font-medium mt-2 transition-colors duration-200"
+                  >
+                    Entrar em contato
                   </a>
                   {showContactError && (
                     <div className="absolute -top-8 left-0 right-0 bg-red-100 border border-red-300 rounded-md p-2 shadow-lg z-10">
