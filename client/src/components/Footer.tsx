@@ -97,33 +97,23 @@ export default function Footer() {
               
               <div className="space-y-3">
                 <div className="relative">
-                  <div className="flex items-center text-muted-foreground group">
-                    <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
-                      <Phone className="h-5 w-5 text-primary" />
+                  <div className="flex items-center text-gray-400 group">
+                    <div className="bg-gray-200 rounded-full p-2 mr-3">
+                      <Phone className="h-5 w-5 text-gray-400" />
                     </div>
                     <span>WhatsApp</span>
                   </div>
-                  <a 
-                    id="wpp-link"
-                    href={info.whatsappLink} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="inline-block bg-green-600 hover:bg-green-700 text-white px-3 py-1 rounded text-sm font-medium mt-2 transition-colors duration-200"
-                  >
-                    Entrar em contato
-                  </a>
-                  {showContactError && (
-                    <div className="absolute -top-8 left-0 right-0 bg-red-100 border border-red-300 rounded-md p-2 shadow-lg z-10">
-                      <div className="flex items-center text-red-700">
-                        <svg className="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-                        </svg>
-                        <span className="text-xs font-medium">
-                          Número temporariamente indisponível
-                        </span>
-                      </div>
+                  <p className="text-sm text-gray-400 mt-2">Indisponível temporariamente</p>
+                  <div className="mt-2 bg-red-100 border border-red-300 rounded-md p-2">
+                    <div className="flex items-center text-red-700">
+                      <svg className="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                      </svg>
+                      <span className="text-xs font-medium">
+                        Serviço de contato temporariamente indisponível
+                      </span>
                     </div>
-                  )}
+                  </div>
                 </div>
                 
                 <a 
