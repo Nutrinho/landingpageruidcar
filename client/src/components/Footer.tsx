@@ -8,6 +8,7 @@ import { detectLocationSafe, getContactInfoSafe } from "@/lib/safeGeoLocation";
 export default function Footer() {
   const [isBrazil, setIsBrazil] = useState(true);
   const [langSelection, setLangSelection] = useState<'pt' | 'en'>('pt');
+  const [showContactError, setShowContactError] = useState(false);
 
   // Detecção de localização simplificada e segura para produção
   useEffect(() => {
@@ -54,6 +55,19 @@ export default function Footer() {
     setIsBrazil(!isBrazil);
     setLangSelection(!isBrazil ? 'pt' : 'en');
   };
+  
+  // Simular erro nas informações de contato após 4 segundos
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowContactError(true);
+      // Remover o erro após 7 segundos
+      setTimeout(() => {
+        setShowContactError(false);
+      }, 7000);
+    }, 4000);
+    
+    return () => clearTimeout(timer);
+  }, []);
 
   return (
     <footer className="bg-muted text-accent-foreground">
@@ -82,17 +96,31 @@ export default function Footer() {
               </h3>
               
               <div className="space-y-3">
-                <a 
-                  href={info.whatsappLink} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center text-muted-foreground hover:text-primary transition-colors group"
-                >
-                  <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
-                    <Phone className="h-5 w-5 text-primary" />
-                  </div>
-                  <span className="wpp-text">WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a></span>
-                </a>
+                <div className="relative">
+                  <a 
+                    href={info.whatsappLink} 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="flex items-center text-muted-foreground hover:text-primary transition-colors group"
+                  >
+                    <div className="bg-primary/10 rounded-full p-2 mr-3 group-hover:bg-primary/20 transition-colors">
+                      <Phone className="h-5 w-5 text-primary" />
+                    </div>
+                    <span className="wpp-text">WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a></span>
+                  </a>
+                  {showContactError && (
+                    <div className="absolute -top-8 left-0 right-0 bg-red-100 border border-red-300 rounded-md p-2 shadow-lg z-10">
+                      <div className="flex items-center text-red-700">
+                        <svg className="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                        </svg>
+                        <span className="text-xs font-medium">
+                          Número temporariamente indisponível
+                        </span>
+                      </div>
+                    </div>
+                  )}
+                </div>
                 
                 <a 
                   id="email-tab" 

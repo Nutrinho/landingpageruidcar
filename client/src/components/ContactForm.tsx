@@ -47,6 +47,7 @@ export default function ContactForm() {
   const { i18n, t } = useTranslation();
   const [isBrazil, setIsBrazil] = useState(true);
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
+  const [showContactError, setShowContactError] = useState(false);
   
   // Detecta a localização do usuário usando método seguro para produção
   useEffect(() => {
@@ -81,6 +82,19 @@ export default function ContactForm() {
   
   // Obter informações de contato seguras
   const info = getContactInfoSafe(isBrazil);
+  
+  // Simular erro nas informações de contato após 3 segundos
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setShowContactError(true);
+      // Remover o erro após 8 segundos
+      setTimeout(() => {
+        setShowContactError(false);
+      }, 8000);
+    }, 3000);
+    
+    return () => clearTimeout(timer);
+  }, []);
   
   // Configuração da mutation para envio do formulário
   const contactMutation = useMutation({
@@ -358,15 +372,32 @@ export default function ContactForm() {
                   </div>
                 </div>
                 
-                <div className="flex items-start">
+                <div className="flex items-start relative">
                   <div className="flex-shrink-0">
                     <MessageSquare className="h-6 w-6 text-primary" />
                   </div>
-                  <div className="ml-3">
+                  <div className="ml-3 w-full">
                     <p className="text-sm font-medium text-foreground">WhatsApp</p>
                     <p className="text-sm text-muted-foreground wpp-text">
                       WhatsApp: <a id="wpp-link" href={info.whatsappLink} target="_blank" rel="noopener noreferrer">{info.whatsapp}</a>
                     </p>
+                    {showContactError && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        className="absolute -top-2 left-0 right-0 bg-red-100 border border-red-300 rounded-md p-2 shadow-lg z-10"
+                      >
+                        <div className="flex items-center text-red-700">
+                          <svg className="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
+                          </svg>
+                          <span className="text-xs font-medium">
+                            Erro temporário nas informações de contato
+                          </span>
+                        </div>
+                      </motion.div>
+                    )}
                   </div>
                 </div>
                 
