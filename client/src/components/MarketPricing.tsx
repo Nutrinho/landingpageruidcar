@@ -15,7 +15,7 @@ export default function MarketPricing() {
   
   const marketPrices = [
     {
-      category: "Carros Linha Leve/Popular",
+      category: "Carros Linha Leve",
       description: "Hatch, Sedans Compactos",
       price: "R$ 250,00",
       time: "5 minutos"
