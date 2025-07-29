@@ -99,7 +99,7 @@ export default function MarketPricing() {
           className="mt-8 p-6 bg-muted dark:bg-slate-800 rounded-lg"
         >
           <p className="text-muted-foreground italic">
-            <span className="font-semibold dark:text-white">Nota:</span> Os valores são baseados em pesquisas de mercado e podem variar de acordo com a região e o posicionamento do estabelecimento. O diagnóstico com RuidCar é significativamente mais rápido e preciso que métodos tradicionais, o que justifica o valor premium cobrado pelo serviço.
+            <span className="font-semibold dark:text-white">Nota:</span> Os valores são baseados em pesquisas de mercado e podem variar de acordo com a região e o posicionamento do estabelecimento. O diagnóstico com RuidCar é significativamente mais rápido e mais preciso que métodos tradicionais, o que justifica o valor premium cobrado pelo serviço.
           </p>
         </motion.div>
       </div>
