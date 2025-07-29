@@ -63,7 +63,7 @@ export default function TestimonialsGallery() {
       mediaType: "youtube",
       videoId: juninhoVideoId,
       thumbnail: `https://i.ytimg.com/vi/${juninhoVideoId}/maxresdefault.jpg`,
-      quote: "O RuidCar é uma ferramenta indispensável para diagnósticos precisos em veículos. Mudou completamente nossa forma de trabalhar.",
+      quote: "O RuidCar é uma ferramenta indispensável para diagnósticos mais precisos em veículos. Mudou completamente nossa forma de trabalhar.",
       stats: [
         { label: "Aumento no faturamento", value: "180%" },
         { label: "Tempo para diagnóstico", value: "-70%" }
