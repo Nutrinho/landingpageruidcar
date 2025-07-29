@@ -45,7 +45,7 @@ export default function MarketPricing() {
         >
           <h2 className="section-title dark:text-white">Preços de Mercado para Diagnósticos</h2>
           <p className="section-subtitle dark:text-gray-300">
-            Saiba quanto as oficinas estão cobrando por diagnósticos precisos com tecnologia avançada.
+            Saiba quanto as oficinas estão cobrando por diagnósticos mais precisos com tecnologia avançada.
           </p>
         </motion.div>
         
