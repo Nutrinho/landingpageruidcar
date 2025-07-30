@@ -17,19 +17,19 @@ export default function MarketPricing() {
     {
       category: "Carros Linha Leve",
       description: "Hatch, Sedans Compactos",
-      price: "R$ 250,00",
+      price: "R$ 250,00 - R$ 350,00",
       time: "5 minutos"
     },
     {
       category: "Carros Linha Média/Pesada",
       description: "Picapes, SUVs, Vans",
-      price: "R$ 350,00",
+      price: "R$ 450,00 - R$ 600,00",
       time: "5 minutos"
     },
     {
       category: "Carros Importados/Premium",
       description: "BMW, Mercedes, Ferrari",
-      price: "R$ 700,00+",
+      price: "R$ 800,00 - R$ 1.200,00",
       time: "5 minutos"
     }
   ];
