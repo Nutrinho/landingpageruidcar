@@ -11,15 +11,17 @@ import AgendarPage from "@/pages/AgendarPage";
 import IcaraPage from "@/pages/IcaraPage";
 import NotFound from "@/pages/not-found";
 import { Suspense, useEffect } from "react";
-import { safeBootApplication } from "@/lib/safeBoot";
 import "./i18n";
 import { queryClient } from "./lib/queryClient";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { initIPGeoLocation } from './lib/ipGeoLocation';
 
 function App() {
   useEffect(() => {
     console.log('🎯 Inicializando aplicação...');
-    safeBootApplication();
+
+    // Usa apenas o sistema de IP geolocalização melhorado
+    initIPGeoLocation();
   }, []);
 
   return (

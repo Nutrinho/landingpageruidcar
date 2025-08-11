@@ -2,7 +2,7 @@
  * Implementação exata da lógica do arquivo geo.js original
  * Para garantir o comportamento idêntico de detecção de localização e troca de contatos
  */
- 
+
 import axios from 'axios';
 
 /**
@@ -12,10 +12,10 @@ import axios from 'axios';
 export const isInternationalTestModeActive = (): boolean => {
   try {
     if (typeof window === 'undefined') return false;
-    
+
     const urlParams = new URLSearchParams(window.location.search);
     const countryParam = urlParams.get('country');
-    
+
     return countryParam === 'international' || 
            countryParam === 'int' || 
            countryParam === 'external';
@@ -33,7 +33,7 @@ export const checkCountry = async (): Promise<void> => {
   try {
     // Simula país estrangeiro se o parâmetro URL estiver presente
     let country = null; // Começamos sem assumir país padrão
-    
+
     if (isInternationalTestModeActive()) {
       console.log('🌎 Modo de teste internacional ativado - simulando país estrangeiro');
       country = 'US'; // Simula Estados Unidos
@@ -48,7 +48,7 @@ export const checkCountry = async (): Promise<void> => {
             'Cache-Control': 'no-cache'
           }
         });
-        
+
         if (response.data && response.data.country) {
           country = response.data.country;
           console.log('✅ País detectado com sucesso via IP:', country);
@@ -60,13 +60,13 @@ export const checkCountry = async (): Promise<void> => {
       } catch (err) {
         console.error('❌ Erro na detecção de país via API:', err);
         console.log('🔄 Tentando detectar por outros métodos...');
-        
+
         // Fallback: tenta detectar por idioma apenas se a API falhar completamente
         const languages = navigator.languages || [navigator.language];
         const hasPortuguese = languages.some(lang => 
           lang && (lang.toLowerCase().startsWith('pt') || lang.toLowerCase().includes('br'))
         );
-        
+
         if (!hasPortuguese) {
           console.log('🌍 Idioma não é português - assumindo internacional');
           country = 'US'; // Se não é português, provavelmente é internacional
@@ -90,28 +90,28 @@ export const checkCountry = async (): Promise<void> => {
       // Lógica para visitantes internacionais (fora do Brasil)
       if (country !== 'BR') {
         console.log('🌍 Configurando para visitantes INTERNACIONAIS');
-        
+
         // Atualiza todos os links de WhatsApp
         wppLinks.forEach((link, index) => {
           try {
             link.setAttribute('href', 'https://wa.me/5549988862954');
             link.textContent = '+55 (49) 98886-2954';
-            console.log(`Link WhatsApp ${index + 1} atualizado para internacional`);
+            console.log(`Link WhatsApp ${index + 1} atualizado para internacional: +55 (49) 98886-2954`);
           } catch (err) {
             console.error(`Erro ao atualizar link WhatsApp ${index + 1}:`, err);
           }
         });
-        
+
         // Atualiza textos de WhatsApp
         whatsappTexts.forEach((textElement, index) => {
           try {
             textElement.innerHTML = 'WhatsApp: <a id="wpp-link" href="https://wa.me/5549988862954">+55 (49) 98886-2954</a>';
-            console.log(`Texto WhatsApp ${index + 1} atualizado para internacional`);
+            console.log(`Texto WhatsApp ${index + 1} atualizado para internacional: +55 (49) 98886-2954`);
           } catch (err) {
             console.error(`Erro ao atualizar texto WhatsApp ${index + 1}:`, err);
           }
         });
-        
+
         // Oculta abas de email para visitantes internacionais
         emailTabs.forEach((tab, index) => {
           try {
@@ -123,7 +123,7 @@ export const checkCountry = async (): Promise<void> => {
         });
       } else {
         console.log('🇧🇷 Configurando para visitantes do BRASIL');
-        
+
         // Atualiza todos os links de WhatsApp
         wppLinks.forEach((link, index) => {
           try {
@@ -134,7 +134,7 @@ export const checkCountry = async (): Promise<void> => {
             console.error(`Erro ao atualizar link WhatsApp ${index + 1}:`, err);
           }
         });
-        
+
         // Atualiza textos de WhatsApp
         whatsappTexts.forEach((textElement, index) => {
           try {
@@ -144,7 +144,7 @@ export const checkCountry = async (): Promise<void> => {
             console.error(`Erro ao atualizar texto WhatsApp ${index + 1}:`, err);
           }
         });
-        
+
         // Mostra abas de email para visitantes do Brasil
         emailTabs.forEach((tab, index) => {
           try {
@@ -159,11 +159,11 @@ export const checkCountry = async (): Promise<void> => {
 
     // Executa a atualização imediatamente
     updateElements();
-    
+
     // Executa novamente após um tempo para garantir que elementos carregados dinamicamente sejam atualizados
     setTimeout(updateElements, 1000);
     setTimeout(updateElements, 3000);
-    
+
   } catch (error) {
     console.error('Erro na detecção de país:', error);
   }
@@ -176,29 +176,29 @@ export const checkCountry = async (): Promise<void> => {
 export const initGeoDetection = (): void => {
   try {
     console.log('🚀 Iniciando sistema de detecção geográfica avançado');
-    
+
     // Execução inicial
     checkCountry();
-    
+
     // Execuções adicionais em diferentes momentos
     // para garantir que todos os elementos estejam carregados
     setTimeout(checkCountry, 500);
     setTimeout(checkCountry, 1500);
     setTimeout(checkCountry, 3000);
     setTimeout(checkCountry, 5000);
-    
+
     // Observador de mutações para detectar quando novos elementos são adicionados ao DOM
     if (typeof window !== 'undefined' && 'MutationObserver' in window) {
       const observer = new MutationObserver((mutations) => {
         let shouldUpdate = false;
-        
+
         mutations.forEach((mutation) => {
           // Verifica se foram adicionados novos elementos relevantes
           if (mutation.type === 'childList') {
             mutation.addedNodes.forEach((node) => {
               if (node.nodeType === Node.ELEMENT_NODE) {
                 const element = node as Element;
-                
+
                 // Verifica se é um elemento relevante para WhatsApp ou email
                 if (element.id === 'wpp-link' || 
                     element.id === 'email-tab' || 
@@ -210,29 +210,29 @@ export const initGeoDetection = (): void => {
             });
           }
         });
-        
+
         if (shouldUpdate) {
           console.log('🔄 Novos elementos detectados, atualizando geolocalização');
           setTimeout(checkCountry, 100);
         }
       });
-      
+
       // Observa mudanças em todo o documento
       observer.observe(document.body, {
         childList: true,
         subtree: true
       });
     }
-    
+
     // Detecta mudanças de navegação e executa novamente
     if (typeof window !== 'undefined') {
       let lastUrl = window.location.href;
-      
+
       setInterval(() => {
         if (lastUrl !== window.location.href) {
           lastUrl = window.location.href;
           console.log('🌐 Mudança de URL detectada, executando detecção de país novamente');
-          
+
           // Executa após a navegação com atrasos diferentes
           setTimeout(checkCountry, 200);
           setTimeout(checkCountry, 800);
@@ -240,7 +240,7 @@ export const initGeoDetection = (): void => {
         }
       }, 500);
     }
-    
+
     // Executa quando a página terminar de carregar completamente
     if (typeof window !== 'undefined') {
       if (document.readyState === 'complete') {
@@ -252,7 +252,7 @@ export const initGeoDetection = (): void => {
         });
       }
     }
-    
+
   } catch (error) {
     console.error('Erro na inicialização da detecção geográfica:', error);
   }
