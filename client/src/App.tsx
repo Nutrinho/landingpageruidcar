@@ -1,7 +1,16 @@
+
 import { Router, Route, Switch } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
-import MaintenancePage from "@/pages/MaintenancePage";
+import Home from "@/pages/Home";
+import LandingPage from "@/pages/LandingPage";
+import PremiumLanding from "@/pages/PremiumLanding";
+import BlogPage from "@/pages/BlogPage";
+import BlogPostPage from "@/pages/BlogPostPage";
+import MapPage from "@/pages/MapPage";
+import AgendarPage from "@/pages/AgendarPage";
+import IcaraPage from "@/pages/IcaraPage";
+import NotFound from "@/pages/not-found";
 import { Suspense, useEffect } from "react";
 import { safeBootApplication } from "@/lib/safeBoot";
 import "./i18n";
@@ -20,7 +29,15 @@ function App() {
         <Router>
           <Suspense fallback={<div>Loading...</div>}>
             <Switch>
-              <Route path="*" component={MaintenancePage} />
+              <Route path="/" component={Home} />
+              <Route path="/landing" component={LandingPage} />
+              <Route path="/premium" component={PremiumLanding} />
+              <Route path="/blog" component={BlogPage} />
+              <Route path="/blog/:slug" component={BlogPostPage} />
+              <Route path="/mapa" component={MapPage} />
+              <Route path="/agendar" component={AgendarPage} />
+              <Route path="/icara" component={IcaraPage} />
+              <Route component={NotFound} />
             </Switch>
           </Suspense>
         </Router>
