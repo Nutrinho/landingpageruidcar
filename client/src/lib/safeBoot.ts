@@ -1,3 +1,4 @@
+
 /**
  * Módulo de inicialização segura para ambiente de produção
  * Este módulo garante que o aplicativo nunca quebre devido a erros 
@@ -6,38 +7,24 @@
 
 import { BRAZIL_WHATSAPP, INTERNATIONAL_WHATSAPP } from './ipGeoLocation';
 import { detectLocationSafe } from './safeGeoLocation';
-import { initGeoDetection } from './geoDetection';
 
 /**
- * Inicializa o sistema de boot seguro da aplicação
- * Prioriza detecção por IP real em vez de idioma do navegador
+ * Verifica se o modo de teste internacional está ativado via parâmetro na URL
+ * Para teste: adicionar ?country=international (ou ?country=int) na URL
  */
-export const safeBootApplication = async (): Promise<void> => {
+const isInternationalTestModeActive = (): boolean => {
   try {
-    console.log('🚀 Inicializando sistema de boot seguro...');
+    if (typeof window === 'undefined') return false;
     
-    // 1. Primeiro inicializa a detecção geográfica baseada em IP
-    console.log('🌍 Iniciando detecção geográfica por IP...');
-    initGeoDetection();
+    const urlParams = new URLSearchParams(window.location.search);
+    const countryParam = urlParams.get('country');
     
-    // 2. Configurações de segurança para produção
-    console.log('🔒 Aplicando configurações de segurança...');
-    
-    // 3. Sistema está pronto
-    console.log('✅ Boot seguro concluído com sucesso!');
-    
+    return countryParam === 'international' || 
+           countryParam === 'int' || 
+           countryParam === 'external';
   } catch (error) {
-    console.error('❌ Erro no boot seguro:', error);
-    
-    // Fallback seguro em caso de erro
-    try {
-      const { isBrazil } = detectLocationSafe();
-      updateContactInfoSafe(isBrazil);
-    } catch (fallbackError) {
-      console.error('❌ Erro no fallback:', fallbackError);
-      // Última tentativa: usar Brasil como padrão
-      updateContactInfoSafe(true);
-    }
+    console.error('Erro ao verificar modo de teste internacional:', error);
+    return false;
   }
 };
 
@@ -87,32 +74,13 @@ const updateContactInfoSafe = (isBrazil: boolean): void => {
 };
 
 /**
- * Verifica se o modo de teste internacional está ativado via parâmetro na URL
- * Para teste: adicionar ?country=international (ou ?country=int) na URL
- */
-const isInternationalTestModeActive = (): boolean => {
-  try {
-    if (typeof window === 'undefined') return false;
-    
-    const urlParams = new URLSearchParams(window.location.search);
-    const countryParam = urlParams.get('country');
-    
-    return countryParam === 'international' || 
-           countryParam === 'int' || 
-           countryParam === 'external';
-  } catch (error) {
-    console.error('Erro ao verificar modo de teste internacional:', error);
-    return false;
-  }
-};
-
-/**
+ * Inicializa o sistema de boot seguro da aplicação
  * Alterna o WhatsApp e visibilidade de email com base na localização
  * Método extremamente seguro que nunca quebrará o aplicativo
  */
-export const safeBootApplication = () => {
+export const safeBootApplication = (): void => {
   try {
-    console.log('Iniciando boot seguro da aplicação...');
+    console.log('🚀 Inicializando sistema de boot seguro...');
     
     // Verifica primeiro se estamos no modo de teste internacional
     if (isInternationalTestModeActive()) {
@@ -263,8 +231,19 @@ export const safeBootApplication = () => {
       }
     }
     
+    console.log('✅ Boot seguro concluído com sucesso!');
+    
   } catch (error) {
-    console.error('Erro geral no safeBoot:', error);
-    // Mesmo com erro, o aplicativo continuará funcionando
+    console.error('❌ Erro geral no safeBoot:', error);
+    
+    // Fallback seguro em caso de erro
+    try {
+      const { isBrazil } = detectLocationSafe();
+      updateContactInfoSafe(isBrazil);
+    } catch (fallbackError) {
+      console.error('❌ Erro no fallback:', fallbackError);
+      // Última tentativa: usar Brasil como padrão
+      updateContactInfoSafe(true);
+    }
   }
 };
