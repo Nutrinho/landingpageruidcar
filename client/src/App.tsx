@@ -1,4 +1,3 @@
-
 import { Router, Route, Switch } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -19,7 +18,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 function App() {
   useEffect(() => {
-    console.log('Inicializando sistema de boot seguro...');
+    console.log('🎯 Inicializando aplicação...');
     safeBootApplication();
   }, []);
 

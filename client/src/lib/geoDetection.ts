@@ -32,25 +32,51 @@ export const isInternationalTestModeActive = (): boolean => {
 export const checkCountry = async (): Promise<void> => {
   try {
     // Simula país estrangeiro se o parâmetro URL estiver presente
-    let country = 'BR'; // Padrão Brasil
+    let country = null; // Começamos sem assumir país padrão
     
     if (isInternationalTestModeActive()) {
       console.log('🌎 Modo de teste internacional ativado - simulando país estrangeiro');
       country = 'US'; // Simula Estados Unidos
     } else {
-      // Faz chamada real para a API de localização
+      // Faz chamada real para a API de localização com prioridade máxima
       try {
+        console.log('🔍 Iniciando detecção de país via IP...');
         const response = await axios.get('https://ipinfo.io?token=9473f46e9baeed', {
-          timeout: 5000
+          timeout: 8000, // Aumentamos o timeout
+          headers: {
+            'Accept': 'application/json',
+            'Cache-Control': 'no-cache'
+          }
         });
-        country = response.data.country;
-        console.log('País detectado via ipinfo.io:', country);
+        
+        if (response.data && response.data.country) {
+          country = response.data.country;
+          console.log('✅ País detectado com sucesso via IP:', country);
+          console.log('📍 Dados completos do IP:', response.data);
+        } else {
+          console.warn('⚠️ Resposta da API não contém país:', response.data);
+          country = 'BR'; // Fallback para Brasil apenas se a API não responder
+        }
       } catch (err) {
-        console.error('Erro na detecção de país via API, usando padrão Brasil:', err);
+        console.error('❌ Erro na detecção de país via API:', err);
+        console.log('🔄 Tentando detectar por outros métodos...');
+        
+        // Fallback: tenta detectar por idioma apenas se a API falhar completamente
+        const languages = navigator.languages || [navigator.language];
+        const hasPortuguese = languages.some(lang => 
+          lang && (lang.toLowerCase().startsWith('pt') || lang.toLowerCase().includes('br'))
+        );
+        
+        if (!hasPortuguese) {
+          console.log('🌍 Idioma não é português - assumindo internacional');
+          country = 'US'; // Se não é português, provavelmente é internacional
+        } else {
+          country = 'BR'; // Se é português, assume Brasil
+        }
       }
     }
 
-    console.log('País final detectado:', country);
+    console.log('🏁 País final detectado:', country);
 
     // Função para atualizar elementos com tentativas múltiplas
     const updateElements = () => {

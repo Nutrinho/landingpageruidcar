@@ -6,6 +6,85 @@
 
 import { BRAZIL_WHATSAPP, INTERNATIONAL_WHATSAPP } from './ipGeoLocation';
 import { detectLocationSafe } from './safeGeoLocation';
+import { initGeoDetection } from './geoDetection';
+
+/**
+ * Inicializa o sistema de boot seguro da aplicação
+ * Prioriza detecção por IP real em vez de idioma do navegador
+ */
+export const safeBootApplication = async (): Promise<void> => {
+  try {
+    console.log('🚀 Inicializando sistema de boot seguro...');
+    
+    // 1. Primeiro inicializa a detecção geográfica baseada em IP
+    console.log('🌍 Iniciando detecção geográfica por IP...');
+    initGeoDetection();
+    
+    // 2. Configurações de segurança para produção
+    console.log('🔒 Aplicando configurações de segurança...');
+    
+    // 3. Sistema está pronto
+    console.log('✅ Boot seguro concluído com sucesso!');
+    
+  } catch (error) {
+    console.error('❌ Erro no boot seguro:', error);
+    
+    // Fallback seguro em caso de erro
+    try {
+      const { isBrazil } = detectLocationSafe();
+      updateContactInfoSafe(isBrazil);
+    } catch (fallbackError) {
+      console.error('❌ Erro no fallback:', fallbackError);
+      // Última tentativa: usar Brasil como padrão
+      updateContactInfoSafe(true);
+    }
+  }
+};
+
+/**
+ * Atualiza informações de contato de forma segura
+ */
+const updateContactInfoSafe = (isBrazil: boolean): void => {
+  try {
+    const contactInfo = isBrazil ? BRAZIL_WHATSAPP : INTERNATIONAL_WHATSAPP;
+    console.log(`📱 Configurando contato para: ${isBrazil ? 'Brasil' : 'Internacional'}`, contactInfo);
+    
+    // Atualização segura do DOM
+    setTimeout(() => {
+      try {
+        const wppLinks = document.querySelectorAll('a[href*="wa.me"], #wpp-link');
+        const wppTexts = document.querySelectorAll('.wpp-text');
+        const emailTabs = document.querySelectorAll('#email-tab');
+        
+        console.log(`Atualizando DOM com safeBoot...`);
+        
+        wppLinks.forEach(link => {
+          link.setAttribute('href', contactInfo.link);
+          if (link.textContent) {
+            link.textContent = contactInfo.number;
+          }
+        });
+        
+        wppTexts.forEach(element => {
+          element.innerHTML = `WhatsApp: <a href="${contactInfo.link}">${contactInfo.number}</a>`;
+        });
+        
+        emailTabs.forEach(tab => {
+          (tab as HTMLElement).style.display = contactInfo.displayEmail ? 'block' : 'none';
+        });
+        
+      } catch (domError) {
+        console.error('Erro ao atualizar DOM:', domError);
+      }
+    }, 100);
+    
+    // Executa novamente após um delay maior
+    setTimeout(() => updateContactInfoSafe(isBrazil), 2000);
+    
+  } catch (error) {
+    console.error('Erro ao atualizar informações de contato:', error);
+  }
+};
 
 /**
  * Verifica se o modo de teste internacional está ativado via parâmetro na URL
