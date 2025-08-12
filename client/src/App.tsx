@@ -30,9 +30,9 @@ function App() {
         <Router>
           <Suspense fallback={<div>Loading...</div>}>
             <Switch>
-              <Route path="/" component={LandingPage} />
+              <Route path="/" component={PremiumLanding} />
               <Route path="/home" component={Home} />
-              <Route path="/premium" component={PremiumLanding} />
+              <Route path="/landing" component={LandingPage} />
               <Route path="/blog" component={BlogPage} />
               <Route path="/blog/:slug" component={BlogPostPage} />
               <Route path="/mapa" component={MapPage} />
