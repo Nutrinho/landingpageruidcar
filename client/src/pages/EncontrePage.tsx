@@ -55,7 +55,7 @@ export default function EncontrePage() {
 
           {/* Container do mapa */}
           <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
-            <div className="relative w-full" style={{ paddingBottom: '75%' }}>
+            <div className="relative w-full h-[600px] md:h-[700px]">
               <iframe 
                 src="https://www.google.com/maps/d/embed?mid=1ToleaEmY5K-ccDkxsWb7N_U-H9HUDJI&ehbc=2E312F" 
                 className="absolute top-0 left-0 w-full h-full"
