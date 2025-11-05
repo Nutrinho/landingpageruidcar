@@ -9,6 +9,7 @@ import BlogPostPage from "@/pages/BlogPostPage";
 import MapPage from "@/pages/MapPage";
 import AgendarPage from "@/pages/AgendarPage";
 import IcaraPage from "@/pages/IcaraPage";
+import EncontrePage from "@/pages/EncontrePage";
 import NotFound from "@/pages/not-found";
 import { Suspense, useEffect } from "react";
 import "./i18n";
@@ -38,6 +39,7 @@ function App() {
               <Route path="/mapa" component={MapPage} />
               <Route path="/agendar" component={AgendarPage} />
               <Route path="/icara" component={IcaraPage} />
+              <Route path="/encontre" component={EncontrePage} />
               <Route component={NotFound} />
             </Switch>
           </Suspense>

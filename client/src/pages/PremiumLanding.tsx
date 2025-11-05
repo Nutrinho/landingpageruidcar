@@ -157,12 +157,11 @@ export default function PremiumLanding() {
           </motion.a>
           
           <motion.a 
-            href="https://www.google.com/maps/d/edit?mid=1ToleaEmY5K-ccDkxsWb7N_U-H9HUDJI&usp=sharing" 
-            target="_blank" 
-            rel="noopener noreferrer"
+            href="/encontre"
             className="premium-button button-locate"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
+            data-testid="button-encontre"
           >
             Localizar oficinas
           </motion.a>
