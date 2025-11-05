@@ -49,7 +49,7 @@ export default function EncontrePage() {
             </h2>
             <p className="text-lg text-gray-600 max-w-2xl mx-auto">
               Encontre as oficinas mais próximas que já utilizam a tecnologia RuidCar 
-              para diagnóstico automotivo de precisão.
+              para diagnóstico automotivo.
             </p>
           </div>
 
