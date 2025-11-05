@@ -116,7 +116,7 @@ export default function EncontrePage() {
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Diagnóstico Rápido</h3>
               <p className="text-gray-600 text-sm">
-                Serviço ágil e preciso com a tecnologia RuidCar
+                Mais ágil e mais preciso
               </p>
             </motion.div>
           </div>
