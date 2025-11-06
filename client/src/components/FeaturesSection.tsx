@@ -1,27 +1,38 @@
 import { motion } from "framer-motion";
-import { Clock, BarChart3, Wallet } from "lucide-react";
+import { Target, Zap, Smile, CheckCircle, Shield, GraduationCap } from "lucide-react";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 
 export default function FeaturesSection() {
+  const { t } = useTranslation();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.2 });
   
   const features = [
     {
-      icon: <Clock className="h-8 w-8 text-primary" />,
-      title: "5-30 minutos",
-      description: "Diagnósticos rápidos que antes levavam até 60 minutos.*"
+      icon: <Target className="h-10 w-10" />,
+      key: "precision"
     },
     {
-      icon: <BarChart3 className="h-8 w-8 text-primary" />,
-      title: "+200% no faturamento",
-      description: "Aumento médio comprovado em oficinas parceiras."
+      icon: <Zap className="h-10 w-10" />,
+      key: "speed"
     },
     {
-      icon: <Wallet className="h-8 w-8 text-primary" />,
-      title: "Até R$700 por análise",
-      description: "Novo serviço especializado de diagnóstico de ruídos."
+      icon: <Smile className="h-10 w-10" />,
+      key: "easy"
+    },
+    {
+      icon: <CheckCircle className="h-10 w-10" />,
+      key: "reliable"
+    },
+    {
+      icon: <Shield className="h-10 w-10" />,
+      key: "warranty"
+    },
+    {
+      icon: <GraduationCap className="h-10 w-10" />,
+      key: "training"
     }
   ];
 
@@ -45,61 +56,40 @@ export default function FeaturesSection() {
   };
 
   return (
-    <section className="py-16 bg-background dark:bg-slate-900" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+    <section className="py-12 bg-muted/30" ref={ref}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-10">
           <motion.h2 
-            className="section-title dark:text-white"
+            className="text-3xl font-bold"
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
-            Por que escolher o RuidCar
+            {t('features.title')}
           </motion.h2>
-          <motion.p 
-            className="section-subtitle dark:text-gray-300"
-            initial={{ opacity: 0, y: 20 }}
-            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            Mais rápido. Mais preciso. Mais lucrativo.
-          </motion.p>
         </div>
         
         <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6"
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
         >
-          {features.map((feature, index) => (
+          {features.map((feature) => (
             <motion.div 
-              key={index} 
-              className="feature-card dark:bg-slate-800 dark:border-slate-700 dark:p-8 dark:rounded-xl text-center"
+              key={feature.key} 
+              className="text-center p-4 bg-card rounded-lg hover:shadow-md transition-shadow"
               variants={itemVariants}
-              whileHover={{ scale: 1.05, y: -5 }}
             >
-              <div className="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mb-4 mx-auto">
+              <div className="text-primary mb-3 flex justify-center">
                 {feature.icon}
               </div>
-              <h3 className="text-2xl font-bold text-primary dark:text-primary-foreground mb-3">{feature.title}</h3>
-              <p className="text-base text-secondary/90 dark:text-gray-300">
-                {feature.description}
+              <h3 className="text-sm font-bold mb-1">{t(`features.items.${feature.key}.title`)}</h3>
+              <p className="text-xs text-muted-foreground">
+                {t(`features.items.${feature.key}.description`)}
               </p>
             </motion.div>
           ))}
-        </motion.div>
-        
-        {/* Disclaimer */}
-        <motion.div
-          className="text-center mt-8"
-          initial={{ opacity: 0 }}
-          animate={isInView ? { opacity: 1 } : { opacity: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-        >
-          <p className="text-xs text-muted-foreground italic">
-            * Tempo estimado baseado em atendimentos anteriores. Pode variar conforme o caso.
-          </p>
         </motion.div>
       </div>
     </section>

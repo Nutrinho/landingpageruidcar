@@ -21,31 +21,31 @@ const resources = {
       
       // Seção Hero
       hero: {
-        title: 'RuidCar: A Tecnologia Patenteada que Dobra o Faturamento da Sua Oficina',
-        subtitle: 'Diagnósticos mais precisos e um novo serviço altamente lucrativo para sua oficina',
+        title: 'Diagnóstico de Ruídos Automotivos',
+        subtitle: 'Precisão. Rapidez. Resultados.',
         cta: {
-          demo: 'Quero Faturar Mais',
-          calculator: 'Calcule seu Potencial de Faturamento',
+          demo: 'Solicitar Demonstração',
+          calculator: 'Calcular ROI',
         },
         results: {
-          title: 'Resultados comprovados:',
+          title: 'Por que RuidCar?',
           diagnose: {
-            label: 'Diagnósticos em',
-            value: '5-30 minutos*',
-            comparison: 'contra 2+ horas no método tradicional',
+            label: 'Diagnóstico',
+            value: '5-30 min',
+            comparison: 'vs. 2h+ tradicional',
           },
           revenue: {
-            label: 'Aumento médio de',
+            label: 'Aumento',
             value: '200%',
-            description: 'no faturamento mensal das oficinas',
+            description: 'faturamento',
           },
           conversion: {
-            label: 'Taxa de conversão',
+            label: 'Conversão',
             value: '90%',
-            description: 'dos diagnósticos viram serviços',
+            description: 'em serviços',
           },
         },
-        watch_demo: 'Demonstração técnica do RuidCar',
+        watch_demo: 'Ver Demonstração',
       },
       
       // Demonstração de vídeo
@@ -68,82 +68,82 @@ const resources = {
       
       // Seção de funcionalidades
       features: {
-        title: 'Funcionalidades Exclusivas',
-        subtitle: 'Tecnologia patenteada para diagnóstico de ruídos automotivos',
+        title: 'Diferenciais',
+        subtitle: 'Tecnologia patenteada',
         items: {
           precision: {
-            title: 'Precisão Incomparável',
-            description: 'Identifica com exatidão a origem dos ruídos, eliminando as suposições',
+            title: 'Precisão',
+            description: 'Identifica origem exata',
           },
           speed: {
-            title: 'Diagnósticos Mais Rápidos',
-            description: 'Finalize diagnósticos em menos tempo que normalmente levariam horas pelo método tradicional',
+            title: 'Rapidez',
+            description: '5-30 minutos',
           },
           easy: {
             title: 'Fácil de Usar',
-            description: 'Interface intuitiva que não exige conhecimentos técnicos avançados',
+            description: 'Interface intuitiva',
           },
           reliable: {
-            title: 'Resultados Mais Confiáveis',
-            description: 'Maior precisão nos diagnósticos comparado ao método tradicional',
+            title: 'Confiável',
+            description: 'Resultados precisos',
           },
           warranty: {
-            title: '1 Ano de Garantia',
-            description: 'Suporte técnico e garantia total no equipamento',
+            title: 'Garantia',
+            description: '1 ano',
           },
           training: {
-            title: 'Treinamento Incluído',
-            description: 'Capacitação completa para sua equipe utilizar o equipamento',
+            title: 'Treinamento',
+            description: 'Incluído',
           },
         },
       },
       
       // Seção de ROI
       roi: {
-        title: 'Retorno sobre Investimento',
-        description: 'Nossas oficinas parceiras recuperam o investimento rapidamente e expandem seus negócios com um serviço exclusivo de diagnóstico de ruídos.',
+        title: 'ROI',
+        description: 'Retorno rápido do investimento',
         benefits: {
-          time: 'Diagnósticos em <strong>5 a 30 minutos*</strong> vs. 2+ horas no método tradicional. Obs: este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.',
-          revenue: 'Aumento médio de <strong>200%</strong> no faturamento de diagnósticos',
-          conversion: 'Taxa de conversão de <strong>90%</strong> para serviços adicionais',
+          time: '<strong>5-30 min</strong> vs. 2h+',
+          revenue: '<strong>+200%</strong> faturamento',
+          conversion: '<strong>90%</strong> conversão',
         },
-        cta: 'Calcule seu Potencial de Retorno',
+        cta: 'Calcular Retorno',
         recovery: {
-          title: 'Nossos clientes recuperam o valor investido em:',
+          title: 'Retorno em:',
           time: '3-6',
           months: 'meses',
         },
         metrics: {
-          service_value: 'Valor médio por diagnóstico',
-          monthly_diagnosis: 'Diagnósticos mensais',
-          additional_revenue: 'Faturamento adicional',
-          disclaimer: 'Baseado em dados reais de oficinas parceiras',
+          service_value: 'Valor/diagnóstico',
+          monthly_diagnosis: 'Diagnósticos/mês',
+          additional_revenue: 'Receita adicional',
+          disclaimer: 'Dados de oficinas parceiras',
         },
       },
       
       // Reconhecimentos e homologações
       recognition: {
-        title: 'Reconhecimento & Homologações',
-        description: 'O RuidCar é reconhecido e homologado por grandes montadoras e recebeu a aprovação dos principais influenciadores do setor automotivo.',
+        title: 'Reconhecimento',
+        description: 'Homologado e aprovado',
         vw: {
-          title: 'Homologado pela Volkswagen',
-          description: 'Aprovado pelos padrões de qualidade da montadora',
+          title: 'Volkswagen',
+          description: 'Homologado',
         },
         experts: {
-          title: 'Endossado por Especialistas',
-          description: 'Influenciadores com milhões de seguidores recomendam',
+          title: 'Especialistas',
+          description: 'Endossado',
         },
-        cta: 'Fale com nossa equipe',
+        cta: 'Falar com equipe',
         partners: {
-          title: 'Nossos Parceiros e Apoiadores',
-          subtitle: 'Confiado por profissionais e empresas referência do setor',
+          title: 'Parceiros',
+          subtitle: 'Confiado por profissionais',
         },
       },
       
       // Calculadora ROI
       calculator: {
-        title: 'Calculadora de Retorno sobre Investimento',
-        subtitle: 'Calcule quanto sua oficina pode faturar com o RuidCar',
+        title: 'Calculadora ROI',
+        subtitle: 'Calcule seu potencial',
         form: {
           services: {
             label: 'Serviços mensais',
@@ -190,9 +190,9 @@ const resources = {
       
       // Formulário de contato
       contact: {
-        title: 'Transforme Sua Oficina Hoje',
-        subtitle: 'Entre em contato para saber mais sobre o RuidCar e como ele pode revolucionar seu negócio.',
-        requestInfo: 'Solicite mais informações',
+        title: 'Fale Conosco',
+        subtitle: 'Solicite uma demonstração',
+        requestInfo: 'Solicitar contato',
         form: {
           fullName: 'Nome completo',
           email: 'Email',
@@ -216,10 +216,10 @@ const resources = {
           error: 'Erro ao enviar mensagem. Tente novamente.',
           address: 'Endereço',
         },
-        contactInfo: 'Entre em contato',
-        callToAction: 'Falar com a equipe',
-        demoText: 'Veja o RuidCar em ação na sua oficina. Agende uma visita técnica sem compromisso.',
-        whatsappCTA: 'Falar no WhatsApp',
+        contactInfo: 'Contato',
+        callToAction: 'Falar com equipe',
+        demoText: 'Agende uma visita',
+        whatsappCTA: 'WhatsApp',
       },
       
       // Seção de personalização
@@ -296,31 +296,31 @@ const resources = {
       
       // Hero section
       hero: {
-        title: 'RuidCar: The Patented Technology that Doubles Your Workshop Revenue',
-        subtitle: 'More precise diagnostics and a new highly profitable service for your workshop',
+        title: 'Automotive Noise Diagnostics',
+        subtitle: 'Precision. Speed. Results.',
         cta: {
-          demo: 'I Want to Earn More',
-          calculator: 'Calculate Your Revenue Potential',
+          demo: 'Request Demo',
+          calculator: 'Calculate ROI',
         },
         results: {
-          title: 'Proven results:',
+          title: 'Why RuidCar?',
           diagnose: {
-            label: 'Diagnostics in',
-            value: '5-30 minutes*',
-            comparison: 'vs. 2+ hours with traditional methods',
+            label: 'Diagnosis',
+            value: '5-30 min',
+            comparison: 'vs. 2h+ traditional',
           },
           revenue: {
-            label: 'Average increase of',
+            label: 'Increase',
             value: '200%',
-            description: 'in monthly workshop revenue',
+            description: 'revenue',
           },
           conversion: {
-            label: 'Conversion rate',
+            label: 'Conversion',
             value: '90%',
-            description: 'of diagnostics become services',
+            description: 'to services',
           },
         },
-        watch_demo: 'RuidCar Technical Demonstration',
+        watch_demo: 'Watch Demo',
       },
       
       // Video demonstration
@@ -343,82 +343,82 @@ const resources = {
       
       // Features section
       features: {
-        title: 'Exclusive Features',
-        subtitle: 'Patented technology for automotive noise diagnostics',
+        title: 'Differentials',
+        subtitle: 'Patented technology',
         items: {
           precision: {
-            title: 'Unmatched Precision',
-            description: 'Accurately identifies the source of noises, eliminating guesswork',
+            title: 'Precision',
+            description: 'Exact origin ID',
           },
           speed: {
-            title: 'Faster Diagnostics',
-            description: 'Complete diagnostics in less time compared to traditional methods that would normally take hours',
+            title: 'Speed',
+            description: '5-30 minutes',
           },
           easy: {
-            title: 'User-Friendly',
-            description: 'Intuitive interface that doesn\'t require advanced technical knowledge',
+            title: 'Easy to Use',
+            description: 'Intuitive interface',
           },
           reliable: {
-            title: 'More Reliable Results',
-            description: 'Greater accuracy in diagnostics compared to traditional methods',
+            title: 'Reliable',
+            description: 'Accurate results',
           },
           warranty: {
-            title: '1 Year Warranty',
-            description: 'Technical support and full equipment warranty',
+            title: 'Warranty',
+            description: '1 year',
           },
           training: {
-            title: 'Training Included',
-            description: 'Complete training for your team to use the equipment',
+            title: 'Training',
+            description: 'Included',
           },
         },
       },
       
       // ROI section
       roi: {
-        title: 'Return on Investment',
-        description: 'Our partner workshops recover their investment quickly and expand their business with an exclusive noise diagnostic service.',
+        title: 'ROI',
+        description: 'Fast return on investment',
         benefits: {
-          time: 'Diagnostics in <strong>5 to 30 minutes*</strong> vs. 2+ hours with traditional methods. Note: this is only an estimated time based on previous service data and may vary depending on the case.',
-          revenue: 'Average increase of <strong>200%</strong> in diagnostic revenue',
-          conversion: 'Conversion rate of <strong>90%</strong> for additional services',
+          time: '<strong>5-30 min</strong> vs. 2h+',
+          revenue: '<strong>+200%</strong> revenue',
+          conversion: '<strong>90%</strong> conversion',
         },
-        cta: 'Calculate Your Return Potential',
+        cta: 'Calculate Return',
         recovery: {
-          title: 'Our customers recover their investment in:',
+          title: 'Return in:',
           time: '3-6',
           months: 'months',
         },
         metrics: {
-          service_value: 'Average value per diagnosis',
-          monthly_diagnosis: 'Monthly diagnostics',
+          service_value: 'Value/diagnosis',
+          monthly_diagnosis: 'Diagnostics/month',
           additional_revenue: 'Additional revenue',
-          disclaimer: 'Based on real data from partner workshops',
+          disclaimer: 'Partner data',
         },
       },
       
       // Recognition and approvals
       recognition: {
-        title: 'Recognition & Approvals',
-        description: 'RuidCar is recognized and approved by major automakers and has received endorsement from leading influencers in the automotive sector.',
+        title: 'Recognition',
+        description: 'Approved and certified',
         vw: {
-          title: 'Approved by Volkswagen',
-          description: 'Meets the manufacturer\'s quality standards',
+          title: 'Volkswagen',
+          description: 'Approved',
         },
         experts: {
-          title: 'Endorsed by Experts',
-          description: 'Influencers with millions of followers recommend it',
+          title: 'Experts',
+          description: 'Endorsed',
         },
-        cta: 'Talk to our team',
+        cta: 'Talk to team',
         partners: {
-          title: 'Our Partners and Supporters',
-          subtitle: 'Trusted by professionals and leading companies in the industry',
+          title: 'Partners',
+          subtitle: 'Trusted by professionals',
         },
       },
       
       // ROI Calculator
       calculator: {
-        title: 'Return on Investment Calculator',
-        subtitle: 'Calculate how much your workshop can earn with RuidCar',
+        title: 'ROI Calculator',
+        subtitle: 'Calculate your potential',
         form: {
           services: {
             label: 'Monthly services',
@@ -465,9 +465,9 @@ const resources = {
       
       // Contact form
       contact: {
-        title: 'Transform Your Workshop Today',
-        subtitle: 'Contact us to learn more about RuidCar and how it can revolutionize your business.',
-        requestInfo: 'Request more information',
+        title: 'Contact Us',
+        subtitle: 'Request a demo',
+        requestInfo: 'Request contact',
         form: {
           fullName: 'Full name',
           email: 'Email',
@@ -491,10 +491,10 @@ const resources = {
           error: 'Error sending message. Please try again.',
           address: 'Address',
         },
-        contactInfo: 'Contact information',
-        callToAction: 'Talk to our team',
-        demoText: 'See RuidCar in action at your workshop. Schedule a technical visit with no commitment.',
-        whatsappCTA: 'Chat on WhatsApp',
+        contactInfo: 'Contact',
+        callToAction: 'Talk to team',
+        demoText: 'Schedule a visit',
+        whatsappCTA: 'WhatsApp',
       },
       
       // Footer

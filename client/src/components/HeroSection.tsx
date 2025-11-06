@@ -32,180 +32,89 @@ export default function HeroSection() {
   };
 
   return (
-    <section className="pt-6 pb-16 md:pt-6 md:pb-24 bg-background relative overflow-hidden">
-      {/* Frase bíblica no topo */}
-      <div className="w-full bg-muted mb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-2 text-center">
-            <p className="text-secondary/80 italic text-sm font-serif">
-              "Clama a mim, e responder-te-ei e anunciar-te-ei coisas grandes e firmes, que não sabes."
-            </p>
-            <p className="text-primary font-medium text-xs">
-              Jeremias 33:3
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Cabeçalho principal */}
-        <div className="text-center mb-10">
+    <section className="pt-20 pb-20 bg-background relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        {/* Título e subtítulo simples */}
+        <div className="text-center mb-12">
           <motion.h1 
-            className="text-4xl md:text-5xl font-bold text-foreground leading-tight mb-4"
+            className="text-5xl md:text-6xl font-bold text-foreground mb-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            transition={{ duration: 0.5 }}
           >
             {t('hero.title')}
           </motion.h1>
-
-          <motion.h2 
-            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
+          <motion.p 
+            className="text-xl text-muted-foreground"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
           >
             {t('hero.subtitle')}
-          </motion.h2>
+          </motion.p>
         </div>
 
-        {/* VSL e benefícios */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Vídeo Principal (VSL) */}
-          <div className="lg:col-span-8">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <VideoSalesLetter 
-                title={t('vsl.title')}
-              />
+        {/* Grid simples - Vídeo + Métricas */}
+        <div className="grid md:grid-cols-2 gap-8 mb-10">
+          {/* Vídeo */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <VideoSalesLetter title="" />
+          </motion.div>
 
-              {/* Badge "Homologado" */}
-              <div className="mt-3 flex items-center justify-start gap-4">
-                <div className="bg-accent text-accent-foreground/90 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
-                  <Award className="w-4 h-4 mr-1 text-primary" />
-                  {t('vsl.badges.volkswagen')}
-                </div>
-
-                <div className="bg-accent text-accent-foreground/90 rounded-full py-1 px-3 text-sm inline-flex items-center shadow-sm">
-                  <CheckCircle className="w-4 h-4 mr-1 text-primary" />
-                  {t('vsl.badges.workshops')}
-                </div>
+          {/* Métricas simples */}
+          <motion.div
+            className="space-y-6"
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h3 className="text-2xl font-bold">{t('hero.results.title')}</h3>
+            
+            <div className="grid grid-cols-3 gap-4">
+              <div className="text-center p-4 bg-card rounded-lg">
+                <p className="text-3xl font-bold text-primary">{t('hero.results.diagnose.value')}</p>
+                <p className="text-sm text-muted-foreground mt-1">{t('hero.results.diagnose.label')}</p>
               </div>
-
-              {/* CTA Principal */}
-              <motion.div 
-                className="mt-6"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
-              >
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <StarBorder 
-                    as="a" 
-                    href="/home#contact"
-                    className="w-full text-lg font-bold py-4 shadow-2xl hover:shadow-primary/50"
-                    variant="premium"
-                    data-testid="button-cta-demo"
-                  >
-                    {t('hero.cta.demo')}
-                  </StarBorder>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          </div>
-
-          {/* Benefícios e métricas */}
-          <div className="lg:col-span-4">
-            <motion.div 
-              className="space-y-6 bg-card rounded-xl p-6 shadow-sm border border-border"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              <motion.h3 
-                className="text-lg font-bold text-card-foreground mb-4"
-                variants={itemVariants}
-              >
-                {t('hero.results.title')}
-              </motion.h3>
-
-              <motion.div 
-                className="space-y-4"
-                variants={itemVariants}
-              >
-                <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-muted-foreground">{t('hero.results.diagnose.label')}</p>
-                  <p className="text-3xl font-bold text-primary">{t('hero.results.diagnose.value')}</p>
-                  <p className="text-xs text-muted-foreground">{t('hero.results.diagnose.comparison')}</p>
-                </div>
-
-                <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-muted-foreground">{t('hero.results.revenue.label')}</p>
-                  <p className="text-3xl font-bold text-primary">{t('hero.results.revenue.value')}</p>
-                  <p className="text-xs text-muted-foreground">{t('hero.results.revenue.description')}</p>
-                </div>
-
-                <div className="border-l-4 border-primary pl-4 py-1">
-                  <p className="text-sm text-muted-foreground">{t('hero.results.conversion.label')}</p>
-                  <p className="text-3xl font-bold text-primary">{t('hero.results.conversion.value')}</p>
-                  <p className="text-xs text-muted-foreground">{t('hero.results.conversion.description')}</p>
-                </div>
-
-                <div className="text-xs text-muted-foreground/80 mt-2 italic">
-                  * Este é apenas um tempo estimado com base em atendimentos anteriores e pode variar conforme o caso.
-                </div>
-              </motion.div>
-
-              <motion.div
-                variants={itemVariants}
-              >
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <StarBorder 
-                    as="a" 
-                    href="#calculator"
-                    className="w-full text-base font-bold"
-                    variant="golden"
-                    data-testid="button-roi-calculator"
-                  >
-                    {t('hero.cta.calculator')}
-                  </StarBorder>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-
-            {/* Botão de demonstração técnica */}
-            <div className="mt-4">
-              <DemoVideo buttonVariant="compact" />
+              
+              <div className="text-center p-4 bg-card rounded-lg">
+                <p className="text-3xl font-bold text-primary">{t('hero.results.revenue.value')}</p>
+                <p className="text-sm text-muted-foreground mt-1">{t('hero.results.revenue.label')}</p>
+              </div>
+              
+              <div className="text-center p-4 bg-card rounded-lg">
+                <p className="text-3xl font-bold text-primary">{t('hero.results.conversion.value')}</p>
+                <p className="text-sm text-muted-foreground mt-1">{t('hero.results.conversion.label')}</p>
+              </div>
             </div>
-          </div>
+
+            <div className="flex gap-3">
+              <Button 
+                asChild
+                size="lg"
+                className="flex-1 text-lg font-bold"
+                data-testid="button-cta-demo"
+              >
+                <a href="/home#contact">{t('hero.cta.demo')}</a>
+              </Button>
+              
+              <Button 
+                asChild
+                variant="outline"
+                size="lg"
+                className="flex-1 font-semibold"
+                data-testid="button-roi-calculator"
+              >
+                <a href="#calculator">{t('hero.cta.calculator')}</a>
+              </Button>
+            </div>
+          </motion.div>
         </div>
       </div>
-      
-      <div className="video-background">
-          <video
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover"
-            style={{ objectFit: 'cover', width: '100%', height: '100%' }}
-          >
-            <source 
-              src="/assets/videos/ruidcar-bg.mp4" 
-              type="video/mp4"
-            />
-          </video>
-        </div>
     </section>
   );
 }
