@@ -142,7 +142,7 @@ export default function TestimonialsGallery() {
             <h2 className="text-3xl font-bold">Galeria de Depoimentos</h2>
             <Star className="h-6 w-6 text-yellow-400 ml-2" />
           </div>
-          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+          <p className="text-lg text-gray-300 max-w-2xl mx-auto">
             Veja e ouça o que os profissionais têm a dizer sobre como o RuidCar transformou seus negócios
           </p>
         </motion.div>
@@ -341,14 +341,24 @@ export default function TestimonialsGallery() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <p className="text-gray-300 mb-6">
+          <p className="text-lg text-gray-300 mb-6">
             Junte-se aos centenas de profissionais que transformaram seus negócios com o RuidCar
           </p>
-          <Button size="lg" className="bg-white text-primary hover:bg-gray-100" asChild>
-            <a href="/home#contact">
-              Solicitar Demonstração
-            </a>
-          </Button>
+          <motion.div
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+          >
+            <Button 
+              size="lg" 
+              className="bg-white text-primary hover:bg-gray-100 text-lg font-bold px-8 py-3 shadow-xl" 
+              asChild
+              data-testid="button-testimonial-cta"
+            >
+              <a href="/home#contact">
+                Solicitar Demonstração
+              </a>
+            </Button>
+          </motion.div>
         </motion.div>
       </div>
     </section>

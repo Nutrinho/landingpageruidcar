@@ -56,11 +56,11 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-primary">RUIDCAR:</span> {t('hero.title').split(':')[1]}
+            {t('hero.title')}
           </motion.h1>
 
           <motion.h2 
-            className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto"
+            className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
@@ -102,14 +102,20 @@ export default function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
               >
-                <StarBorder 
-                  as="a" 
-                  href="/home#contact"
-                  className="w-full text-lg font-medium"
-                  variant="premium"
+                <motion.div
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
                 >
-                  {t('hero.cta.demo')}
-                </StarBorder>
+                  <StarBorder 
+                    as="a" 
+                    href="/home#contact"
+                    className="w-full text-lg font-bold py-4 shadow-2xl hover:shadow-primary/50"
+                    variant="premium"
+                    data-testid="button-cta-demo"
+                  >
+                    {t('hero.cta.demo')}
+                  </StarBorder>
+                </motion.div>
               </motion.div>
             </motion.div>
           </div>
@@ -123,7 +129,7 @@ export default function HeroSection() {
               animate="visible"
             >
               <motion.h3 
-                className="text-xl font-bold text-card-foreground mb-4"
+                className="text-lg font-bold text-card-foreground mb-4"
                 variants={itemVariants}
               >
                 {t('hero.results.title')}
@@ -159,14 +165,20 @@ export default function HeroSection() {
               <motion.div
                 variants={itemVariants}
               >
-                <StarBorder 
-                  as="a" 
-                  href="#calculator"
-                  className="w-full"
-                  variant="golden"
+                <motion.div
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  {t('hero.cta.calculator')}
-                </StarBorder>
+                  <StarBorder 
+                    as="a" 
+                    href="#calculator"
+                    className="w-full text-base font-bold"
+                    variant="golden"
+                    data-testid="button-roi-calculator"
+                  >
+                    {t('hero.cta.calculator')}
+                  </StarBorder>
+                </motion.div>
               </motion.div>
             </motion.div>
 
