@@ -293,6 +293,19 @@
   box-shadow: 0 7px 20px rgba(255, 102, 0, 0.45);
 }
 
+.button-whatsapp {
+  background-color: #25D366; /* Cor verde oficial do WhatsApp */
+  color: white;
+  border: none;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.25);
+}
+
+.button-whatsapp:hover {
+  background-color: #1EBE57;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px rgba(37, 211, 102, 0.45);
+}
+
 .button-locate {
   background-color: rgba(51, 51, 51, 0.7); /* Cor cinza escuro semitransparente, similar à parte cinza do logo */
   color: white;

@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import '../styles/premium-landing.css'; // Estilos específicos para a página premium
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useWhatsApp } from '@/hooks/use-whatsapp';
+import { MessageCircle } from 'lucide-react';
 
 // Import assets
 import logoImage from '../assets/logo.png';
@@ -9,6 +11,7 @@ import backgroundMobileImage from '../assets/images/ruidcar-background-mobile.jp
 
 export default function PremiumLanding() {
   const { t } = useTranslation();
+  const { whatsappInfo } = useWhatsApp();
   const [isContentLoaded, setIsContentLoaded] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -152,8 +155,22 @@ export default function PremiumLanding() {
             className="premium-button button-buy"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.98 }}
+            data-testid="button-buy"
           >
             {t('premium.buy', 'Quero Investir')}
+          </motion.a>
+          
+          <motion.a 
+            href={whatsappInfo.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="premium-button button-whatsapp"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.98 }}
+            data-testid="button-whatsapp"
+          >
+            <MessageCircle className="inline-block w-5 h-5 mr-2" />
+            Falar no WhatsApp
           </motion.a>
           
           <motion.a 
