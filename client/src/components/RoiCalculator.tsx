@@ -152,9 +152,9 @@ export default function RoiCalculator() {
           <div className="inline-block mb-2 bg-primary/10 text-primary font-medium rounded-full px-4 py-1 text-sm">
             ROI Estimado
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Calculadora de Retorno</h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Descubra o potencial de faturamento adicional que o RuidCar pode trazer para o seu negócio
+          <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Calculadora de Retorno</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Descubra o potencial de faturamento adicional que o RuidCar pode trazer para o seu negócio.
           </p>
         </motion.div>
         
@@ -412,33 +412,21 @@ export default function RoiCalculator() {
                         </div>
                       ) : (
                         <>
-                          <motion.div
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
+                          <Button 
+                            className="w-full h-7 text-[10px] font-medium bg-orange-500 hover:bg-orange-600 mb-1.5"
+                            onClick={saveCalculation}
                           >
-                            <Button 
-                              className="w-full h-7 text-[10px] font-bold bg-orange-500 hover:bg-orange-600 mb-1.5 shadow-md"
-                              onClick={saveCalculation}
-                              data-testid="button-save-roi"
-                            >
-                              Receber resultados por email
-                            </Button>
-                          </motion.div>
+                            Receber resultados por email
+                          </Button>
                           
-                          <motion.div
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
+                          <Button 
+                            className="w-full h-7 text-[10px] font-medium bg-card border border-orange-500 text-orange-500 dark:border-orange-400 dark:text-orange-400" 
+                            asChild
                           >
-                            <Button 
-                              className="w-full h-7 text-[10px] font-bold bg-card border-2 border-orange-500 text-orange-500 dark:border-orange-400 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-orange-950" 
-                              asChild
-                              data-testid="button-contact-roi"
-                            >
-                              <a href="/home#contact">
-                                Falar com consultor
-                              </a>
-                            </Button>
-                          </motion.div>
+                            <a href="/home#contact">
+                              Falar com consultor
+                            </a>
+                          </Button>
                         </>
                       )}
                     </div>

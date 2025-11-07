@@ -19,7 +19,7 @@ export default function InfluencersSection() {
       image: adgImg,
       role: "Especialista em Motores",
       followers: "380K+",
-      description: "Referência em preparação de motores. Usa o RuidCar como diferencial em sua oficina.",
+      description: "Referência em preparação de motores e diagnóstico avançado. Utiliza o RuidCar como diferencial competitivo em sua oficina desde o lançamento.",
       socialLink: "https://www.youtube.com/@CanalHighTorque",
       socialLabel: "Canal no YouTube"
     },
@@ -27,9 +27,9 @@ export default function InfluencersSection() {
       id: 2,
       name: "Guilherme da Tonimek",
       image: guilhermeImg,
-      role: "Especialista em Lanternagem",
+      role: "Especialista em Lanternagem e Influenciador",
       followers: "450K+",
-      description: "Principal nome da lanternagem no Brasil. Recomenda o RuidCar como essencial para oficinas modernas.",
+      description: "Especialista em lanternagem que identificou a necessidade de um equipamento como o RuidCar para solucionar problemas de ruídos automotivos com maior precisão. Um dos principais nomes do setor no Brasil, recomenda a tecnologia como essencial para oficinas modernas que buscam eficiência.",
       socialLink: "https://www.youtube.com/@tonimek",
       socialLabel: "Canal no YouTube"
     }
@@ -63,9 +63,9 @@ export default function InfluencersSection() {
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="section-title dark:text-white">Aprovado pelos Especialistas</h2>
+          <h2 className="section-title dark:text-white">Reconhecido pelos Especialistas</h2>
           <p className="section-subtitle dark:text-gray-300">
-            +800 mil seguidores recomendam o RuidCar
+            Os maiores influenciadores da mecânica no Brasil aprovam e utilizam o RuidCar
           </p>
           <div className="flex justify-center gap-3 mt-4">
             <Badge variant="secondary" className="px-4 py-1 text-sm">

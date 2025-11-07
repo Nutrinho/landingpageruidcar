@@ -201,21 +201,15 @@ export default function SuccessCases() {
                     </div>
                     
                     <div>
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                      <Button 
+                        size="lg" 
+                        className="bg-primary hover:bg-primary/90 text-white"
+                        asChild
                       >
-                        <Button 
-                          size="lg" 
-                          className="bg-primary hover:bg-primary/90 text-white font-bold px-8 py-3 shadow-lg"
-                          asChild
-                          data-testid="button-calculate-success"
-                        >
-                          <a href="#calculator">
-                            Calcule seu Potencial de Retorno
-                          </a>
-                        </Button>
-                      </motion.div>
+                        <a href="#calculator">
+                          Calcule seu Potencial de Retorno
+                        </a>
+                      </Button>
                     </div>
                   </div>
                   
@@ -430,23 +424,17 @@ export default function SuccessCases() {
                     </div>
                     
                     <div>
-                      <motion.div
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.95 }}
+                      <Button 
+                        variant="outline" 
+                        size="lg" 
+                        className="border-white border-2 bg-white/20 text-white font-medium hover:bg-white hover:text-blue-600 dark:hover:text-blue-800 group"
+                        asChild
                       >
-                        <Button 
-                          variant="outline" 
-                          size="lg" 
-                          className="border-white border-2 bg-white/20 text-white font-semibold hover:bg-white hover:text-blue-600 dark:hover:text-blue-800 group"
-                          asChild
-                          data-testid="button-contact-team"
-                        >
-                          <a href="/home#contact">
-                            <span>Fale com nossa equipe</span>
-                            <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
-                          </a>
-                        </Button>
-                      </motion.div>
+                        <a href="/home#contact">
+                          <span>Fale com nossa equipe</span>
+                          <ArrowRight className="h-4 w-4 ml-2 transition-transform group-hover:translate-x-1" />
+                        </a>
+                      </Button>
                     </div>
                   </div>
                   

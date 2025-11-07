@@ -310,19 +310,9 @@ export default function ContactForm() {
                       />
                     </div>
                     
-                    <motion.div
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                    >
-                      <Button 
-                        type="submit" 
-                        className="w-full text-lg font-bold py-6 bg-primary hover:bg-primary/90 shadow-lg hover:shadow-xl" 
-                        disabled={contactMutation.isPending}
-                        data-testid="button-submit-contact"
-                      >
-                        {contactMutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}
-                      </Button>
-                    </motion.div>
+                    <Button type="submit" className="w-full" disabled={contactMutation.isPending}>
+                      {contactMutation.isPending ? t('contact.form.sending') : t('contact.form.submit')}
+                    </Button>
                   </motion.form>
                 </>
               ) : (

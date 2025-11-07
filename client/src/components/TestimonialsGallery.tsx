@@ -132,13 +132,19 @@ export default function TestimonialsGallery() {
     <section id="testimonials-gallery" className="py-16 bg-gradient-to-b from-gray-900 to-primary/80 text-white" ref={sectionRef}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
-          className="text-center mb-10"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl font-bold mb-2">Depoimentos</h2>
-          <p className="text-gray-300">Veja o RuidCar em ação</p>
+          <div className="inline-flex items-center justify-center mb-4">
+            <Star className="h-6 w-6 text-yellow-400 mr-2" />
+            <h2 className="text-3xl font-bold">Galeria de Depoimentos</h2>
+            <Star className="h-6 w-6 text-yellow-400 ml-2" />
+          </div>
+          <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+            Veja e ouça o que os profissionais têm a dizer sobre como o RuidCar transformou seus negócios
+          </p>
         </motion.div>
         
         <Tabs defaultValue="videos" value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -333,15 +339,15 @@ export default function TestimonialsGallery() {
           className="text-center mt-12"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <Button 
-            size="lg" 
-            className="bg-white text-primary hover:bg-gray-100 font-bold px-8" 
-            asChild
-            data-testid="button-testimonial-cta"
-          >
-            <a href="/home#contact">Solicitar Demonstração</a>
+          <p className="text-gray-300 mb-6">
+            Junte-se aos centenas de profissionais que transformaram seus negócios com o RuidCar
+          </p>
+          <Button size="lg" className="bg-white text-primary hover:bg-gray-100" asChild>
+            <a href="/home#contact">
+              Solicitar Demonstração
+            </a>
           </Button>
         </motion.div>
       </div>
