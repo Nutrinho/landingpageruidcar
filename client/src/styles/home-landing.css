@@ -883,6 +883,10 @@ strong {
     margin-bottom: 60px;
 }
 
+.diferenciais-header .section-title {
+    color: var(--white);
+}
+
 .diferenciais-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
