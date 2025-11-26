@@ -918,7 +918,7 @@ strong {
 }
 
 .diferencial-card p {
-    color: var(--gray-text);
+    color: var(--white);
     line-height: 1.6;
 }
 
