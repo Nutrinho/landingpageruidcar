@@ -10,6 +10,7 @@ import MapPage from "@/pages/MapPage";
 import AgendarPage from "@/pages/AgendarPage";
 import IcaraPage from "@/pages/IcaraPage";
 import EncontrePage from "@/pages/EncontrePage";
+import MaintenancePage from "@/pages/MaintenancePage";
 import NotFound from "@/pages/not-found";
 import { Suspense, useEffect } from "react";
 import "./i18n";
@@ -32,7 +33,7 @@ function App() {
           <Suspense fallback={<div>Loading...</div>}>
             <Switch>
               <Route path="/" component={PremiumLanding} />
-              <Route path="/home" component={Home} />
+              <Route path="/home" component={MaintenancePage} />
               <Route path="/landing" component={LandingPage} />
               <Route path="/blog" component={BlogPage} />
               <Route path="/blog/:slug" component={BlogPostPage} />
