@@ -1266,26 +1266,24 @@ strong {
 
     /* Header Mobile */
     .header-container {
-        padding: 10px 15px;
-        gap: 15px;
-        justify-content: center;
-        position: relative;
+        padding: 12px 15px;
+        justify-content: space-between;
+        min-height: 50px;
     }
 
     .logo-container {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
+        flex: 1;
+        display: flex;
+        justify-content: center;
     }
 
     .logo {
-        height: 40px;
+        height: 35px;
     }
 
     .menu-toggle {
         display: flex;
-        position: absolute;
-        right: 15px;
+        flex-shrink: 0;
     }
 
     .nav-menu {
@@ -1316,7 +1314,7 @@ strong {
 
     /* Versículo Mobile */
     .versiculo-bar {
-        margin-top: 55px !important;
+        margin-top: 50px !important;
         padding: 4px 10px !important;
         min-height: auto !important;
     }
