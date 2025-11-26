@@ -15,8 +15,8 @@
     --orange-strong: #FF6B00;
     --orange-hover: #FF8C00;
     --white: #FFFFFF;
-    --gray-text: #B0B0B0;
-    --gray-medium: #505050;
+    --gray-text: #D4D4D4;
+    --gray-medium: #6B6B6B;
 
     /* Spacing */
     --container-width: 1200px;
@@ -277,7 +277,7 @@ strong {
 }
 
 /* ============================================
-   HERO SECTION COM VÍDEO BACKGROUND
+   HERO SECTION - FUNDO PRETO SÓLIDO
    ============================================ */
 .hero {
     position: relative;
@@ -287,39 +287,7 @@ strong {
     justify-content: center;
     overflow: hidden;
     padding: 80px 20px 80px;
-}
-
-/* Imagem Background Fullscreen */
-.hero-image-background {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-}
-
-.hero-image-background img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    filter: brightness(0.5);
-}
-
-/* Overlay escuro */
-.hero-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-        to bottom,
-        rgba(10, 10, 10, 0.7) 0%,
-        rgba(10, 10, 10, 0.85) 100%
-    );
-    z-index: 1;
+    background: var(--black-bg);
 }
 
 /* Container do conteúdo */
@@ -333,6 +301,10 @@ strong {
     grid-template-columns: 1fr 1fr;
     gap: 60px;
     align-items: center;
+}
+
+.home-landing {
+    background: var(--black-bg);
 }
 
 .hero-content {
@@ -357,7 +329,6 @@ strong {
     font-size: clamp(2.5rem, 5vw, 4rem);
     line-height: 1.1;
     color: var(--white);
-    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
 }
 
 .hero-title .highlight {
@@ -367,10 +338,9 @@ strong {
 
 .hero-subtitle {
     font-size: clamp(1.125rem, 2vw, 1.375rem);
-    color: var(--white);
+    color: var(--gray-text);
     max-width: 600px;
     line-height: 1.6;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
 }
 
 .hero-subtitle strong {
@@ -814,9 +784,9 @@ strong {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--gray-text);
+    color: #A0A0A0;
     background: var(--black-card);
-    border: 2px solid rgba(255, 107, 0, 0.1);
+    border: 2px solid rgba(255, 107, 0, 0.2);
     border-radius: 10px;
     transition: all var(--transition-normal);
     cursor: pointer;
@@ -1043,7 +1013,7 @@ strong {
 }
 
 .form-group input::placeholder {
-    color: var(--gray-medium);
+    color: #888888;
 }
 
 .btn-submit {

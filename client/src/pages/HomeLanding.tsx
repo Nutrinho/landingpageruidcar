@@ -147,10 +147,6 @@ export default function HomeLanding() {
 
       {/* HERO SECTION */}
       <section className="hero" id="hero">
-        <div className="hero-image-background">
-          <img src={ruidcarComCarro} alt="RUIDCAR Background" />
-        </div>
-        <div className="hero-overlay"></div>
         <div className="hero-container">
           <div className="hero-content">
             <h1 className="hero-title">
