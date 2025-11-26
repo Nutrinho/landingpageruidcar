@@ -2,6 +2,7 @@ import { Router, Route, Switch } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import Home from "@/pages/Home";
+import HomeLanding from "@/pages/HomeLanding";
 import LandingPage from "@/pages/LandingPage";
 import PremiumLanding from "@/pages/PremiumLanding";
 import BlogPage from "@/pages/BlogPage";
@@ -33,7 +34,7 @@ function App() {
           <Suspense fallback={<div>Loading...</div>}>
             <Switch>
               <Route path="/" component={PremiumLanding} />
-              <Route path="/home" component={MaintenancePage} />
+              <Route path="/home" component={HomeLanding} />
               <Route path="/landing" component={LandingPage} />
               <Route path="/blog" component={BlogPage} />
               <Route path="/blog/:slug" component={BlogPostPage} />
