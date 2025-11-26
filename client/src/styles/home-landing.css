@@ -38,7 +38,7 @@
    ============================================ */
 .versiculo-bar {
     background: linear-gradient(135deg, #FF6B00, #FF8C00) !important;
-    padding: 15px 0 !important;
+    padding: 8px 0 !important;
     text-align: center;
     position: relative !important;
     width: 100% !important;
@@ -46,7 +46,7 @@
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3) !important;
     margin-top: 80px !important;
     z-index: 1000 !important;
-    min-height: 50px !important;
+    min-height: 35px !important;
 }
 
 .versiculo-bar p {
@@ -1264,8 +1264,8 @@ strong {
     /* Versículo Mobile */
     .versiculo-bar {
         margin-top: 60px !important;
-        padding: 12px 15px !important;
-        min-height: 45px !important;
+        padding: 6px 15px !important;
+        min-height: 32px !important;
     }
     
     .versiculo-bar p {
