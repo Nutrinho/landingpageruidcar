@@ -677,6 +677,7 @@ strong {
 .sobre-text p {
     font-size: 18px;
     line-height: 1.8;
+    color: var(--white);
 }
 
 /* ============================================
