@@ -856,6 +856,7 @@ strong {
 .tab-text p {
     font-size: 16px;
     line-height: 1.8;
+    color: var(--white);
 }
 
 .tab-image {

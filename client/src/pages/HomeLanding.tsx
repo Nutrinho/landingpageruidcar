@@ -351,13 +351,13 @@ export default function HomeLanding() {
                   <div className="tab-panel-content">
                     <div className="tab-text">
                       <h3>KIT COMPLETO RUIDCAR</h3>
-                      <p>
+                      <p style={{color: 'var(--white)'}}>
                         O RUIDCAR é uma <strong>máquina patenteada que simula
                         as condições reais de rodagem</strong>, permitindo que o
                         mecânico reproduza e identifique barulhos no veículo
                         sem precisar sair da oficina.
                       </p>
-                      <p>
+                      <p style={{color: 'var(--white)'}}>
                         Ideal para oficinas que buscam <strong>eliminar o achismo</strong>
                         e oferecer diagnósticos rápidos, precisos e assertivos aos clientes.
                       </p>
