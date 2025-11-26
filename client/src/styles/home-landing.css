@@ -550,7 +550,7 @@ strong {
    MARQUEE
    ============================================ */
 .marquee-section {
-    background: linear-gradient(90deg, #FF6B00 0%, #FF8C00 50%, #FF6B00 100%);
+    background: linear-gradient(90deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
     padding: 20px 0;
     position: relative;
     overflow: hidden;
@@ -569,12 +569,12 @@ strong {
 
 .marquee-section::before {
     left: 0;
-    background: linear-gradient(90deg, #FF6B00 0%, transparent 100%);
+    background: linear-gradient(90deg, #0a0a0a 0%, transparent 100%);
 }
 
 .marquee-section::after {
     right: 0;
-    background: linear-gradient(90deg, transparent 0%, #FF6B00 100%);
+    background: linear-gradient(90deg, transparent 0%, #0a0a0a 100%);
 }
 
 .marquee {
@@ -591,13 +591,19 @@ strong {
 
 .marquee-content span {
     color: var(--white);
-    font-size: 24px;
-    font-weight: 900;
+    font-size: 18px;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     padding: 0 15px;
     white-space: nowrap;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.marquee-content span.separator {
+    color: var(--orange-strong);
+    font-size: 12px;
+    padding: 0 10px;
+    opacity: 0.8;
 }
 
 .marquee-section:hover .marquee-content {

@@ -215,10 +215,18 @@ export default function HomeLanding() {
       <div className="marquee-section">
         <div className="marquee">
           <div className="marquee-content">
-            <span>DIAGNÓSTICO MAIS RÁPIDO • MAIS PRECISO • MAIS ASSERTIVO • </span>
-            <span>DIAGNÓSTICO MAIS RÁPIDO • MAIS PRECISO • MAIS ASSERTIVO • </span>
-            <span>DIAGNÓSTICO MAIS RÁPIDO • MAIS PRECISO • MAIS ASSERTIVO • </span>
-            <span>DIAGNÓSTICO MAIS RÁPIDO • MAIS PRECISO • MAIS ASSERTIVO • </span>
+            <span>DIAGNÓSTICO MAIS RÁPIDO</span><span className="separator">✦</span>
+            <span>MAIS PRECISO</span><span className="separator">✦</span>
+            <span>MAIS ASSERTIVO</span><span className="separator">✦</span>
+            <span>DIAGNÓSTICO MAIS RÁPIDO</span><span className="separator">✦</span>
+            <span>MAIS PRECISO</span><span className="separator">✦</span>
+            <span>MAIS ASSERTIVO</span><span className="separator">✦</span>
+            <span>DIAGNÓSTICO MAIS RÁPIDO</span><span className="separator">✦</span>
+            <span>MAIS PRECISO</span><span className="separator">✦</span>
+            <span>MAIS ASSERTIVO</span><span className="separator">✦</span>
+            <span>DIAGNÓSTICO MAIS RÁPIDO</span><span className="separator">✦</span>
+            <span>MAIS PRECISO</span><span className="separator">✦</span>
+            <span>MAIS ASSERTIVO</span><span className="separator">✦</span>
           </div>
         </div>
       </div>
