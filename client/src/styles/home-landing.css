@@ -1265,10 +1265,33 @@ strong {
     }
 
     /* Header Mobile */
+    .header-container {
+        padding: 10px 15px;
+        gap: 15px;
+        justify-content: center;
+        position: relative;
+    }
+
+    .logo-container {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .logo {
+        height: 40px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        position: absolute;
+        right: 15px;
+    }
+
     .nav-menu {
         display: none;
         position: fixed;
-        top: 80px;
+        top: 60px;
         left: 0;
         width: 100%;
         background: rgba(10, 10, 10, 0.98);
@@ -1291,13 +1314,9 @@ strong {
         display: none;
     }
 
-    .menu-toggle {
-        display: flex;
-    }
-
     /* Versículo Mobile */
     .versiculo-bar {
-        margin-top: 60px !important;
+        margin-top: 55px !important;
         padding: 4px 10px !important;
         min-height: auto !important;
     }
