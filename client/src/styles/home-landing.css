@@ -37,28 +37,29 @@
    VERSÍCULO BAR
    ============================================ */
 .versiculo-bar {
-    position: relative;
-    z-index: 100;
-    width: 100%;
-    background-color: #111111;
-    padding: 15px 20px;
+    background: linear-gradient(135deg, var(--orange-strong), var(--orange-light));
+    padding: 12px 0;
     text-align: center;
-    margin-top: 70px;
-    border-bottom: 2px solid #FF6B00;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    display: block;
 }
 
 .versiculo-bar p {
-    color: #ffffff;
+    color: var(--white);
     font-size: 14px;
-    font-style: italic;
     margin: 0;
-    letter-spacing: 0.3px;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+    font-style: italic;
+    line-height: 1.5;
 }
 
 .versiculo-bar strong {
-    color: #FF6B00;
-    font-style: normal;
-    font-weight: 700;
+    font-weight: 600;
+    color: var(--white);
 }
 
 /* ============================================
@@ -194,13 +195,14 @@ strong {
    ============================================ */
 .header {
     position: fixed;
-    top: 0;
+    top: 36px; /* Espaço para a frase bíblica */
     left: 0;
-    width: 100%;
-    background: rgba(10, 10, 10, 0.95);
-    backdrop-filter: blur(10px);
-    z-index: 1000;
-    border-bottom: 1px solid rgba(255, 107, 0, 0.1);
+    right: 0;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    z-index: 100;
+    padding: 0;
+    transition: all 0.3s ease;
 }
 
 .header-container {
@@ -280,14 +282,13 @@ strong {
    HERO SECTION - FUNDO PRETO SÓLIDO
    ============================================ */
 .hero {
-    position: relative;
     min-height: 100vh;
+    background: var(--black-bg);
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: center;
+    padding: 160px 0 60px; /* Aumentado para compensar header + frase bíblica */
     overflow: hidden;
-    padding: 80px 20px 80px;
-    background: var(--black-bg);
 }
 
 /* Container do conteúdo */
