@@ -1267,9 +1267,9 @@ strong {
 
     /* Header Mobile */
     .header-container {
-        padding: 10px 15px;
+        padding: 6px 15px;
         justify-content: center;
-        min-height: 60px;
+        min-height: auto;
         position: relative;
     }
 
@@ -1279,7 +1279,7 @@ strong {
     }
 
     .logo {
-        height: 45px;
+        height: 38px;
     }
 
     .menu-toggle {
@@ -1293,7 +1293,7 @@ strong {
     .nav-menu {
         display: none;
         position: fixed;
-        top: 65px;
+        top: 50px;
         left: 0;
         width: 100%;
         background: rgba(10, 10, 10, 0.98);
@@ -1318,7 +1318,7 @@ strong {
 
     /* Versículo Mobile */
     .versiculo-bar {
-        margin-top: 60px !important;
+        margin-top: 50px !important;
         padding: 4px 10px !important;
         min-height: auto !important;
     }
