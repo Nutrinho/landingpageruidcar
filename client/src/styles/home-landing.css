@@ -1267,12 +1267,12 @@ strong {
     /* Header Mobile */
     .header-container {
         padding: 12px 15px;
-        justify-content: space-between;
+        justify-content: center;
         min-height: 50px;
+        position: relative;
     }
 
     .logo-container {
-        flex: 1;
         display: flex;
         justify-content: center;
     }
@@ -1283,7 +1283,10 @@ strong {
 
     .menu-toggle {
         display: flex;
-        flex-shrink: 0;
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
     }
 
     .nav-menu {
