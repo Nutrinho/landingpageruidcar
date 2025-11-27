@@ -810,7 +810,7 @@ strong {
     margin-top: 10px;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: var(--white);
+    color: #FFFFFF !important;
 }
 
 .tabs-container {
