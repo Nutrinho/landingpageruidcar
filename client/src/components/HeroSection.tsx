@@ -50,16 +50,17 @@ export default function HeroSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho principal */}
         <div className="text-center mb-10">
-          <motion.h1 
+          <motion.h1
             className="text-4xl md:text-5xl font-bold text-foreground leading-tight mb-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <span className="text-primary">RUIDCAR:</span> {t('hero.title').split(':')[1]}
+            <span className="text-primary">RUIDCAR:</span> Diagnóstico de Barulho Automotivo <br />
+            <span className="text-primary">Mais Rápido e Mais Preciso</span>
           </motion.h1>
 
-          <motion.h2 
+          <motion.h2
             className="text-xl md:text-2xl text-muted-foreground max-w-4xl mx-auto"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -78,7 +79,7 @@ export default function HeroSection() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <VideoSalesLetter 
+              <VideoSalesLetter
                 title={t('vsl.title')}
               />
 
@@ -96,14 +97,14 @@ export default function HeroSection() {
               </div>
 
               {/* CTA Principal */}
-              <motion.div 
+              <motion.div
                 className="mt-6"
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.8 }}
               >
-                <StarBorder 
-                  as="a" 
+                <StarBorder
+                  as="a"
                   href="/home#contact"
                   className="w-full text-lg font-medium"
                   variant="premium"
@@ -116,20 +117,20 @@ export default function HeroSection() {
 
           {/* Benefícios e métricas */}
           <div className="lg:col-span-4">
-            <motion.div 
+            <motion.div
               className="space-y-6 bg-card rounded-xl p-6 shadow-sm border border-border"
               variants={containerVariants}
               initial="hidden"
               animate="visible"
             >
-              <motion.h3 
+              <motion.h3
                 className="text-xl font-bold text-card-foreground mb-4"
                 variants={itemVariants}
               >
                 {t('hero.results.title')}
               </motion.h3>
 
-              <motion.div 
+              <motion.div
                 className="space-y-4"
                 variants={itemVariants}
               >
@@ -159,8 +160,8 @@ export default function HeroSection() {
               <motion.div
                 variants={itemVariants}
               >
-                <StarBorder 
-                  as="a" 
+                <StarBorder
+                  as="a"
                   href="#calculator"
                   className="w-full"
                   variant="golden"
@@ -177,7 +178,7 @@ export default function HeroSection() {
           </div>
         </div>
       </div>
-      
+
       <div className="video-background">
           <video
             autoPlay
@@ -188,8 +189,8 @@ export default function HeroSection() {
             className="w-full h-full object-cover"
             style={{ objectFit: 'cover', width: '100%', height: '100%' }}
           >
-            <source 
-              src="/assets/videos/ruidcar-bg.mp4" 
+            <source
+              src="/assets/videos/ruidcar-bg.mp4"
               type="video/mp4"
             />
           </video>
