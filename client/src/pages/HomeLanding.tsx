@@ -150,7 +150,7 @@ export default function HomeLanding() {
         <div className="hero-container">
           <div className="hero-content">
             <h1 className="hero-title">
-              Diagnóstico Automotivo <br />
+              Diagnóstico de Barulho Automotivo <br />
               <span className="highlight">Mais Rápido e Mais Preciso</span>
             </h1>
             <p className="hero-subtitle">
