@@ -272,7 +272,7 @@ const resources = {
       // Landing page premium
       premium: {
         title: 'RuidCar Diagnostic Pro',
-        subtitle: 'A solução definitiva para diagnóstico automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.',
+        subtitle: 'A solução definitiva para diagnóstico de barulho automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.',
         buy: 'Compre',
         locate: 'Localize'
       },

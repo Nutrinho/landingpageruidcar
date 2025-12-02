@@ -140,7 +140,7 @@ export default function PremiumLanding() {
           className="premium-subtitle"
           variants={itemVariants}
         >
-          {t('premium.subtitle', 'A solução definitiva para diagnóstico automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.')}
+          {t('premium.subtitle', 'A solução definitiva para diagnóstico de barulho automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.')}
         </motion.p>
         
         <motion.div 
