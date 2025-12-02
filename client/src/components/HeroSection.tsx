@@ -65,7 +65,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            {t('hero.subtitle')}
+            A solução definitiva para diagnóstico de barulho automotivo que revoluciona sua oficina com precisão e tecnologia de ponta.
           </motion.h2>
         </div>
 
