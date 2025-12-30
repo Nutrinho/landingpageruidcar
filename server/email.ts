@@ -1,7 +1,7 @@
 import nodemailer from 'nodemailer';
 
 // Endereço de email do Trello para onde enviar os leads
-export const TRELLO_EMAIL = 'eduardo91134297+zsq4kvnmdkew6xesqnve@boards.trello.com';
+export const TRELLO_EMAIL = 'jonathanmachado33+cf4hrt8kfjcjn6sb1uht@boards.trello.com';
 
 // Formatação de dados de contato
 interface ContactData {
