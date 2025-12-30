@@ -627,15 +627,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Exportar todos os leads como CSV
   app.get("/api/export-leads-csv", async (req: Request, res: Response) => {
     try {
-      const leads = await storage.getAllContacts();
+      const leads = await storage.getContactMessages();
       
       // Criar CSV header
-      const csvHeader = "ID,Nome,Empresa,Email,WhatsApp,Tipo Empresa,Mensagem,Data Envio,Status\n";
+      const csvHeader = "ID,Nome,Empresa,Email,WhatsApp,Tipo Empresa,Mensagem,Data Envio\n";
       
       // Criar CSV rows
       const csvRows = leads.map(lead => {
         const cleanMessage = (lead.message || '').replace(/"/g, '""').replace(/\n/g, ' ');
-        return `${lead.id},"${lead.fullName || ''}","${lead.company || ''}","${lead.email || ''}","${lead.whatsapp || ''}","${lead.businessType || ''}","${cleanMessage}","${lead.createdAt || ''}","${lead.status || ''}"`;
+        const dataFormatada = lead.createdAt ? new Date(lead.createdAt).toLocaleString('pt-BR') : '';
+        return `${lead.id},"${lead.fullName || ''}","${lead.company || ''}","${lead.email || ''}","${lead.whatsapp || ''}","${lead.businessType || ''}","${cleanMessage}","${dataFormatada}"`;
       }).join('\n');
       
       const csvContent = csvHeader + csvRows;
