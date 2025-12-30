@@ -624,6 +624,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Exportar todos os leads como CSV
+  app.get("/api/export-leads-csv", async (req: Request, res: Response) => {
+    try {
+      const leads = await storage.getAllContacts();
+      
+      // Criar CSV header
+      const csvHeader = "ID,Nome,Empresa,Email,WhatsApp,Tipo Empresa,Mensagem,Data Envio,Status\n";
+      
+      // Criar CSV rows
+      const csvRows = leads.map(lead => {
+        const cleanMessage = (lead.message || '').replace(/"/g, '""').replace(/\n/g, ' ');
+        return `${lead.id},"${lead.fullName || ''}","${lead.company || ''}","${lead.email || ''}","${lead.whatsapp || ''}","${lead.businessType || ''}","${cleanMessage}","${lead.createdAt || ''}","${lead.status || ''}"`;
+      }).join('\n');
+      
+      const csvContent = csvHeader + csvRows;
+      
+      res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+      res.setHeader('Content-Disposition', 'attachment; filename=leads_ruidcar.csv');
+      return res.send(csvContent);
+    } catch (error) {
+      console.error("Erro ao exportar leads:", error);
+      return res.status(500).json({ message: "Erro ao exportar leads" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
