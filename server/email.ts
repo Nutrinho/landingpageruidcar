@@ -163,7 +163,7 @@ export async function sendContactToTrello(formData: any): Promise<boolean> {
     
     // Configuramos o remetente do email - em produção deve ser atualizado para um email real
     // Idealmente, use um email do seu domínio, como contato@seudominio.com.br
-    const fromEmail = process.env.EMAIL_USER || 'seu-email@gmail.com';
+    const fromEmail = process.env.GMAIL_USER || 'seu-email@gmail.com';
     
     // Parâmetros do email
     const emailParams: EmailParams = {
