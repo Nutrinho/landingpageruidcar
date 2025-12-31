@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import { google } from 'googleapis';
 
 // Endereço de email do Trello para onde enviar os leads
 export const TRELLO_EMAIL = 'jonathanmachado33+cf4hrt8kfjcjn6sb1uht@boards.trello.com';
@@ -26,21 +26,68 @@ interface EmailParams {
   html?: string;
 }
 
+// Gmail API Integration - Using Replit Connector
+let connectionSettings: any;
+
+async function getAccessToken() {
+  if (connectionSettings && connectionSettings.settings.expires_at && new Date(connectionSettings.settings.expires_at).getTime() > Date.now()) {
+    return connectionSettings.settings.access_token;
+  }
+  
+  const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
+  const xReplitToken = process.env.REPL_IDENTITY 
+    ? 'repl ' + process.env.REPL_IDENTITY 
+    : process.env.WEB_REPL_RENEWAL 
+    ? 'depl ' + process.env.WEB_REPL_RENEWAL 
+    : null;
+
+  if (!xReplitToken) {
+    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
+  }
+
+  connectionSettings = await fetch(
+    'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=google-mail',
+    {
+      headers: {
+        'Accept': 'application/json',
+        'X_REPLIT_TOKEN': xReplitToken
+      }
+    }
+  ).then(res => res.json()).then(data => data.items?.[0]);
+
+  const accessToken = connectionSettings?.settings?.access_token || connectionSettings.settings?.oauth?.credentials?.access_token;
+
+  if (!connectionSettings || !accessToken) {
+    throw new Error('Gmail not connected');
+  }
+  return accessToken;
+}
+
+async function getUncachableGmailClient() {
+  const accessToken = await getAccessToken();
+
+  const oauth2Client = new google.auth.OAuth2();
+  oauth2Client.setCredentials({
+    access_token: accessToken
+  });
+
+  return google.gmail({ version: 'v1', auth: oauth2Client });
+}
+
 /**
  * Formata os dados do formulário no formato padrão do sistema
  * @param formData Dados do formulário em qualquer formato
  * @returns Objeto com dados formatados
  */
 export function formatContactData(formData: any): ContactData {
-  // Unificamos a nomenclatura para garantir compatibilidade
   return {
     nome: formData.nome || formData.fullName || '',
-    empresa: formData.empresa || formData.company || '',
+    empresa: formData.empresa || formData.companyName || formData.company || '',
     email: formData.email || '',
-    whatsapp: formData.whatsapp || '',
+    whatsapp: formData.whatsapp || formData.phone || '',
     cidade: formData.cidade || formData.city || '',
     estado: formData.estado || formData.state || '',
-    tipoEmpresa: formatBusinessType(formData.tipoEmpresa || formData.businessType || ''),
+    tipoEmpresa: formatBusinessType(formData.tipoEmpresa || formData.companyType || formData.businessType || ''),
     mensagem: formData.mensagem || formData.message || '',
     dataEnvio: formData.dataEnvio || new Date().toLocaleString('pt-BR'),
     origem: formData.origem || 'Site RuidCar - Formulário de Contato'
@@ -51,67 +98,46 @@ export function formatContactData(formData: any): ContactData {
  * Formata o tipo de negócio para exibição
  */
 function formatBusinessType(businessType: string): string {
-  if (businessType === 'officina') return 'Oficina Mecânica';
+  if (businessType === 'officina' || businessType === 'oficina') return 'Oficina Mecânica';
   if (businessType === 'blindadora') return 'Blindadora';
   if (businessType === 'auto-center') return 'Auto Center';
   return businessType;
 }
 
 /**
- * Criar um transportador de email com Nodemailer
- * Usando uma conta de serviço Gmail configurada
- */
-function createEmailTransporter() {
-  // Configuração para Gmail
-  // Nota: Em produção, essa configuração deve ser substituída por valores
-  // das variáveis de ambiente ou configurações seguras
-  const transporter = nodemailer.createTransport({
-    service: 'gmail',  // Use o serviço pré-configurado do Gmail
-    auth: {
-      user: process.env.GMAIL_USER || 'seu-email@gmail.com', // Email remetente
-      pass: process.env.GMAIL_PASS || 'sua-senha-ou-app-password', // Senha ou senha de app
-    },
-    secure: true, // Usa TLS
-  });
-
-  return transporter;
-}
-
-/**
- * Enviar email usando Nodemailer
+ * Enviar email usando Gmail API (Replit Connector)
  * @param params Parâmetros do email
  * @returns Boolean indicando sucesso/falha
  */
 export async function sendEmail(params: EmailParams): Promise<boolean> {
   try {
-    // Verificar se temos as credenciais configuradas
-    if (!process.env.GMAIL_USER || !process.env.GMAIL_PASS) {
-      console.log('⚠️ Credenciais de email não configuradas. Configure GMAIL_USER e GMAIL_PASS nas variáveis de ambiente do Replit.');
-      console.log('📧 Simulando envio de email:');
-      console.log('- Para:', params.to);
-      console.log('- Assunto:', params.subject);
-      console.log('- Conteúdo HTML:', params.html?.substring(0, 100) + '...');
-      return false;
-    }
+    console.log('📧 Enviando email via Gmail API...');
     
-    // Criamos o transportador de email
-    const transporter = createEmailTransporter();
+    const gmail = await getUncachableGmailClient();
     
-    // Configurando as opções de email
-    const mailOptions = {
-      from: params.from,
-      to: params.to,
-      subject: params.subject,
-      text: params.text || '',
-      html: params.html || '',
-    };
+    const emailLines = [
+      `To: ${params.to}`,
+      `Subject: ${params.subject}`,
+      'Content-Type: text/html; charset=utf-8',
+      'MIME-Version: 1.0',
+      '',
+      params.html || params.text || ''
+    ];
     
-    // Enviando o email (com as credenciais reais)
-    await transporter.sendMail(mailOptions);
+    const email = emailLines.join('\r\n');
+    const encodedEmail = Buffer.from(email).toString('base64').replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    
+    await gmail.users.messages.send({
+      userId: 'me',
+      requestBody: {
+        raw: encodedEmail
+      }
+    });
+    
     console.log(`✅ Email enviado com sucesso para: ${params.to}`);
     return true;
   } catch (error: any) {
-    console.error('❌ Erro ao enviar email:', error);
+    console.error('❌ Erro ao enviar email:', error.message || error);
     return false;
   }
 }
@@ -124,10 +150,8 @@ export async function sendEmail(params: EmailParams): Promise<boolean> {
 export function formatContactDataForEmail(formData: any): string {
   const data = formatContactData(formData);
   
-  // Formatamos o título do cartão do Trello
   const title = `Lead: ${data.nome} - ${data.empresa}`;
   
-  // Formatamos o conteúdo do cartão
   const content = `
 <strong>Nome:</strong> ${data.nome}<br>
 <strong>Empresa:</strong> ${data.empresa}<br>
@@ -155,25 +179,16 @@ export async function sendContactToTrello(formData: any): Promise<boolean> {
     
     const data = formatContactData(formData);
     
-    // Formatamos o assunto do email que se tornará o título do cartão
     const emailSubject = `Novo lead: ${data.nome} - ${data.empresa}`;
-    
-    // Formatamos o conteúdo HTML do email
     const emailContent = formatContactDataForEmail(formData);
     
-    // Configuramos o remetente do email - em produção deve ser atualizado para um email real
-    // Idealmente, use um email do seu domínio, como contato@seudominio.com.br
-    const fromEmail = process.env.GMAIL_USER || 'seu-email@gmail.com';
-    
-    // Parâmetros do email
     const emailParams: EmailParams = {
       to: TRELLO_EMAIL,
-      from: fromEmail,
+      from: '',
       subject: emailSubject,
       html: emailContent
     };
     
-    // Enviamos o email
     const result = await sendEmail(emailParams);
     
     if (result) {
