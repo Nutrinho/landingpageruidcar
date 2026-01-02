@@ -295,8 +295,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Processar os dados (enviar para Trello somente)
       try {
         console.log("Tentando enviar dados para o Trello via SendGrid...");
-        // Enviar para o Trello via email
-        const trelloResult = await sendContactToTrello(result.data);
+        // Enviar para o Trello via email - usar req.body para incluir todos os campos
+        const trelloData = {
+          ...result.data,
+          cidade: req.body.cidade || req.body.city || '',
+          estado: req.body.estado || req.body.state || '',
+          whatsapp: req.body.whatsapp || req.body.phone || '',
+          empresa: req.body.company || req.body.companyName || req.body.empresa || '',
+        };
+        const trelloResult = await sendContactToTrello(trelloData);
         console.log("Envio para Trello:", trelloResult ? "Sucesso" : "Falha");
         
         // Se falhar, logamos o erro mas não tentamos o Coda
