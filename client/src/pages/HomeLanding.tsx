@@ -10,6 +10,7 @@ import logoRuidcar from '@assets/ruidcar-images/logo-ruidcar.png';
 export default function HomeLanding() {
   const [activeTab, setActiveTab] = useState('kit-completo');
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [formData, setFormData] = useState({
@@ -42,6 +43,8 @@ export default function HomeLanding() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
+    if (isSubmitting) return;
+    
     if (formData.nome.length < 3) {
       alert('Por favor, insira seu nome completo.');
       return;
@@ -59,7 +62,7 @@ export default function HomeLanding() {
       return;
     }
 
-    console.log('Form submitted:', formData);
+    setIsSubmitting(true);
     
     try {
       const response = await fetch('/api/contact', {
@@ -70,29 +73,29 @@ export default function HomeLanding() {
         body: JSON.stringify({
           fullName: formData.nome,
           email: '',
-          phone: formData.whatsapp,
-          companyName: formData.oficina,
-          city: formData.cidade,
-          state: '',
-          companyType: 'oficina',
+          whatsapp: formData.whatsapp,
+          company: formData.oficina,
+          cidade: formData.cidade,
+          estado: '',
+          businessType: 'oficina',
           message: `Lead da página /home - Oficina: ${formData.oficina}, Cidade: ${formData.cidade}`,
         }),
       });
       
       if (response.ok) {
-        console.log('Dados enviados com sucesso para o Trello');
         setFormSubmitted(true);
         setTimeout(() => {
           setFormData({ nome: '', whatsapp: '', oficina: '', cidade: '' });
           setFormSubmitted(false);
         }, 5000);
       } else {
-        console.error('Erro ao enviar dados');
         alert('Ocorreu um erro ao enviar os dados. Por favor, tente novamente.');
       }
     } catch (error) {
       console.error('Erro ao enviar formulário:', error);
       alert('Ocorreu um erro ao enviar os dados. Por favor, tente novamente.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
