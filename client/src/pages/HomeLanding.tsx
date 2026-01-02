@@ -39,7 +39,7 @@ export default function HomeLanding() {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (formData.nome.length < 3) {
@@ -60,12 +60,40 @@ export default function HomeLanding() {
     }
 
     console.log('Form submitted:', formData);
-    setFormSubmitted(true);
     
-    setTimeout(() => {
-      setFormData({ nome: '', whatsapp: '', oficina: '', cidade: '' });
-      setFormSubmitted(false);
-    }, 5000);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          fullName: formData.nome,
+          email: '',
+          phone: formData.whatsapp,
+          companyName: formData.oficina,
+          city: formData.cidade,
+          state: '',
+          companyType: 'oficina',
+          message: `Lead da página /home - Oficina: ${formData.oficina}, Cidade: ${formData.cidade}`,
+        }),
+      });
+      
+      if (response.ok) {
+        console.log('Dados enviados com sucesso para o Trello');
+        setFormSubmitted(true);
+        setTimeout(() => {
+          setFormData({ nome: '', whatsapp: '', oficina: '', cidade: '' });
+          setFormSubmitted(false);
+        }, 5000);
+      } else {
+        console.error('Erro ao enviar dados');
+        alert('Ocorreu um erro ao enviar os dados. Por favor, tente novamente.');
+      }
+    } catch (error) {
+      console.error('Erro ao enviar formulário:', error);
+      alert('Ocorreu um erro ao enviar os dados. Por favor, tente novamente.');
+    }
   };
 
   const scrollToSection = (sectionId: string) => {
