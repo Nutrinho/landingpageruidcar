@@ -1,4 +1,4 @@
-import { Router, Route, Switch } from "wouter";
+import { Router, Route, Switch, Redirect } from "wouter";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import Home from "@/pages/Home";
@@ -38,7 +38,7 @@ function App() {
               <Route path="/landing" component={LandingPage} />
               <Route path="/blog" component={BlogPage} />
               <Route path="/blog/:slug" component={BlogPostPage} />
-              <Route path="/mapa" component={MapPage} />
+              <Route path="/mapa">{() => <Redirect to="/encontre" />}</Route>
               <Route path="/agendar" component={AgendarPage} />
               <Route path="/icara" component={IcaraPage} />
               <Route path="/encontre" component={EncontrePage} />
